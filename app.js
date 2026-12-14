@@ -146,7 +146,7 @@ const LEX = 'DE LA LE ET LES EST EN DES UN QUE PAS UNE DU IL POUR DANS JE QUI AU
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { text: '', kept: [], phase: 'Bienvenue', mode: 'session', step: 'start', sugg: [], mapOpen: false, mapView: 'sky', voyOn: false };
+    this.state = { kb: 0, vh: 0, cvH: 1040, text: '', kept: [], phase: 'Bienvenue', mode: 'session', step: 'start', sugg: [], mapOpen: false, mapView: 'sky', voyOn: false };
     // musique : coupée par défaut ; si on l'avait activée, elle reprend au premier toucher (règle des navigateurs)
     let son = false; try { son = localStorage.getItem('jardin-son') === '1'; } catch (e) {}
     this.state.music = son;
@@ -288,9 +288,9 @@ class Component extends DCLogic {
   }
   // Voie lactée : bande diffuse, nuages d'étoiles et bande sombre de poussière (rendu une fois)
   milkyWay(W, H, seed) {
-    this.mwC = this.mwC || {}; if (this.mwC[seed]) return this.mwC[seed];
+    this.mwC = this.mwC || {}; const key = seed + '-' + H; if (this.mwC[key]) return this.mwC[key];
     const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2; const x = cv.getContext('2d'); x.scale(2, 2);
-    x.translate(W / 2, 150); x.rotate(-0.42); x.globalCompositeOperation = 'lighter';
+    x.translate(W / 2, 150 * H / 520); x.scale(1, H / 520 * 0.5 + 0.5); x.rotate(-0.42); x.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 70; i++) {
       const u = i / 70, px = -330 + u * 660 + (this.nz(i * 1.7, seed) - 0.5) * 30, py = (this.nz(i * 2.3, seed + 1) - 0.5) * 36;
       const r = 26 + 40 * this.nz(i * 0.9, seed + 2), a = 0.028 + 0.04 * this.nz(i * 0.37, seed + 3) * (1 - Math.abs(u - 0.45));
@@ -308,7 +308,7 @@ class Component extends DCLogic {
       const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2);
     }
-    this.mwC[seed] = cv; return cv;
+    this.mwC[key] = cv; return cv;
   }
   drawScene(c, W, H, th, v, T, cam) {
     const hy = th.hor * H;
@@ -322,6 +322,7 @@ class Component extends DCLogic {
     // voie lactée et étoiles
     c.globalCompositeOperation = 'lighter';
     if (th.milky) c.drawImage(this.milkyWay(W, H, v.seed || 0), 0, 0, W, H);
+    const ky = H / 520;
     if (th.nebula) {
       [[0.25, 0.3, 280, 170], [0.75, 0.55, 190, 150], [0.55, 0.18, 320, 120]].forEach((b, i) => {
         const x = b[0] * W + Math.sin(T * 0.03 + i) * 12, y = b[1] * H, g = c.createRadialGradient(x, y, 0, x, y, b[3]);
@@ -331,21 +332,21 @@ class Component extends DCLogic {
     }
     const pol = th.city ? 0.45 : 1;              // pollution lumineuse : seules les plus brillantes restent
     v.sky.forEach((s) => {
-      if (s.b === undefined || s.y > hy - 4) return; if (s.band && !th.milky) return;
-      const x = ((s.x - cam * 0.02) % W + W) % W, z = Math.max(0, Math.min(1, s.y / hy));
+      const sy = s.y * ky; if (s.b === undefined || sy > hy - 4) return; if (s.band && !th.milky) return;
+      const x = ((s.x - cam * 0.02) % W + W) % W, z = Math.max(0, Math.min(1, sy / hy));
       // près de l'horizon : plus d'air traversé, donc éclat atténué, teinte plus chaude, scintillement plus fort
-      const ext = Math.min(1, (hy - s.y) / 70) * (1 - 0.45 * z * z);
+      const ext = Math.min(1, (hy - sy) / 70) * (1 - 0.45 * z * z);
       const tw = 1 - (0.06 + 0.55 * z * z * z) * (0.5 + 0.5 * Math.sin(T * s.f * (1 + 2 * z) + s.p));
       const a = Math.min(1, (0.16 + 1.25 * s.b) * ext * tw) * (s.b > 0.15 ? 1 : pol);
       if (a < 0.03) return;
       const col = s.c, r = Math.round(col[0]), g = Math.round(col[1] - 18 * z * z), bl = Math.round(col[2] - 45 * z * z);
       const rs = 0.5 + 1.3 * Math.sqrt(s.b);
       if (s.b > 0.4) {
-        const gg = c.createRadialGradient(x, s.y, 0, x, s.y, rs * 4);
+        const gg = c.createRadialGradient(x, sy, 0, x, sy, rs * 4);
         gg.addColorStop(0, 'rgba(' + r + ',' + g + ',' + bl + ',' + 0.22 * a + ')'); gg.addColorStop(1, 'rgba(' + r + ',' + g + ',' + bl + ',0)');
-        c.fillStyle = gg; c.fillRect(x - rs * 4, s.y - rs * 4, rs * 8, rs * 8);
+        c.fillStyle = gg; c.fillRect(x - rs * 4, sy - rs * 4, rs * 8, rs * 8);
       }
-      c.fillStyle = 'rgba(' + r + ',' + g + ',' + bl + ',' + a + ')'; c.fillRect(x - rs / 2, s.y - rs / 2, rs, rs);
+      c.fillStyle = 'rgba(' + r + ',' + g + ',' + bl + ',' + a + ')'; c.fillRect(x - rs / 2, sy - rs / 2, rs, rs);
     });
     if (v.sky.aurora && th.aurOk) {
       // rideau d'aurore : base verte (oxygène), sommet rose très pâle, rayons verticaux, lent
@@ -471,8 +472,8 @@ class Component extends DCLogic {
       c.fillStyle = sr; c.fillRect(0, hy, W, 40);
       c.globalCompositeOperation = 'lighter';
       v.sky.forEach((s) => {                                    // étoiles brillantes, reflet brisé par les vagues
-        if (!(s.b > 0.2) || s.y > hy) return;
-        const ry = hy + (hy - s.y) * 0.5; if (ry > H) return;
+        if (!(s.b > 0.2) || s.y * H / 520 > hy) return;
+        const ry = hy + (hy - s.y * H / 520) * 0.5; if (ry > H) return;
         const x = ((s.x - cam * 0.02) % W + W) % W + (this.nz(ry * 0.3 + T * 1.2, 7) - 0.5) * 4;
         c.fillStyle = 'rgba(' + s.c.join(',') + ',' + 0.18 * s.b * this.nz(ry + T * 2, 2) + ')'; c.fillRect(x - 1.5, ry, 3, 1);
       });
@@ -629,6 +630,22 @@ class Component extends DCLogic {
   undoNew() {
     const d = this.lostDraft; if (!d) return; this.lostDraft = null;
     this.nodes = d.nodes; this.links = d.links; this.allNodes = d.allNodes; this.allLinks = d.allLinks; this.setState({ toast: null });
+  }
+  // ---------- plein écran et clavier ----------
+  initViewport() {
+    const vv = window.visualViewport;
+    const kbNow = () => (vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0);
+    const onVV = () => { const kb = kbNow(); if (Math.abs(kb - (this.state.kb || 0)) > 4) this.setState({ kb: kb > 60 ? kb : 0 }); if (window.scrollY) window.scrollTo(0, 0); };
+    const onResize = () => { if (this.typing && kbNow() > 60) return onVV(); this.layout(); onVV(); };
+    if (vv) { vv.addEventListener('resize', onVV); vv.addEventListener('scroll', onVV); }
+    window.addEventListener('resize', onResize); window.addEventListener('orientationchange', () => setTimeout(onResize, 300));
+    this.layout();
+  }
+  layout() {
+    const vh = window.innerHeight, vw = Math.min(window.innerWidth, 480);
+    const H = Math.round(Math.max(560, Math.min(1000, 390 * vh / Math.max(1, vw))));
+    if (H !== this.H) { this.H = H; this.trB = null; this.vbuf = null; this.mwC = {}; this.homeV = null; }
+    this.setState({ vh, cvH: H * 2 });
   }
   // ---------- constellations passées : modifier, reprendre, supprimer avec « Annuler » ----------
   sig() { return JSON.stringify([this.nodes.filter((n) => !n.fade).map((n) => n.text), this.links.map((l) => [l.a.id, l.b.id]), this.dragN || 0]); }   // mots, liens, déplacements (la dérive lente ne compte pas)
@@ -813,8 +830,13 @@ class Component extends DCLogic {
     const cv = this.cv; if (!cv) return;
     const c = cv.getContext('2d'); const W = this.W, H = this.H;
     const now = Date.now(); const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
+    // le champ des mots est centré dans l'écran, et remonte quand le clavier s'ouvre
+    const zb = Math.max(0, Math.min(260, (H - 520) * 0.42)), kbS = this.state.kb ? Math.min(this.state.kb * 0.6, zb + 70) : 0;
+    const zt = this.mode === 'session' && this.step === 'flow' ? zb - kbS : 0;
+    this.zyCur = this.zyCur === undefined ? zt : this.zyCur + (zt - this.zyCur) * Math.min(1, dt * 7);
     c.setTransform(2, 0, 0, 2, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
     if (this.mode === 'nights') { this.tr = null; this.nightsFrame(c, W, H, now); } else if (this.tr) this.drawTr(c, W, H, now, dt); else this.sessionFrame(c, W, H, dt, now);
+    c.save(); if (this.mode === 'session') c.translate(0, this.zyCur || 0);
     // traînée du doigt
     c.globalCompositeOperation = 'lighter';
     this.trail = this.trail.filter((p) => now - p.t < 1400);
@@ -842,6 +864,7 @@ class Component extends DCLogic {
       c.globalAlpha = 1 - (now - this.inkNote.t) / 2200; c.font = '600 14px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillStyle = '#E4DAFF'; c.shadowColor = '#000'; c.shadowBlur = 6; c.fillText(this.inkNote.text, 195, 108); c.shadowBlur = 0; c.globalAlpha = 1;
     }
+    c.restore();
   }
   strip(w) { return w.replace(/Œ/g, 'OE').replace(/Æ/g, 'AE').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   // correction : le mot du dictionnaire le plus proche, en tenant compte des lettres que le tracé rend probables
@@ -866,7 +889,7 @@ class Component extends DCLogic {
   // fin d'un tracé : si les traits forment un mot connu, c'est un mot ; sinon, c'est un dessin
   newStar(z) { return { x: (Math.random() * 2 - 1) * 1.6, y: (Math.random() * 2 - 1) * 1.6, z: z, h: Math.random() * 360 }; }
   componentDidMount() {
-    window.__jardin = this;
+    window.__jardin = this; this.initViewport();
     const loop = () => { this.draw(); this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
   }
@@ -977,9 +1000,9 @@ class Component extends DCLogic {
     const setL = (l) => { if (!this.trMute && this.state.phase !== l) this.setState({ phase: l }); };
     if (st === 'start') {
       this.drawHome(c, W, H, now);
-      const cue = 'Bienvenue';
-      this.softText(c, this.nights.length ? 'Qu\u2019est-ce qui vient, ce soir ?' : 'Posez vos pensées. Reliez-les. Puis partez.', 190, this.trMute ? 0 : 0.95, 28);
-      this.softText(c, 'Touchez le ciel', 420, this.trMute ? 0 : 0.35 + 0.25 * Math.sin(now / 900), 22);
+      const cue = '';
+      this.softText(c, this.nights.length ? 'Qu\u2019est-ce qui vient, ce soir ?' : 'Posez vos pensées. Reliez-les. Puis partez.', H * 0.3, this.trMute ? 0 : 0.95, 28);
+      this.softText(c, 'Touchez le ciel', H * 0.7, this.trMute ? 0 : 0.35 + 0.25 * Math.sin(now / 900), 22);
       setL(cue);
       return;
     }
@@ -1039,6 +1062,7 @@ class Component extends DCLogic {
       return;
     }
     if (st === 'flow') {
+      c.fillStyle = '#05040B'; c.fillRect(0, 0, W, H); c.save(); c.translate(0, this.zyCur || 0);
       this.zenFrame(c, W, H, dt, now, (cue) => cue);
       const idle = (now - Math.max(this.lastUp || 0, this.stepT)) / 1000;
       if (!this.strokes.length && !this.pressing && idle > 20 && !this.nodes.length) {
@@ -1046,6 +1070,7 @@ class Component extends DCLogic {
         const j = Math.floor(idle / 9) % seeds.length, f = (idle % 9) / 9;
         this.softText(c, seeds[j], 110, Math.min(1, Math.min(f * 4, (1 - f) * 4)) * 0.75, 24);
       }
+      c.restore();
       return;
     }
     // sentir, choisir, déposer : le jardin reste en fond, plus sombre
@@ -1264,18 +1289,18 @@ class Component extends DCLogic {
     const hue = (T * 3) % 360;
     const bg = c.createRadialGradient(195, 240, 0, 195, 240, 460);
     bg.addColorStop(0, 'hsl(' + hue + ',45%,' + (13 + 5 * ease) + '%)'); bg.addColorStop(1, '#05040B');
-    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bg; c.fillRect(0, -500, W, H + 1000);
     c.globalCompositeOperation = 'lighter';
     [[-90, -60, 0], [100, 40, 120], [-20, 130, 240]].forEach((b, i) => {
       const x = 195 + b[0] + Math.sin(T * 0.07 + i) * 40, y = 240 + b[1] + Math.cos(T * 0.05 + i * 2) * 30, r = 190 + 30 * ease;
       const g = c.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, 'hsla(' + ((hue + b[2]) % 360) + ',80%,60%,0.16)'); g.addColorStop(1, 'hsla(' + ((hue + b[2]) % 360) + ',80%,50%,0)');
-      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = g; c.fillRect(0, -500, W, H + 1000);
     });
     this.stars.forEach((s) => {
       s.z -= 0.0006 * k; if (s.z <= 0.05) Object.assign(s, this.newStar(1));
       const x = 195 + s.x * 170 / s.z, y = 240 + s.y * 170 / s.z;
-      if (x < 0 || x > W || y < 0 || y > H) { Object.assign(s, this.newStar(1)); return; }
+      if (x < 0 || x > W || y < -300 || y > H) { Object.assign(s, this.newStar(1)); return; }
       const a = Math.min(0.8, (1 - s.z) * 0.9); c.fillStyle = 'rgba(235,235,255,' + a + ')';
       const r = Math.max(0.6, (1 - s.z) * 1.8); c.fillRect(x - r / 2, y - r / 2, r, r);
     });
@@ -1376,7 +1401,7 @@ class Component extends DCLogic {
   // ---------- l'espace : planètes générées, pilotées au doigt ----------
   pos(e) {
     const r = e.currentTarget.getBoundingClientRect(); const k = r.width / 390 || 1;
-    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k - (this.mode === 'session' ? this.zyCur || 0 : 0) };
   }
   renderVals() {
     const kept = this.state.kept.map((k) => ({
@@ -1444,6 +1469,10 @@ class Component extends DCLogic {
     const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
     return {
       mainH: tall ? 780 : 520, B, S2, inFrame,
+      rootRef: this.rootRef || (this.rootRef = { current: null }), rootH: this.state.vh ? this.state.vh + 'px' : '100vh', cvH: this.state.cvH || this.H * 2, kb: this.state.kb || 0,
+      inFocus: () => { this.typing = true; setTimeout(() => window.scrollTo(0, 0), 50); }, inBlur: () => { this.typing = false; setTimeout(() => { if (!this.typing) this.setState({ kb: 0 }); }, 150); },
+      showTop: !(nightsM && !this.state.mapOpen && !this.state.voyOn) && !(sess && st === 'flow' && !!this.editNight && false),
+      openList: setMode('nights'), goBack: setMode('session'),
       sFin: !!fin, finOne: fin ? fin.one : '', finInfo: fin ? dlabel(fin) + ' · ' + info(fin) : '',
       sList: nightsM && !this.state.mapOpen && !this.state.voyOn, groups, nCount: this.nights.length, noNights: this.nights.length === 0, back,
       draft: this.hasDraft(), draftN: this.draftCount(), resume: () => this.resume(),
@@ -1530,43 +1559,30 @@ class Component extends DCLogic {
 
 Component.prototype.render = function () {
   const v = this.renderVals();
-  return html`<div style="width: 390px; height: 844px; box-sizing: border-box; background: #05040B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
-
+  return html`<div ref=${v.rootRef} style=${'position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: ' + v.rootH + '; overflow: hidden; background: #05040B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif'}>
   <style>.sheet{animation:sheetIn .7s ease-out 3.2s both}@keyframes sheetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style>
-  <header style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between">
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <h1 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEAF5">Jardin d’idées</h1>
-      <span style="font-size: 12px; color: #B7B2C9">${v.sub}</span>
-    </div>
-    <div style="display: flex; gap: 8px"><button onClick=${v.toggleMusic} aria-label=${v.music ? 'Couper la musique' : 'Activer la musique'} title="Musique" style=${'width: 44px; height: 44px; border-radius: 22px; border: 1px solid ' + (v.music ? 'rgba(201,184,255,0.7)' : 'rgba(255,255,255,0.25)') + '; background: ' + (v.music ? 'rgba(201,184,255,0.18)' : 'rgba(255,255,255,0.06)') + '; color: ' + (v.music ? '#EDEAF5' : 'rgba(237,234,245,0.55)') + '; font: 500 17px Inter, sans-serif; cursor: pointer'}>♪</button><button onClick=${v.toggleHelp} aria-label="Aide" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #EDEAF5; font: 500 16px Inter, sans-serif; cursor: pointer">?</button><button onClick=${v.reset} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #EDEAF5; font: 500 14px Inter, sans-serif; cursor: pointer">Vider</button></div>
-  </header>
-
-  <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} style="position: relative; height: ${v.mainH}px; flex: none; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; background: #05040B">
-    <canvas ref=${v.cvRef} width="780" height="1040" style="position: absolute; left: 0; top: 0; width: 390px; height: 520px; display: block"></canvas>
-    ${v.phase ? html`    <div class="lbl" style="position: absolute; right: 12px; top: 58px; padding: 6px 12px; border-radius: 14px; background: rgba(5,4,11,0.45); border: 1px solid rgba(255,255,255,0.15); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #EDEAF5; pointer-events: none">${v.phase}</div>` : null}
-    <div role="group" aria-label="Mode" onPointerDown=${v.stop} style="position: absolute; z-index: 4; left: 12px; right: 12px; top: 8px; justify-content: center; display: flex; padding: 3px; gap: 2px; border-radius: 24px; background: rgba(5,4,11,0.55); border: 1px solid rgba(255,255,255,0.15)">
-      <button onClick=${v.toSess} style=${v.sessBtn}>Créer</button>
-      <button onClick=${v.toNights} style=${v.nightsBtn}>Mes constellations</button>
-      
-    </div>
-    ${v.sSkip ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 56px; display: flex; justify-content: center">
-        <button onClick=${v.next} style=${v.nextMain ? 'height: 44px; padding: 0 20px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer' : 'height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.nextLabel}</button>
+  <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} style="position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none">
+    <canvas ref=${v.cvRef} width="780" height=${v.cvH} style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
+    ${v.phase ? html`<div class="lbl" style="position: absolute; right: 12px; top: calc(62px + env(safe-area-inset-top)); padding: 6px 12px; border-radius: 14px; background: rgba(5,4,11,0.45); border: 1px solid rgba(255,255,255,0.15); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #EDEAF5; pointer-events: none; z-index: 2">${v.phase}</div>` : null}
+    ${v.showTop ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; right: 12px; top: calc(10px + env(safe-area-inset-top)); display: flex; gap: 8px; z-index: 4">
+        <button onClick=${v.openList} aria-label="Mes constellations" title="Mes constellations" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.45); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17L10 8l9 3-4 9z" stroke-opacity="0.6"/><circle cx="5" cy="17" r="2" fill="currentColor"/><circle cx="10" cy="8" r="2" fill="currentColor"/><circle cx="19" cy="11" r="2" fill="currentColor"/><circle cx="15" cy="20" r="1.6" fill="currentColor"/></svg></button>
+        <button onClick=${v.toggleMusic} aria-label=${v.music ? 'Couper la musique' : 'Activer la musique'} aria-pressed=${v.music ? 'true' : 'false'} title="Musique" style=${'width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.45); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0' + (v.music ? '; border-color: rgba(201,184,255,0.7); background: rgba(201,184,255,0.18)' : '; color: rgba(237,234,245,0.6)')}>${v.music ? html`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>` : html`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18" stroke-width="2.2"/></svg>`}</button>
+        <button onClick=${v.toggleHelp} aria-label="Aide" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.45); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; font: 500 16px Inter, sans-serif">?</button>
       </div>
     ` : null}
     ${v.sFin ? html`
-      <div class="sheet" onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; top: 520px; bottom: 0; padding: 14px 20px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#0A0918, #05040B); border-top: 1px solid rgba(255,255,255,0.08)">
+      <div class="sheet" onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(rgba(5,4,11,0), rgba(5,4,11,0.78) 28%, rgba(5,4,11,0.94)); z-index: 3">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font: 700 24px Caveat, cursive; color: #FFE7B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px">${v.finOne ? '★ ' + v.finOne : 'Ta constellation'}</span><span style="font-size: 12px; color: #B7B2C9; flex: none">${v.finInfo}</span></div>
         <button onClick=${v.newOne} style=${v.B()}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>
         <div style="display: flex; gap: 10px"><button onClick=${v.editAgain} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Modifier</button><button onClick=${v.saveImg} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Image</button></div>
-        <button onClick=${v.toList} style="align-self: center; height: 40px; padding: 0 12px; border: none; background: none; color: #C9B6FF; font: 500 14px Inter, sans-serif; cursor: pointer">Voir mes constellations ›</button>
       </div>
     ` : null}
     ${v.sDet ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; top: 56px; z-index: 2">
+      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; top: calc(10px + env(safe-area-inset-top)); z-index: 4">
         <button onClick=${v.closeNight} style="display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px 0 8px; border-radius: 20px; background: rgba(5,4,11,0.6); border: 1px solid rgba(255,255,255,0.18); color: #EDEAF5; font: 500 14px Inter, sans-serif; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Mes constellations</button>
       </div>
-      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; top: 520px; bottom: 0; padding: 14px 20px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#0A0918, #05040B); border-top: 1px solid rgba(255,255,255,0.08)">
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(rgba(5,4,11,0), rgba(5,4,11,0.78) 28%, rgba(5,4,11,0.94)); z-index: 3">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font: 700 24px Caveat, cursive; color: #FFE7B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px">${v.detOne ? '★ ' + v.detOne : v.detDate}</span><span style="font-size: 12px; color: #B7B2C9; flex: none">${v.detOne ? v.detDate + ' · ' : ''}${v.detInfo}</span></div>
         <button onClick=${v.editOld} style=${v.B()}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Modifier</button>
         <div style="display: flex; gap: 10px"><button onClick=${v.goVoyage} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18l6-7 4 4 3-3 5 6z"/></svg>Revoir les paysages</button><button onClick=${v.saveImg} style=${v.S2()}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Image</button></div>
@@ -1574,9 +1590,11 @@ Component.prototype.render = function () {
       </div>
     ` : null}
     ${v.sList ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(#0B0820, #04030A); display: flex; flex-direction: column">
-        <div style="flex: 1; overflow-y: auto; padding: 60px 16px 110px; display: flex; flex-direction: column; gap: 12px; touch-action: pan-y">
-          ${v.draft && !v.selOn ? html`<button onClick=${v.resume} style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: rgba(201,184,255,0.12); border: 1px solid rgba(201,184,255,0.45); color: #EDEAF5; text-align: left; cursor: pointer; font: 400 14px Inter, sans-serif"><span style="width: 8px; height: 8px; border-radius: 4px; background: #C9B6FF; flex: none"></span><span style="flex: 1; display: flex; flex-direction: column"><span>Constellation en cours</span><span style="font-size: 12px; color: #B7B2C9">${v.draftN} ${v.draftN > 1 ? 'étoiles' : 'étoile'}, pas encore validée</span></span><span style="font-weight: 600; color: #C9B6FF">Reprendre ›</span></button>` : null}
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; z-index: 5; background: linear-gradient(#0B0820, #04030A); display: flex; flex-direction: column">
+        <div style="position: absolute; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 8px; display: flex; align-items: center; gap: 8px; background: linear-gradient(#0B0820 70%, rgba(11,8,32,0)); z-index: 1">
+          <button onClick=${v.goBack} aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.18); background: rgba(5,4,11,0.5); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: calc(64px + env(safe-area-inset-top)) 16px 120px; display: flex; flex-direction: column; gap: 12px; touch-action: pan-y">
           ${v.noNights ? html`
             <div style="flex: 1; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 16px">
               <svg aria-hidden="true" width="120" height="90" viewBox="0 0 120 90"><circle cx="60" cy="45" r="22" fill="#C9B6FF" fill-opacity="0.15"/><circle cx="60" cy="45" r="3.5" fill="#fff"/><circle cx="22" cy="20" r="1.2" fill="#fff" fill-opacity="0.5"/><circle cx="98" cy="68" r="1.2" fill="#fff" fill-opacity="0.5"/></svg>
@@ -1602,19 +1620,19 @@ Component.prototype.render = function () {
             `)}
           `}
         </div>
-        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 18px; display: flex; gap: 10px; background: linear-gradient(rgba(4,3,10,0), #04030A 35%)">
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 10px; background: linear-gradient(rgba(4,3,10,0), #04030A 35%)">
           ${v.noNights ? html`<button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Créer ma première constellation</button>` : v.selOn ? html`<button onClick=${v.cancelSel} style=${v.S2()}>Annuler</button><button onClick=${v.delSel} disabled=${!v.selN} style=${v.B({ flex: '1', background: v.selN ? '#E5484D' : 'rgba(229,72,77,0.35)', color: '#fff' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Supprimer${v.selN ? ' (' + v.selN + ')' : ''}</button>` : html`<button onClick=${v.startSel} style=${v.S2()}>Sélectionner</button><button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>`}
         </div>
       </div>
     ` : null}
     ${v.editing ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; right: 12px; top: 54px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 22px; background: rgba(30,24,60,0.85); border: 1px solid rgba(201,184,255,0.45); z-index: 2">
-        <span style="flex: 1; font-size: 13px"><b style="font-weight: 600">Modification</b> · ${v.editDate}</span>
-        <button onClick=${v.cancelEdit} style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.3); background: none; color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Annuler</button>
+      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; right: 152px; top: calc(10px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; border-radius: 22px; background: rgba(30,24,60,0.85); border: 1px solid rgba(201,184,255,0.45); z-index: 4">
+        <span style="flex: 1; min-width: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><b style="font-weight: 600">Modification</b> · ${v.editDate}</span>
+        <button onClick=${v.cancelEdit} style="height: 36px; padding: 0 12px; flex: none; border-radius: 18px; border: 1px solid rgba(255,255,255,0.3); background: none; color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Annuler</button>
       </div>
     ` : null}
     ${v.quitAsk ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(3,2,8,0.7); z-index: 7; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box">
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(3,2,8,0.7); z-index: 9; display: flex; align-items: flex-end; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); box-sizing: border-box">
         <div role="dialog" aria-label="Modifications non enregistrées" style="width: 100%; padding: 22px 20px 18px; box-sizing: border-box; border-radius: 22px; background: #141128; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 10px">
           <h2 style="margin: 0; font: 600 18px Inter, sans-serif">Enregistrer les modifications ?</h2>
           <p style="margin: 0 0 4px; font-size: 14px; line-height: 1.45; color: #C9C4D9">Vous avez changé cette constellation (${v.editDate.toLowerCase()}).</p>
@@ -1624,7 +1642,7 @@ Component.prototype.render = function () {
       </div>
     ` : null}
     ${v.showImg ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(5,4,11,0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; box-sizing: border-box; z-index: 9">
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(5,4,11,0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; box-sizing: border-box; z-index: 11">
         <img src=${v.imgUrl} alt="Image de la constellation" style="width: 86%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2)" />
         ${v.inFrame ? html`<h2 style="margin: 0; font: 600 17px Inter, sans-serif; text-align: center">L’image ne peut pas être téléchargée ici</h2>
         <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #C9C4D9; text-align: center">Sur téléphone : appui long sur l’image, puis « Enregistrer l’image ». Dans l’app installée, le téléchargement marche.</p>` : html`<p style="margin: 0; font-size: 13px; color: #C9C4D9; text-align: center">Sur téléphone, un appui long sur l’image marche aussi.</p>`}
@@ -1635,7 +1653,7 @@ Component.prototype.render = function () {
       </div>
     ` : null}
     ${v.toast ? html`
-      <div role="status" onPointerDown=${v.stop} style=${'position: absolute; left: 16px; right: 16px; ' + v.toastPos + '; padding: 6px 6px 6px 18px; min-height: 52px; box-sizing: border-box; border-radius: 26px; background: #EDEAF5; color: #05040B; display: flex; align-items: center; gap: 10px; z-index: 8; box-shadow: 0 8px 30px rgba(0,0,0,0.5)'}>
+      <div role="status" onPointerDown=${v.stop} style=${'position: absolute; left: 16px; right: 16px; ' + v.toastPos + '; padding: 6px 6px 6px 18px; min-height: 52px; box-sizing: border-box; border-radius: 26px; background: #EDEAF5; color: #05040B; display: flex; align-items: center; gap: 10px; z-index: 10; box-shadow: 0 8px 30px rgba(0,0,0,0.5)'}>
         <span style="flex: 1; font-size: 14px">${v.toast.text}</span>
         ${v.toast.undo ? html`<button onClick=${v.undo} style="height: 40px; padding: 0 16px; border-radius: 20px; border: none; background: #05040B; color: #C9B6FF; font: 600 14px Inter, sans-serif; cursor: pointer">Annuler</button>` : null}
       </div>
@@ -1645,55 +1663,34 @@ Component.prototype.render = function () {
         <button onClick=${v.endVoy} style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Revenir</button>
       </div>
     ` : null}
+    ${v.showInput ? html`
+      <div onPointerDown=${v.stop} style=${'position: absolute; left: 0; right: 0; bottom: ' + v.kb + 'px; padding: 28px 16px ' + (v.kb ? '10px' : 'calc(14px + env(safe-area-inset-bottom))') + '; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(rgba(5,4,11,0), rgba(5,4,11,0.75) 40%); z-index: 3'}>
+        ${v.sSkip ? html`<div style="display: flex; justify-content: center"><button onClick=${v.next} style=${v.nextMain ? 'height: 44px; padding: 0 20px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer' : 'height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.nextLabel}</button></div>` : null}
+  <div aria-label="Propositions de mots" style="height: 36px; display: flex; gap: 8px; align-items: center; overflow: hidden">
+    ${v.sugg.map((s) => html`<button type="button" onPointerDown=${s.keep} onClick=${s.pick} style=${s.style}>${s.mine ? html`<span aria-hidden="true" style="font-size: 10px; opacity: 0.8">✦</span>` : null}${s.label}</button>`)}
+    
+  </div>
+  <form onSubmit=${v.send} style="display: flex; gap: 8px">
+    <label for="mot" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Un mot à envoyer</label>
+    <input id="mot" enterkeyhint="send" onFocus=${v.inFocus} onBlur=${v.inBlur} value=${v.text} onInput=${v.type} placeholder="Un mot, une pensée…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 24px; border: 1px solid rgba(201,182,255,0.4); background: rgba(255,255,255,0.05); color: #FFFFFF; font: 700 22px Caveat, cursive; outline: none" />
+    <button type="submit" aria-label="Envoyer dans l'espace" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: #C9B6FF; color: #05040B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+    </button>
+  </form>
+      </div>
+    ` : null}
     ${v.help ? html`
-      <div onPointerDown=${v.stop} onClick=${v.toggleHelp} style="position: absolute; inset: 0; background: rgba(5,4,11,0.9); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; box-sizing: border-box; z-index: 6; font-size: 15px; line-height: 1.45; color: #EDEAF5">
+      <div onPointerDown=${v.stop} onClick=${v.toggleHelp} style="position: absolute; inset: 0; background: rgba(5,4,11,0.9); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; box-sizing: border-box; z-index: 12; font-size: 15px; line-height: 1.45; color: #EDEAF5">
         <p style="margin: 0">✦ Tapez un mot ou dessinez : chaque pensée devient une étoile.</p>
         <p style="margin: 0">✦ Glissez une étoile sur une autre pour les relier. Appui long : la laisser partir.</p>
         <p style="margin: 0">✦ « Valider » : le télescope recule jusqu’à la Terre ; la constellation brille au-dessus d’un paysage né de vos mots. Elle est enregistrée aussitôt.</p>
-        <p style="margin: 0">✦ « Mes constellations » les garde toutes : on peut les rouvrir, les modifier ou les supprimer (avec « Annuler » pendant quelques secondes).</p>
+        <p style="margin: 0">✦ L’icône en haut à droite ouvre « Mes constellations ». On y retrouve toutes les constellations : on peut les rouvrir, les modifier ou les supprimer (avec « Annuler » pendant quelques secondes).</p>
         <p style="margin: 0">♪ Musique d’ambiance, coupée par défaut.</p>
         <p style="margin: 0">✦ Le ciel respire : inspirez quand il s’éclaire (4 s), expirez quand il s’apaise (6 s).</p>
         <p style="margin: 8px 0 0; font-size: 12px; color: #B7B2C9">Touchez pour fermer.</p>
       </div>
     ` : null}
-    <p style="position: absolute; left: 16px; right: 16px; bottom: 10px; margin: 0; text-align: center; font-size: 12px; line-height: 16px; color: rgba(237,234,245,0.8); text-shadow: 0 1px 4px #000; pointer-events: none">${v.hint}</p>
   </main>
-
-  ${v.showInput ? html`
-  <div aria-label="Propositions de mots" style="height: 36px; margin: 10px 16px 0; display: flex; gap: 8px; align-items: center; overflow: hidden">
-    ${v.sugg.map((s) => html`<button type="button" onPointerDown=${s.keep} onClick=${s.pick} style=${s.style}>${s.mine ? html`<span aria-hidden="true" style="font-size: 10px; opacity: 0.8">✦</span>` : null}${s.label}</button>`)}
-    
-  </div>
-  <form onSubmit=${v.send} style="margin: 8px 16px 0; display: flex; gap: 8px">
-    <label for="mot" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Un mot à envoyer</label>
-    <input id="mot" autofocus value=${v.text} onInput=${v.type} placeholder="Un mot, une pensée…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 24px; border: 1px solid rgba(201,182,255,0.4); background: rgba(255,255,255,0.05); color: #FFFFFF; font: 700 22px Caveat, cursive; outline: none" />
-    <button type="submit" aria-label="Envoyer dans l'espace" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: #C9B6FF; color: #05040B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-    </button>
-  </form>
-
-  <section aria-label="Mots gardés" style="margin: 16px 16px 0; display: flex; flex-direction: column; gap: 10px">
-    <div style="display: flex; align-items: baseline; justify-content: space-between">
-      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #EDEAF5">Gardés</h2>
-      <span style="font-size: 11px; color: #B7B2C9">Touchez un élément pour le rappeler</span>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px">
-      ${v.kept.map((k) => html`
-        ${k.isDraw ? html`
-          <button onClick=${k.recall} aria-label="Rappeler le dessin" style=${k.style}>
-            <svg aria-hidden="true" width="56" height="36" viewBox="0 0 56 36" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d=${k.d} stroke=${k.color} stroke-width="2"></path></svg>
-          </button>
-        ` : null}
-        ${k.isWord ? html`
-          <button onClick=${k.recall} style=${k.style}>${k.w}</button>
-        ` : null}
-      `)}
-      ${v.empty ? html`
-        <span style="font: 500 20px Caveat, cursive; color: #8F89A6">Rien pour l'instant. L'espace attend.</span>
-      ` : null}
-    </div>
-  </section>
-  ` : null}
 </div>`;
 };
 

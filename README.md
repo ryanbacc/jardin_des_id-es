@@ -16,8 +16,8 @@ L'installation ne marche pas depuis un fichier ouvert en double-clic : Chrome ex
 ## Parcours
 1. **Accueil** : un paysage terrestre la nuit ; toucher n'importe où : on met l'œil au télescope, le champ se resserre et s'ouvre sur le ciel.
 2. **Les mots** : le ciel respire en fond (4 s inspiration, 6 s expiration). Chaque mot tapé ou dessin devient une étoile. Glisser une étoile sur une autre les relie. Appui long : laisser partir une étoile.
-3. **Valider** : vue au télescope, recul jusqu'à la Terre ; la constellation brille au-dessus d'un paysage né des mots. Elle est enregistrée aussitôt. En bas : « Nouvelle constellation », « Modifier », « Image », « Voir mes constellations ».
-4. **Mes constellations** : liste par mois. Bandeau « Constellation en cours · Reprendre » si des mots sont posés mais pas validés. Une constellation ouverte : Modifier (bandeau « Modification » + Annuler ; la constellation en cours est gardée de côté), Revoir les paysages, Image, Supprimer. « Sélectionner » pour en supprimer plusieurs. Chaque suppression propose « Annuler » pendant 6 s.
+3. **Valider** : vue au télescope, recul jusqu'à la Terre ; la constellation brille au-dessus d'un paysage né des mots. Elle est enregistrée aussitôt. En bas : « Nouvelle constellation », « Modifier », « Image ».
+4. **Mes constellations** : icône en haut à droite (à côté de ♪ et ?). Liste par mois ; la flèche ‹ revient à la constellation en cours. Une constellation ouverte : Modifier (bandeau « Modification » + Annuler ; la constellation en cours est gardée de côté), Revoir les paysages, Image, Supprimer. « Sélectionner » pour en supprimer plusieurs. Chaque suppression propose « Annuler » pendant 6 s.
 5. **♪** (en haut) : musique d’ambiance générée en direct (nappes lentes, et vagues qui montent à l’inspiration et se retirent à l’expiration), coupée par défaut. Le choix est mémorisé.
 6. **?** (en haut) : l'aide.
 
@@ -38,3 +38,5 @@ Dans le navigateur (localStorage, clé `jardin-nuits`). Elles ne passent pas d'u
 - `index.html` : page hôte (polices Google Fonts, repli système hors ligne).
 - `app.js` : toute l'app (Preact + htm, sans build).
 - `vendor/` : htm 3.1.1 + Preact 10 (Apache-2.0 / MIT).
+
+Plein écran : le ciel occupe toute la hauteur. Quand le clavier s'ouvre, la barre de saisie monte avec lui et le champ d'étoiles glisse ; la page ne défile pas. Son coupé par défaut (icône ♪ barrée).
