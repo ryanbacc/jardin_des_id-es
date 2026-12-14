@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05040B">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Jardin d’idées</title>
 <meta name="claude:search" content="Application mobile de séance du soir pour se concentrer et s’évader. On dépose ses pensées en étoiles, on les relie en constellation, puis on voyage dans un paysage nocturne né de ses mots : mer, forêt, sommets, désert, cosmos. Journal des nuits avec constellations et carte mentale.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,5 +24,9 @@ a{color:#C9B6FF}a:hover{color:#E4DAFF}
 <div id="app"></div>
 <script src="./vendor/htm-preact-standalone.umd.js"></script>
 <script src="./app.js"></script>
+<script>
+// installation comme application (PWA) : seulement depuis un vrai site (https), pas depuis un fichier ouvert en local
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
 </body>
 </html>

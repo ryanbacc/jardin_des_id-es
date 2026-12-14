@@ -6,6 +6,13 @@ App mobile (390×844) pour une séance du soir : se concentrer, déposer ses pen
 1. Ouvrir `index.html` dans Chrome, Edge ou Firefox (double-clic suffit).
 2. Vue mobile : F12, puis mode appareil (Ctrl+Maj+M).
 
+## Installer comme application
+1. Publier le dépôt avec GitHub Pages (Settings › Pages › branche `main`, dossier `/`).
+2. Ouvrir l'adresse Pages dans Chrome (ordinateur ou Android), puis menu › « Installer Jardin d'idées » (ou « Ajouter à l'écran d'accueil »). Sur iPhone : Safari › Partager › « Sur l'écran d'accueil ».
+3. Après la première ouverture, l'app marche hors ligne (`sw.js`). À chaque mise à jour, changer `VERSION` dans `sw.js`.
+
+L'installation ne marche pas depuis un fichier ouvert en double-clic : Chrome exige une adresse https.
+
 ## Parcours
 1. **Accueil** : un paysage terrestre la nuit ; toucher n'importe où : on met l'œil au télescope, le champ se resserre et s'ouvre sur le ciel.
 2. **Les mots** : le ciel respire en fond (4 s inspiration, 6 s expiration). Chaque mot tapé ou dessin devient une étoile. Glisser une étoile sur une autre les relie. Appui long : laisser partir une étoile.
