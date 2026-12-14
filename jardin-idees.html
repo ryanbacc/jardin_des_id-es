@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jardin d’idées</title>
+<meta name="claude:search" content="Application mobile de séance du soir pour se concentrer et s’évader. On dépose ses pensées en étoiles, on les relie en constellation, puis on voyage dans un paysage nocturne né de ses mots : mer, forêt, sommets, désert, cosmos. Journal des nuits avec constellations et carte mentale.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05040B}
+a{color:#C9B6FF}a:hover{color:#E4DAFF}
+.lbl{animation:lbl 1.2s ease-out}
+@keyframes lbl{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+</style>
+<style>#app{display:flex;justify-content:center}</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+!function(e,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports):"function"==typeof define&&define.amd?define(["exports"],n):n(e.htmPreact={})}(this,function(e){var n,_,t,o,r,u,l,i={},c=[],f=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i;function s(e,n){for(var _ in n)e[_]=n[_];return e}function a(e){var n=e.parentNode;n&&n.removeChild(e)}function p(e,_,t){var o,r,u,l={};for(u in _)"key"==u?o=_[u]:"ref"==u?r=_[u]:l[u]=_[u];if(arguments.length>2&&(l.children=arguments.length>3?n.call(arguments,2):t),"function"==typeof e&&null!=e.defaultProps)for(u in e.defaultProps)void 0===l[u]&&(l[u]=e.defaultProps[u]);return h(e,l,o,r,null)}function h(e,n,o,r,u){var l={type:e,props:n,key:o,ref:r,__k:null,__:null,__b:0,__e:null,__d:void 0,__c:null,__h:null,constructor:void 0,__v:null==u?++t:u};return null!=_.vnode&&_.vnode(l),l}function d(e){return e.children}function v(e,n){this.props=e,this.context=n}function y(e,n){if(null==n)return e.__?y(e.__,e.__.__k.indexOf(e)+1):null;for(var _;n<e.__k.length;n++)if(null!=(_=e.__k[n])&&null!=_.__e)return _.__e;return"function"==typeof e.type?y(e):null}function m(e){var n,_;if(null!=(e=e.__)&&null!=e.__c){for(e.__e=e.__c.base=null,n=0;n<e.__k.length;n++)if(null!=(_=e.__k[n])&&null!=_.__e){e.__e=e.__c.base=_.__e;break}return m(e)}}function g(e){(!e.__d&&(e.__d=!0)&&o.push(e)&&!k.__r++||u!==_.debounceRendering)&&((u=_.debounceRendering)||r)(k)}function k(){for(var e;k.__r=o.length;)e=o.sort(function(e,n){return e.__v.__b-n.__v.__b}),o=[],e.some(function(e){var n,_,t,o,r,u;e.__d&&(r=(o=(n=e).__v).__e,(u=n.__P)&&(_=[],(t=s({},o)).__v=o.__v+1,D(u,o,t,n.__n,void 0!==u.ownerSVGElement,null!=o.__h?[r]:null,_,null==r?y(o):r,o.__h),w(_,o),o.__e!=r&&m(o)))})}function b(e,n,_,t,o,r,u,l,f,s){var a,p,v,m,g,k,b,H=t&&t.__k||c,E=H.length;for(_.__k=[],a=0;a<n.length;a++)if(null!=(m=_.__k[a]=null==(m=n[a])||"boolean"==typeof m?null:"string"==typeof m||"number"==typeof m||"bigint"==typeof m?h(null,m,null,null,m):Array.isArray(m)?h(d,{children:m},null,null,null):m.__b>0?h(m.type,m.props,m.key,null,m.__v):m)){if(m.__=_,m.__b=_.__b+1,null===(v=H[a])||v&&m.key==v.key&&m.type===v.type)H[a]=void 0;else for(p=0;p<E;p++){if((v=H[p])&&m.key==v.key&&m.type===v.type){H[p]=void 0;break}v=null}D(e,m,v=v||i,o,r,u,l,f,s),g=m.__e,(p=m.ref)&&v.ref!=p&&(b||(b=[]),v.ref&&b.push(v.ref,null,m),b.push(p,m.__c||g,m)),null!=g?(null==k&&(k=g),"function"==typeof m.type&&null!=m.__k&&m.__k===v.__k?m.__d=f=C(m,f,e):f=x(e,m,v,H,g,f),s||"option"!==_.type?"function"==typeof _.type&&(_.__d=f):e.value=""):f&&v.__e==f&&f.parentNode!=e&&(f=y(v))}for(_.__e=k,a=E;a--;)null!=H[a]&&("function"==typeof _.type&&null!=H[a].__e&&H[a].__e==_.__d&&(_.__d=y(t,a+1)),A(H[a],H[a]));if(b)for(a=0;a<b.length;a++)U(b[a],b[++a],b[++a])}function C(e,n,_){var t,o;for(t=0;t<e.__k.length;t++)(o=e.__k[t])&&(o.__=e,n="function"==typeof o.type?C(o,n,_):x(_,o,o,e.__k,o.__e,n));return n}function x(e,n,_,t,o,r){var u,l,i;if(void 0!==n.__d)u=n.__d,n.__d=void 0;else if(null==_||o!=r||null==o.parentNode)e:if(null==r||r.parentNode!==e)e.appendChild(o),u=null;else{for(l=r,i=0;(l=l.nextSibling)&&i<t.length;i+=2)if(l==o)break e;e.insertBefore(o,r),u=r}return void 0!==u?u:o.nextSibling}function H(e,n,_){"-"===n[0]?e.setProperty(n,_):e[n]=null==_?"":"number"!=typeof _||f.test(n)?_:_+"px"}function E(e,n,_,t,o){var r;e:if("style"===n)if("string"==typeof _)e.style.cssText=_;else{if("string"==typeof t&&(e.style.cssText=t=""),t)for(n in t)_&&n in _||H(e.style,n,"");if(_)for(n in _)t&&_[n]===t[n]||H(e.style,n,_[n])}else if("o"===n[0]&&"n"===n[1])r=n!==(n=n.replace(/Capture$/,"")),n=n.toLowerCase()in e?n.toLowerCase().slice(2):n.slice(2),e.l||(e.l={}),e.l[n+r]=_,_?t||e.addEventListener(n,r?S:P,r):e.removeEventListener(n,r?S:P,r);else if("dangerouslySetInnerHTML"!==n){if(o)n=n.replace(/xlink[H:h]/,"h").replace(/sName$/,"s");else if("href"!==n&&"list"!==n&&"form"!==n&&"tabIndex"!==n&&"download"!==n&&n in e)try{e[n]=null==_?"":_;break e}catch(e){}"function"==typeof _||(null!=_&&(!1!==_||"a"===n[0]&&"r"===n[1])?e.setAttribute(n,_):e.removeAttribute(n))}}function P(e){this.l[e.type+!1](_.event?_.event(e):e)}function S(e){this.l[e.type+!0](_.event?_.event(e):e)}function D(e,n,t,o,r,u,l,i,c){var f,a,p,h,y,m,g,k,C,x,H,E=n.type;if(void 0!==n.constructor)return null;null!=t.__h&&(c=t.__h,i=n.__e=t.__e,n.__h=null,u=[i]),(f=_.__b)&&f(n);try{e:if("function"==typeof E){if(k=n.props,C=(f=E.contextType)&&o[f.__c],x=f?C?C.props.value:f.__:o,t.__c?g=(a=n.__c=t.__c).__=a.__E:("prototype"in E&&E.prototype.render?n.__c=a=new E(k,x):(n.__c=a=new v(k,x),a.constructor=E,a.render=M),C&&C.sub(a),a.props=k,a.state||(a.state={}),a.context=x,a.__n=o,p=a.__d=!0,a.__h=[]),null==a.__s&&(a.__s=a.state),null!=E.getDerivedStateFromProps&&(a.__s==a.state&&(a.__s=s({},a.__s)),s(a.__s,E.getDerivedStateFromProps(k,a.__s))),h=a.props,y=a.state,p)null==E.getDerivedStateFromProps&&null!=a.componentWillMount&&a.componentWillMount(),null!=a.componentDidMount&&a.__h.push(a.componentDidMount);else{if(null==E.getDerivedStateFromProps&&k!==h&&null!=a.componentWillReceiveProps&&a.componentWillReceiveProps(k,x),!a.__e&&null!=a.shouldComponentUpdate&&!1===a.shouldComponentUpdate(k,a.__s,x)||n.__v===t.__v){a.props=k,a.state=a.__s,n.__v!==t.__v&&(a.__d=!1),a.__v=n,n.__e=t.__e,n.__k=t.__k,n.__k.forEach(function(e){e&&(e.__=n)}),a.__h.length&&l.push(a);break e}null!=a.componentWillUpdate&&a.componentWillUpdate(k,a.__s,x),null!=a.componentDidUpdate&&a.__h.push(function(){a.componentDidUpdate(h,y,m)})}a.context=x,a.props=k,a.state=a.__s,(f=_.__r)&&f(n),a.__d=!1,a.__v=n,a.__P=e,f=a.render(a.props,a.state,a.context),a.state=a.__s,null!=a.getChildContext&&(o=s(s({},o),a.getChildContext())),p||null==a.getSnapshotBeforeUpdate||(m=a.getSnapshotBeforeUpdate(h,y)),H=null!=f&&f.type===d&&null==f.key?f.props.children:f,b(e,Array.isArray(H)?H:[H],n,t,o,r,u,l,i,c),a.base=n.__e,n.__h=null,a.__h.length&&l.push(a),g&&(a.__E=a.__=null),a.__e=!1}else null==u&&n.__v===t.__v?(n.__k=t.__k,n.__e=t.__e):n.__e=T(t.__e,n,t,o,r,u,l,c);(f=_.diffed)&&f(n)}catch(e){n.__v=null,(c||null!=u)&&(n.__e=i,n.__h=!!c,u[u.indexOf(i)]=null),_.__e(e,n,t)}}function w(e,n){_.__c&&_.__c(n,e),e.some(function(n){try{e=n.__h,n.__h=[],e.some(function(e){e.call(n)})}catch(e){_.__e(e,n.__v)}})}function T(e,_,t,o,r,u,l,c){var f,s,p,h=t.props,d=_.props,v=_.type,m=0;if("svg"===v&&(r=!0),null!=u)for(;m<u.length;m++)if((f=u[m])&&(f===e||(v?f.localName==v:3==f.nodeType))){e=f,u[m]=null;break}if(null==e){if(null===v)return document.createTextNode(d);e=r?document.createElementNS("http://www.w3.org/2000/svg",v):document.createElement(v,d.is&&d),u=null,c=!1}if(null===v)h===d||c&&e.data===d||(e.data=d);else{if(u=u&&n.call(e.childNodes),s=(h=t.props||i).dangerouslySetInnerHTML,p=d.dangerouslySetInnerHTML,!c){if(null!=u)for(h={},m=0;m<e.attributes.length;m++)h[e.attributes[m].name]=e.attributes[m].value;(p||s)&&(p&&(s&&p.__html==s.__html||p.__html===e.innerHTML)||(e.innerHTML=p&&p.__html||""))}if(function(e,n,_,t,o){var r;for(r in _)"children"===r||"key"===r||r in n||E(e,r,null,_[r],t);for(r in n)o&&"function"!=typeof n[r]||"children"===r||"key"===r||"value"===r||"checked"===r||_[r]===n[r]||E(e,r,n[r],_[r],t)}(e,d,h,r,c),p)_.__k=[];else if(m=_.props.children,b(e,Array.isArray(m)?m:[m],_,t,o,r&&"foreignObject"!==v,u,l,u?u[0]:t.__k&&y(t,0),c),null!=u)for(m=u.length;m--;)null!=u[m]&&a(u[m]);c||("value"in d&&void 0!==(m=d.value)&&(m!==e.value||"progress"===v&&!m)&&E(e,"value",m,h.value,!1),"checked"in d&&void 0!==(m=d.checked)&&m!==e.checked&&E(e,"checked",m,h.checked,!1))}return e}function U(e,n,t){try{"function"==typeof e?e(n):e.current=n}catch(e){_.__e(e,t)}}function A(e,n,t){var o,r;if(_.unmount&&_.unmount(e),(o=e.ref)&&(o.current&&o.current!==e.__e||U(o,null,n)),null!=(o=e.__c)){if(o.componentWillUnmount)try{o.componentWillUnmount()}catch(e){_.__e(e,n)}o.base=o.__P=null}if(o=e.__k)for(r=0;r<o.length;r++)o[r]&&A(o[r],n,"function"!=typeof e.type);t||null==e.__e||a(e.__e),e.__e=e.__d=void 0}function M(e,n,_){return this.constructor(e,_)}n=c.slice,_={__e:function(e,n){for(var _,t,o;n=n.__;)if((_=n.__c)&&!_.__)try{if((t=_.constructor)&&null!=t.getDerivedStateFromError&&(_.setState(t.getDerivedStateFromError(e)),o=_.__d),null!=_.componentDidCatch&&(_.componentDidCatch(e),o=_.__d),o)return _.__E=_}catch(n){e=n}throw e}},t=0,v.prototype.setState=function(e,n){var _;_=null!=this.__s&&this.__s!==this.state?this.__s:this.__s=s({},this.state),"function"==typeof e&&(e=e(s({},_),this.props)),e&&s(_,e),null!=e&&this.__v&&(n&&this.__h.push(n),g(this))},v.prototype.forceUpdate=function(e){this.__v&&(this.__e=!0,e&&this.__h.push(e),g(this))},v.prototype.render=d,o=[],r="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,k.__r=0,l=0;var F,L,N,W=0,R=[],I=_.__b,O=_.__r,V=_.diffed,q=_.__c,B=_.unmount;function $(e,n){_.__h&&_.__h(L,e,W||n),W=0;var t=L.__H||(L.__H={__:[],__h:[]});return e>=t.__.length&&t.__.push({}),t.__[e]}function j(e){return W=1,G(ee,e)}function G(e,n,_){var t=$(F++,2);return t.t=e,t.__c||(t.__=[_?_(n):ee(void 0,n),function(e){var n=t.t(t.__[0],e);t.__[0]!==n&&(t.__=[n,t.__[1]],t.__c.setState({}))}],t.__c=L),t.__}function z(e,n){var t=$(F++,4);!_.__s&&Z(t.__H,n)&&(t.__=e,t.__H=n,L.__h.push(t))}function J(e,n){var _=$(F++,7);return Z(_.__H,n)&&(_.__=e(),_.__H=n,_.__h=e),_.__}function K(){R.forEach(function(e){if(e.__P)try{e.__H.__h.forEach(X),e.__H.__h.forEach(Y),e.__H.__h=[]}catch(n){e.__H.__h=[],_.__e(n,e.__v)}}),R=[]}_.__b=function(e){L=null,I&&I(e)},_.__r=function(e){O&&O(e),F=0;var n=(L=e.__c).__H;n&&(n.__h.forEach(X),n.__h.forEach(Y),n.__h=[])},_.diffed=function(e){V&&V(e);var n=e.__c;n&&n.__H&&n.__H.__h.length&&(1!==R.push(n)&&N===_.requestAnimationFrame||((N=_.requestAnimationFrame)||function(e){var n,_=function(){clearTimeout(t),Q&&cancelAnimationFrame(n),setTimeout(e)},t=setTimeout(_,100);Q&&(n=requestAnimationFrame(_))})(K)),L=void 0},_.__c=function(e,n){n.some(function(e){try{e.__h.forEach(X),e.__h=e.__h.filter(function(e){return!e.__||Y(e)})}catch(t){n.some(function(e){e.__h&&(e.__h=[])}),n=[],_.__e(t,e.__v)}}),q&&q(e,n)},_.unmount=function(e){B&&B(e);var n=e.__c;if(n&&n.__H)try{n.__H.__.forEach(X)}catch(e){_.__e(e,n.__v)}};var Q="function"==typeof requestAnimationFrame;function X(e){var n=L;"function"==typeof e.__c&&e.__c(),L=n}function Y(e){var n=L;e.__c=e.__(),L=n}function Z(e,n){return!e||e.length!==n.length||n.some(function(n,_){return n!==e[_]})}function ee(e,n){return"function"==typeof n?n(e):n}var ne=function(e,n,_,t){var o;n[0]=0;for(var r=1;r<n.length;r++){var u=n[r++],l=n[r]?(n[0]|=u?1:2,_[n[r++]]):n[++r];3===u?t[0]=l:4===u?t[1]=Object.assign(t[1]||{},l):5===u?(t[1]=t[1]||{})[n[++r]]=l:6===u?t[1][n[++r]]+=l+"":u?(o=e.apply(l,ne(e,l,_,["",null])),t.push(o),l[0]?n[0]|=2:(n[r-2]=0,n[r]=o)):t.push(l)}return t},_e=new Map,te=function(e){var n=_e.get(this);return n||(n=new Map,_e.set(this,n)),(n=ne(this,n.get(e)||(n.set(e,n=function(e){for(var n,_,t=1,o="",r="",u=[0],l=function(e){1===t&&(e||(o=o.replace(/^\s*\n\s*|\s*\n\s*$/g,"")))?u.push(0,e,o):3===t&&(e||o)?(u.push(3,e,o),t=2):2===t&&"..."===o&&e?u.push(4,e,0):2===t&&o&&!e?u.push(5,0,!0,o):t>=5&&((o||!e&&5===t)&&(u.push(t,0,o,_),t=6),e&&(u.push(t,e,0,_),t=6)),o=""},i=0;i<e.length;i++){i&&(1===t&&l(),l(i));for(var c=0;c<e[i].length;c++)n=e[i][c],1===t?"<"===n?(l(),u=[u],t=3):o+=n:4===t?"--"===o&&">"===n?(t=1,o=""):o=n+o[0]:r?n===r?r="":o+=n:'"'===n||"'"===n?r=n:">"===n?(l(),t=1):t&&("="===n?(t=5,_=o,o=""):"/"===n&&(t<5||">"===e[i][c+1])?(l(),3===t&&(u=u[0]),t=u,(u=u[0]).push(2,0,t),t=0):" "===n||"\t"===n||"\n"===n||"\r"===n?(l(),t=2):o+=n),3===t&&"!--"===o&&(t=4,u=u[0])}return l(),u}(e)),n),arguments,[])).length>1?n:n[0]}.bind(p);e.h=p,e.html=te,e.render=function(e,t,o){var r,u,l;_.__&&_.__(e,t),u=(r="function"==typeof o)?null:o&&o.__k||t.__k,l=[],D(t,e=(!r&&o||t).__k=p(d,null,[e]),u||i,i,void 0!==t.ownerSVGElement,!r&&o?[o]:u?null:t.firstChild?n.call(t.childNodes):null,l,!r&&o?o:u?u.__e:t.firstChild,r),w(l,e)},e.Component=v,e.createContext=function(e,n){var _={__c:n="__cC"+l++,__:e,Consumer:function(e,n){return e.children(n)},Provider:function(e){var _,t;return this.getChildContext||(_=[],(t={})[n]=this,this.getChildContext=function(){return t},this.shouldComponentUpdate=function(e){this.props.value!==e.value&&_.some(g)},this.sub=function(e){_.push(e);var n=e.componentWillUnmount;e.componentWillUnmount=function(){_.splice(_.indexOf(e),1),n&&n.call(e)}}),e.children}};return _.Provider.__=_.Consumer.contextType=_},e.useState=j,e.useReducer=G,e.useEffect=function(e,n){var t=$(F++,3);!_.__s&&Z(t.__H,n)&&(t.__=e,t.__H=n,L.__H.__h.push(t))},e.useLayoutEffect=z,e.useRef=function(e){return W=5,J(function(){return{current:e}},[])},e.useImperativeHandle=function(e,n,_){W=6,z(function(){"function"==typeof e?e(n()):e&&(e.current=n())},null==_?_:_.concat(e))},e.useMemo=J,e.useCallback=function(e,n){return W=8,J(function(){return e},n)},e.useContext=function(e){var n=L.context[e.__c],_=$(F++,9);return _.c=e,n?(null==_.__&&(_.__=!0,n.sub(L)),n.props.value):e.__},e.useDebugValue=function(e,n){_.useDebugValue&&_.useDebugValue(n?n(e):e)},e.useErrorBoundary=function(e){var n=$(F++,10),_=j();return n.__=e,L.componentDidCatch||(L.componentDidCatch=function(e){n.__&&n.__(e),_[1](e)}),[_[0],function(){_[1](void 0)}]}});
+
+</script>
+<script>
+// Jardin d'idées — version autonome (Preact + htm, sans build).
+// Séance du soir : descendre, déposer ses pensées en constellation, sentir, choisir, puis voyager
+// dans des paysages nés des mots de la soirée.
+(function () {
+'use strict';
+const { html, render, Component: PComponent } = window.htmPreact;
+class DCLogic extends PComponent {
+  forceUpdate() { this.setState({ tick: (this.state.tick || 0) + 1 }); }
+}
+// ---------- musique d'ambiance générative (Web Audio, aucun fichier son) ----------
+// Nappes lentes sur des accords modaux et vagues calées sur la respiration, avec réverbération (piano retiré à la demande de Ryan).
+// Rien n'est rejoué à l'identique : accords, notes et silences sont tirés au hasard à chaque fois.
+const Ambient = (function () {
+  let ctx = null, waveLp = null, waveG = null, foamG = null, waveNext = 0, master = null, dry = null, wet = null, on = false, timers = [], chord = 0, mel = 7;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // la mineur / do majeur, couleurs de 7e et de 9e
+  const CHORDS = [
+    [41, 48, 52, 55, 57],   // Fa maj7(9)
+    [45, 52, 55, 59, 60],   // La m9
+    [38, 45, 48, 52, 53],   // Ré m9
+    [36, 43, 52, 55, 59],   // Do maj7
+    [43, 50, 55, 57, 59],   // Sol 6/9
+  ];
+  const SCALE = [57, 60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84];   // la pentatonique, du la3 au do6
+  function later(fn, s) { const id = setTimeout(() => { timers = timers.filter((t) => t !== id); if (on) fn(); }, s * 1000); timers.push(id); }
+  function impulse(sec, decay) {
+    const n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch); let lp = 0;
+      for (let i = 0; i < n; i++) { const t = i / ctx.sampleRate; lp += 0.35 * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.exp(-t * decay) * (t < 0.03 ? t / 0.03 : 1); }
+    }
+    return b;
+  }
+  function init() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ctx = new AC();
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0; master.connect(comp);
+    dry = ctx.createGain(); dry.gain.value = 0.55; dry.connect(master);
+    const rv = ctx.createConvolver(); rv.buffer = impulse(5.5, 0.95);
+    wet = ctx.createGain(); wet.gain.value = 0.6; wet.connect(rv); rv.connect(master);
+    // vagues calées sur la respiration de l'écran (cycle de 10 s sur l'horloge : 4 s inspiration, 6 s expiration)
+    const nb = ctx.createBuffer(2, ctx.sampleRate * 6, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const nd = nb.getChannelData(ch); let p = 0; for (let i = 0; i < nd.length; i++) { p = 0.985 * p + 0.015 * (Math.random() * 2 - 1); nd[i] = p * 4 + (Math.random() * 2 - 1) * 0.04; } }
+    const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+    waveLp = ctx.createBiquadFilter(); waveLp.type = 'lowpass'; waveLp.frequency.value = 300; waveLp.Q.value = 0.3;
+    waveG = ctx.createGain(); waveG.gain.value = 0;
+    const fz = ctx.createBiquadFilter(); fz.type = 'bandpass'; fz.frequency.value = 2600; fz.Q.value = 0.5;
+    foamG = ctx.createGain(); foamG.gain.value = 0;
+    ns.connect(waveLp); waveLp.connect(waveG); ns.connect(fz); fz.connect(foamG);
+    // vagues un peu lointaines : plus de réverbération que de son direct, pour rester sous la musique
+    const wd = ctx.createGain(); wd.gain.value = 0.5; wd.connect(dry);
+    waveG.connect(wd); waveG.connect(wet); foamG.connect(wd); foamG.connect(wet); ns.start();
+    return true;
+  }
+  function out(node, w) { node.connect(dry); const s = ctx.createGain(); s.gain.value = w; node.connect(s); s.connect(wet); }
+  // une nappe : deux oscillateurs légèrement désaccordés, filtrés, attaque et extinction lentes
+  function padNote(m, t, dur) {
+    const f = mtof(m), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(380 + rnd(0, 250), t); lp.frequency.linearRampToValueAtTime(700 + rnd(0, 400), t + dur * 0.5); lp.frequency.linearRampToValueAtTime(400, t + dur + 6); lp.Q.value = 0.4;
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    const peak = 0.022 * (m < 45 ? 1.2 : 1);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 5); g.gain.setValueAtTime(peak, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + 7);
+    [['triangle', -5], ['sawtooth', 6]].forEach(([ty, dt], i) => {
+      const o = ctx.createOscillator(); o.type = ty; o.frequency.value = f; o.detune.value = dt + rnd(-2, 2);
+      const og = ctx.createGain(); og.gain.value = i ? 0.35 : 1; o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + 7.5);
+    });
+    lp.connect(g); if (pan) { pan.pan.value = rnd(-0.5, 0.5); g.connect(pan); out(pan, 0.9); } else out(g, 0.9);
+  }
+  // piano : partiels légèrement inharmoniques, chacun avec sa propre extinction, plus un coup de marteau
+  function piano(m, t, v) {
+    const f = mtof(m), B = 0.00035, bus = ctx.createGain(), lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 1400 + 3800 * v; lp.frequency.setTargetAtTime(900 + 1200 * v, t + 0.05, 1.2);
+    bus.gain.value = 0.16 * v; bus.connect(lp);
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (pan) { pan.pan.value = Math.max(-0.6, Math.min(0.6, (m - 70) / 25)); lp.connect(pan); out(pan, 0.75); } else out(lp, 0.75);
+    const T0 = 4.2 * Math.pow(261.6 / f, 0.45), np = f > 900 ? 5 : 8;
+    for (let n = 1; n <= np; n++) {
+      const fn = f * n * Math.sqrt(1 + B * n * n); if (fn > 12000) break;
+      const amp = Math.pow(n, -1.35) * (n === 1 ? 1 : 0.8), tau = T0 / (1 + 0.55 * (n - 1));
+      [0, n === 1 ? 0.9 : 0].forEach((cents, k) => {
+        if (k && !cents) return;
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = fn; o.detune.value = cents;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp * (k ? 0.5 : 1), t + 0.006);
+        g.gain.setTargetAtTime(amp * 0.35 * (k ? 0.5 : 1), t + 0.01, 0.18);      // chute rapide après la frappe
+        g.gain.setTargetAtTime(0, t + 0.4, tau);                              // résonance longue
+        o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.4 + tau * 6);
+      });
+    }
+    const hb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.04), ctx.sampleRate), hd = hb.getChannelData(0);
+    for (let i = 0; i < hd.length; i++) hd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.006));
+    const hs = ctx.createBufferSource(), hf = ctx.createBiquadFilter(), hg = ctx.createGain();
+    hs.buffer = hb; hf.type = 'bandpass'; hf.frequency.value = Math.min(4000, f * 3); hf.Q.value = 1.2; hg.gain.value = 0.05 * v;
+    hs.connect(hf); hf.connect(hg); hg.connect(bus); hs.start(t);
+  }
+  // une vague par cycle : elle monte pendant l'inspiration, se retire pendant l'expiration
+  function curve(n, f) { const a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = f(i / (n - 1)); return a; }
+  function waves() {
+    const nowS = Date.now() / 1000, ct = ctx.currentTime;
+    let start = Math.ceil(nowS / 10) * 10; if (start < waveNext) start = waveNext;
+    for (let k = 0; k < 2; k++) {
+      const t = ct + (start + k * 10 - nowS); if (t < ct + 0.02) continue;
+      const up = (x) => 0.5 - 0.5 * Math.cos(x * Math.PI);
+      waveG.gain.setValueCurveAtTime(curve(64, (x) => 0.025 + 0.15 * up(x)), t, 3.98);
+      waveG.gain.setValueCurveAtTime(curve(96, (x) => 0.025 + 0.15 * Math.pow(1 - x, 1.6)), t + 4, 5.98);
+      waveLp.frequency.setValueCurveAtTime(curve(64, (x) => 260 + 700 * up(x)), t, 3.98);
+      waveLp.frequency.setValueCurveAtTime(curve(96, (x) => 260 + 700 * Math.pow(1 - x, 2.2)), t + 4, 5.98);
+      foamG.gain.setValueCurveAtTime(curve(64, (x) => 0.022 * Math.pow(Math.sin(Math.min(1, x * 1.4) * Math.PI), 2) * (x < 0.72 ? 1 : 0)), t + 3.6, 2.8);
+    }
+    waveNext = start + 20;
+    later(waves, waveNext - 12 - Date.now() / 1000);
+  }
+  function nextChord() {
+    const t = ctx.currentTime + 0.1, dur = rnd(14, 21);
+    let c; do { c = Math.floor(Math.random() * CHORDS.length); } while (c === chord && Math.random() < 0.85);
+    chord = c;
+    CHORDS[c].forEach((m, i) => { if (i === 0 || Math.random() < 0.85) padNote(m, t + i * rnd(0.2, 0.9), dur); });
+    later(nextChord, dur + rnd(-2, 1));
+  }
+  function phrase() {
+    let t = ctx.currentTime + 0.05; const n = Math.random() < 0.25 ? 1 : Math.floor(rnd(2, 5));
+    for (let i = 0; i < n; i++) {
+      mel = Math.max(0, Math.min(SCALE.length - 1, mel + [-3, -2, -1, -1, 1, 1, 2, 3][Math.floor(Math.random() * 8)]));
+      const v = rnd(0.35, 0.75) * (i === n - 1 ? 0.8 : 1);
+      piano(SCALE[mel], t, v);
+      if (Math.random() < 0.2) piano(CHORDS[chord][2 + Math.floor(Math.random() * 3)] + 12, t + rnd(0, 0.03), v * 0.6);   // tierce ou quinte grave
+      t += rnd(0.45, 1.4) * (i === n - 2 ? 1.4 : 1);
+    }
+    later(phrase, (t - ctx.currentTime) + rnd(3.5, 10));     // silences longs entre les phrases
+  }
+  function start() {
+    if (on) return; if (!ctx && !init()) return;
+    on = true; ctx.resume && ctx.resume();
+    const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(1.8, t + 3);
+    waveNext = 0; waves(); nextChord();   // nappes seules : Ryan a retiré le piano (phrase() reste disponible)
+  }
+  function stop() {
+    if (!on) return; on = false; timers.forEach(clearTimeout); timers = [];
+    const t = ctx.currentTime; [waveG.gain, waveLp.frequency, foamG.gain].forEach((pr) => pr.cancelScheduledValues(t + 0.05)); master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + 1.5);
+    setTimeout(() => { if (!on && ctx.suspend) ctx.suspend(); }, 1800);
+  }
+  return { start, stop, isOn: () => on };
+})();
+const LEX = 'DE LA LE ET LES EST EN DES UN QUE PAS UNE DU IL POUR DANS JE QUI AU CE SUR QU PAR ON NE PLUS AVEC MAIS SE VOUS ÇA TU ELLE SON AI OU SI SONT TOUT FAIT NOUS COMME ÊTRE BIEN ILS CETTE FAIRE SA AUX MÊME ME ONT ÉTAIT ÉTÉ MON SES LUI AUSSI PEUT DEUX LEUR MOI CES QUAND APRÈS SUIS TRÈS TOUS SANS AVOIR NON VA ENCORE ALORS AVAIT ENTRE TEMPS ANS AUTRES DIT MA PEU AUTRE FRANCE RIEN DIRE MONDE TE FOIS FAUT TOUJOURS VOIR BON CONTRE VOTRE AVANT DEPUIS DONC NOTRE SOUS JAMAIS VIE MOINS DONT TOI DÉJÀ QUOI SOIT TROP LEURS TON TOUTE CHEZ GENS JUSTE OUI VRAIMENT AINSI AS GRAND PAYS FRANÇAIS MES BEAUCOUP JOUR QUELQUES COMMENT ES PREMIER SERA NOS PARCE PERSONNE CELA TROIS HOMME ICI PARIS TOUTES VU CAS CHOSE DOIT PARTIE CAR EU MAL PREMIÈRE BONNE FIN MIEUX PENDANT PETIT PUIS ANNÉE CET CEUX ELLES MOMENT PLACE PLUSIEURS POURQUOI TA VILLE JOURS MOIS VERS HISTOIRE MORT SAIS ANNÉES FAIS NOUVEAU NOUVELLE PART TRAVAIL COMPTE MERCI PRENDRE VEUT ÉTAT ALLER COURS PEUX POLITIQUE RESTE VEUX VOS CELUI CHAQUE GRANDE PERSONNES FEMME NOM PRIX ÉGALEMENT POINT SEUL VAIS EUX LIEU LORS VRAI DROIT SELON COUP METTRE SERAIT PENSE QUELQUE TANT AVAIS GROUPE MAINTENANT MAISON SAINT TÊTE ÉTAIENT AIME AURAIT AVONS ENFANTS FAMILLE PARLER SUITE ASSEZ BESOIN DEMANDE GENRE SAVOIR SOCIÉTÉ TROUVE CELLE CÔTÉ PASSE POUVOIR QUESTION RAISON SENS AILLEURS AVEZ CERTAINS CI DEVANT DIS JEU SOIR SOUVENT EFFET GÉNÉRAL JEAN NI PARTIR SURTOUT ÉQUIPE CHOSES DERNIER ENFIN FONT NOMBRE PARLE PORTE SEULEMENT SITE EAU ENSEMBLE HOMMES PETITE FEMMES MÈRE PASSER PRÈS QUEL TES VOIS AUCUN LOI PARTI PRIS PÈRE RAPPORT PEUVENT PU TROUVER AUTANT FACE FILLE FUT GOUVERNEMENT GROS GUERRE NIVEAU POURRAIT QUATRE SEMAINE SERVICE SEULE ACCORD ARTICLE DONNE DONNER LIGNE PROBLÈME PRÉSIDENT VIENT CAUSE CROIS DIEU DÉBUT EXEMPLE FILS JEUNE MIS SYSTÈME AIR AUCUNE BAS CENTRE FAÇON HEURE HEURES LOIN POSSIBLE PROJET CONSEIL DERNIÈRE IDÉE NOTAMMENT NUIT VONT ÉTAIS ARGENT TOUR VUE ÊTES AN AURA DESSUS FILM MEILLEUR CORPS ENSUITE FORME HAUT OR PLUTÔT THE ARRIVE AVAIENT CHEF EUROPE FORT PUBLIC TARD AYANT MAIN TERRE TITRE MATIN MISE PLAN SAISON SAIT TYPE AFIN AH AIDE BELLE CHOIX FRANÇAISE LONG MINUTES RETOUR SITUATION SOMMES VITE YEUX AMOUR BASE JOURNÉE NORD DEVRAIT ETC GRÂCE MOYEN ORDRE PREND ÉCOLE ÉTANT BUT CINQ MANIÈRE MARS PIERRE QUÉBEC SEMBLE SUJET TRUC AGIT ENFANT MINISTRE NOUVELLES PARFOIS QUELLE RUE SUD SUPER UNIS VIDÉO AMIS ART BEAU COMPRIS GAUCHE LIVRE MUSIQUE RÉGION ENTREPRISE JEUNES LONGTEMPS MATCH PERMET SIMPLE VOILÀ VOIT CHAMBRE DEUXIÈME IMPORTE IN JUIN LORSQUE MAI PEUR PLEIN POLICE SEPTEMBRE SÉCURITÉ SÉRIE ANCIEN ANGLAIS CERTAINES GRANDS IMPORTANT JOUER MEMBRES MERDE PARMI PEINE PRESQUE SERVICES TELLEMENT ÉPOQUE ALLEZ DOUTE FORCE LIRE MARCHÉ MOT POINTS RECHERCHE SANTÉ SERONT TRAIN VOIX ÉCRIT AFFAIRES AUTOUR AVIS CEPENDANT FAITES HIER JUILLET MILLIONS NATIONALE NOMBREUX PARENTS PROPRE RENDRE VIVRE DROITE ENVIRON FOND MEC MESURE OUAIS POURTANT ABORD AFFAIRE ENVIE GARS LAQUELLE NOUVEAUX OCTOBRE POUVEZ SIÈCLE SORTIR TERME VIENS VOITURE AIT AVRIL DROITS FRANÇOIS FRÈRE JANVIER JEUX POPULATION QUESTIONS ROI VENIR ACTION CLUB CULTURE CŒUR DIFFICILE EXISTE LAISSE MALGRÉ MILIEU OF PRODUIT PROGRAMME PROPOS ROUTE ÉTATS DERRIÈRE DIRECTION DOIVENT EMPLOI FEU MOTS MÊMES PÉRIODE TEL ÂGE ARMÉE BOIS CHANCE CONFIANCE CROIRE DATE DIX DÉCEMBRE LAISSER MANQUE MODE NOVEMBRE PETITS PLAISIR PRODUITS RENCONTRE RÉSULTATS SIX VAS AOÛT AURAIS BLANC CANADA CLASSE COMMENCE COMPRENDRE DEMAIN DEMANDER FORMATION LISTE PHOTO RÔLE ATTENTION BOUT CONDITIONS ESPRIT ESPÈRE GARDE INTERNET INTÉRIEUR INTÉRÊT MOUVEMENT NOIR ORIGINE PRÉSENTE REGARDE ROUGE SORTIE AUTEUR BONJOUR FÉVRIER II JUSTICE LANGUE MEILLEURE MET OCCASION OFFRE PERDU POLITIQUES QUALITÉ RISQUE SCÈNE SINON TRAVAUX VOICI APPELLE CADRE CHANGER ENTREPRISES GRANDES LIBRE PREMIERS PRODUCTION SEMAINES VIEUX CONNAIS FACILE IMAGE LIEN MER PHOTOS PIRE RESTER SAUF SOURCE TROISIÈME AIDER AMI CAMPAGNE COUPE COUR DURANT FAISAIT OBJET OH PARTOUT PLUPART PROBLÈMES SECONDE VALEUR ÉTUDE ÉTUDES CHACUN CHER DEVIENT DONNÉES HEIN HORS JOUE LEQUEL MONTRE NATIONAL PARTICULIER PENSER POSTE PRÉSENT PUBLIQUE RÉPONSE RÉSEAU SALLE TEXTE VEULENT APPEL CELLES CERTAIN CONTRÔLE DOIS MESSAGE POSITION RÉPUBLIQUE SUCCÈS ÉCONOMIQUE ACTIVITÉ AMÉRICAIN ASSOCIATION CARTE CHERCHER CONNU CRÉATION DEVENIR EUROS EXPÉRIENCE FILLES FONCTION IMPRESSION LOUIS NATURE PUTAIN SIMPLEMENT TRAVERS ALLEMAGNE ANNONCE ARRÊTER BIENTÔT CHEMIN DEMI DIFFÉRENTS DIRECTEUR ESPACE LIBERTÉ MARIAGE NEW ORGANISATION PASSAGE PRÉSENCE SEIN SORT ZONE ÉCONOMIE BUREAU COMPAGNIE ENTRÉE MAINS MOYENNE OK PIED PRESSE PRISE RÉALITÉ SOCIAL SORTE UNIVERSITÉ UTILISER ŒUVRE ACCÈS COMMISSION DIFFÉRENTES DIMANCHE DÉPART GÉNÉRALE LIT MARIE MAUVAIS NUMÉRO PUISQUE REGARDER SOIENT SOLEIL TAUX TRAVAILLER VOIE ACHETER AFRIQUE ATTENDRE BRAS CHARGE EX FINALEMENT FINI HAUTE MANGER MARQUE MOYENS PERDRE PIÈCES PRATIQUE SOCIALE VICTOIRE VÉRITÉ BEN CHERCHE COMMUNAUTÉ DOMAINE IDÉES MONSIEUR NOMBREUSES PAYER PEUPLE PROCHE PUBLIÉ QUANT REÇU RÉPONDRE SUIVRE AUPRÈS CODE ENTENDU FAISANT GAGNER HONNEUR JOURNAL MATIÈRE OUEST PERMIS RAPIDEMENT RETROUVER RÉSULTAT SEPT SOIRÉE SOL SPORT TÉLÉPHONE VERSION AND ARMES ARRIVER ARRIVÉE CONSTRUCTION DEVOIR DOUBLE INFORMATION MIDI MISSION MOITIÉ PAGE PIÈCE POURRA PROCHAINE PRÊT REND TECHNIQUE UNION VOYAGE ÉNERGIE ÉVITER ARRÊTE ARTICLES BORD COMBIEN CONTINUE CONTRAIRE COURANT DERNIERS DEVAIT ENTENDRE FAITS FAUTE FERA FINALE HEUREUX IMPOSSIBLE JOUEUR LONGUE NÉCESSAIRE PAUL PORTER POUVAIT SAMEDI SANG SECOND STYLE SÉRIEUX TERRAIN VILLES ÉGLISE COMPRENDS CRÉER DÉCISION DÉFENSE DÉSORMAIS FRAIS HÔTEL INSTANT LIVRES MAJORITÉ MODÈLE OBTENIR OUTRE PAIX PUISSE RAPPELLE SOLUTION TANDIS ACTUELLEMENT ASSEMBLÉE BANDE COMMUNE COMPREND CONTRAT FAUX FORCES GROUPES MORTS NOTE SUFFIT TOTAL TÔT VOL VOULU ÉLÉMENTS AVENIR BONS CRITIQUE DEHORS DERNIÈRES DEVENU DIRECTEMENT DISCOURS DUR EXPLIQUE FORTE FÊTE INFORMATIONS JOUEURS MAÎTRE PERSONNEL PETITES PREMIÈRES PREUVE PRISON PROPOSE VENDREDI ÉDUCATION ADRESSE APPRENDRE ATTAQUE AVANCE CECI COURT DOS ENDROIT ESSAYER EXACTEMENT GRAVE HUIT LUMIÈRE MEILLEURS MÉDIAS RETROUVE RÉGIME TOUTEFOIS ACTIVITÉS ARRIÈRE BONNES COMMENCER COMMERCE COMPLÈTEMENT FAITE FILMS GROSSE HABITANTS MICHEL MONTRER PHYSIQUE QUARTIER RENDEZ TELLE TERRITOIRE UNIQUE VENTE VIA VIS APPELÉ CHANGEMENT CONCERNANT CONNAÎTRE CUL EUROPÉENNE LETTRE LIEUX LYON PAROLE PIEDS PRINCIPE PROCHAIN PROJETS RADIO RELATIONS RÈGLES TABLE VAUT ÉDITION ÉLECTIONS ANALYSE ASSURER CARRIÈRE CHINE COMMUN COULEUR DISENT DURÉE ERREUR ESPÈCE FAIBLE IMPORTANTE KM LARGE LUNDI MAUVAISE MEMBRE MINISTÈRE MONTRÉAL NEUF OBJECTIF PRO PROBABLEMENT RELATION RENDU RESPECT RESPONSABLE SECTEUR SOUTIEN TO TOMBER UTILISÉ VACANCES ACTIONS AL ALLAIT AMÉRICAINE CHANGE CON CONCOURS COUPLE COURSE DIFFÉRENCE DÉCIDÉ FONDS FOU GESTION JUGE MESURES MME MÈTRES NORMAL OUVERTURE POIDS RÉUSSI SERT SOCIAUX SUIVANT SUIVI TAILLE VIENNENT VILLAGE VISITE VOULAIT VOULEZ ABSOLUMENT BREF CIEL CLAIR COMBAT COMITÉ CONTINUER DIRAIT FALLAIT MM MÉMOIRE OUVERT PROTECTION REVENIR SIGNE SUISSE TENIR TIENT TRUCS YORK ALBUM ANCIENNE ANTI ATTEND BAH CINÉMA CRISE DAVID ESPAGNE EXPLIQUER GARDER GÉNÉRALEMENT HISTORIQUE INDUSTRIE MALADIE MILITAIRE MONDIALE MÉDECIN PERMETTRE PHILIPPE PRENDS RUSSIE SOI TIENS VALEURS VOTE VOULOIR ÉCOUTE ÎLE ANIMAUX APPLICATION BANQUE CHANSON DÉPARTEMENT FERME FINAL MACRON MAIRE OPÉRATION PARC PARTIES PLEINE POSE RAISONS SEIGNEUR SORTI TRAITEMENT VISAGE VÉRITABLE ÉCRIRE ANCIENS AVION CALME CHIEN COOL EH ENQUÊTE ENVOYER FACEBOOK IMAGES ITALIE LIGUE LIMITE PARFAIT PORT PROFESSEUR SEULS TRANSPORT VITESSE ÉTRANGER AMÉRICAINS CHARLES CHEVEUX DOLLARS DOSSIER HIVER HÔPITAL IMPORTANCE LUTTE MARINE OUVRIR PRESSION PUISSANCE RELIGION ST STADE THÉÂTRE VOLONTÉ VRAIE ÉLÈVES ÉVOLUTION ADORE BELGIQUE CAMP DRÔLE DÉBAT JOHN OUBLIER PAUVRE PROPRES REGARD REPRÉSENTE REVIENT RÊVE SCIENCE SOUHAITE TOUCHE TRAVAILLE UTILISATION VOULAIS ÉTUDIANTS ABSENCE AMÉRIQUE ANGLETERRE BLANCHE CAPABLE CITÉ CLIENTS CONNAISSANCE COUPS DELÀ END HABITUDE JACQUES POSER PRINCIPAL PUBLICS ROYAUME RUSSE RÉFÉRENCE SCIENCES SECRET TOMBE TOP TOTALEMENT USAGE WEEK ÉMISSION AURAIENT BEAUX CHAÎNE CHINOIS CLASSIQUE COMPTES CONCERNE CONTACT CRÉÉ DAME DIRECT DIVERS EFFETS ENVERS EXPRESSION FACILEMENT FER FIL FROID FRÈRES FUTUR GAZ LIGNES MALADE NOUVEL PAREIL PRIVÉ PROCÈS RAPIDE RÉSEAUX RÉUNION RÉVOLUTION TABLEAU TENDANCE VINGT VIT ATTEINT BOULOT BÉBÉ CHOISI FAMILLES FASSE FINIR GAGNÉ GOÛT HUMAIN LETTRES LOIS LONDRES MADAME OUBLIÉ PARLEMENT PEAU SURFACE TELS UNIQUEMENT VENDRE VENU VICTIME ÉCOLES ÉLECTION ÉPISODE ÉQUIPES ÉVIDEMMENT AIMERAIS ALLEMAND APPRIS ARRÊT AVOCAT BONHEUR BUDGET CARACTÈRE CERTAINE CHOISIR COMPTER CONNAÎT CONSOMMATION CRU DEDANS DÉCOUVRIR ENSEIGNEMENT HOLLANDE LENDEMAIN LU MAGNIFIQUE MARI MUSÉE POPULAIRE PRINCE PROVINCE PS RENTRER RESSOURCES RETRAITE REVENU SAC SECRÉTAIRE SIÈGE SOURCES SUPÉRIEUR SURPRISE VENT ACTE BOUCHE CAPACITÉ CENTRALE CHAUD CONTEXTE DESSOUS DISAIT EXTÉRIEUR FAUDRA GUEULE HAUTEUR NAISSANCE NICOLAS OPPOSITION OUVRE PAGES PROCESSUS RECEVOIR RECHERCHES RENCONTRER RIRE RÉALISÉ SALUT SECONDES SERVIR SŒUR VICTIMES VIN ACTUEL APPROCHE CANDIDAT CAPITAINE CAPITALE CROIT DÉSOLÉ EUROPÉEN FAVEUR FRONT MARSEILLE MÉRITE NOMS NOËL PAPIER PORTES PRÉSENTER PRÉVU REGARDEZ SITES SOCIÉTÉS TRIBUNAL TÉLÉ ACCIDENT COURAGE DITES ENTRER ENVOYÉ FESTIVAL JEUDI JOURNALISTE NUL PERTE POSSIBILITÉ RICHE RÉGIONS SAINTE SERAIENT SERAIS TERMES TUER UNITÉ ANNIVERSAIRE BELLES BRUXELLES CAFÉ CHAT CHIFFRES COIN COULEURS EL FAUDRAIT IDENTITÉ INTÉRESSANT LANCE LARGEMENT MARTIN METS MI MOINDRE NO PARCOURS PARFAITEMENT PARTAGE PARTIS PONT PROTÉGER PRÉFÈRE REMETTRE SCIENTIFIQUE SOMME SUJETS TIRER TITRES VIDÉOS VIOLENCE VOIRE ÉLEVÉ APPELER ATTENDS BEAUTÉ BLEU BUTS CHAMP CONFÉRENCE CUISINE CÔTÉS DANGER DÉPUTÉ FOI FOOTBALL GOOGLE INTÉRÊTS LYCÉE MAISONS MERCREDI MILLIARDS MOURIR OBJETS OPINION PARTICIPER PERSONNAGE PLACES PLANÈTE QUÉBÉCOIS RETARD SAVENT SEXE SITUÉ TENU THÉORIE VERRE ACTUELLE AGENCE ARTISTE ARTISTES ASSURANCE AUTORITÉ AVIONS BUS CERTAINEMENT CITOYENS CLAIREMENT COLLECTION CONSCIENCE CONTENT CROISSANCE CÉLÈBRE DAVANTAGE DISTANCE DÉTAILS ENTIER EXPOSITION EXTRÊME FIGURE IMAGINE INFLUENCE LECTURE MAMAN MASSE MATCHS MODERNE MUR NOIRE NÉANMOINS PENSÉE PRIVÉE PROPRIÉTAIRE PROPRIÉTÉ QUITTER QUOTIDIEN RISQUES SOLDATS TRISTE TUÉ TWITTER VERT VIDE ÂME ÉCHANGE ÉLU ÉNORME ÉVÉNEMENTS ACTES ATTEINDRE BIZARRE CATÉGORIE COMMUNES CONSEILS CONTENU DOMMAGE DÉCOUVERTE EMPIRE ENTIÈREMENT ESPOIR EXISTENCE EXPLOITATION FONCTIONS MARDI OFFRIR PRENNENT RELIGIEUX ROME RÉSERVE SECTION SENT SIGNIFIE SOCIALES SPECTACLE TECHNIQUES ALGÉRIE ALLONS APPAREIL AURONT BRITANNIQUE CHÂTEAU CRÉDIT DISANT DON DÉCOUVERT EMPÊCHER ENTRETIEN FURENT INCROYABLE JEUNESSE LIENS MACHINE MILITAIRES MÉTHODE NATUREL OPÉRATIONS REVUE ROSE RÈGLE SALON SILENCE SU SYMPA TRAITÉ UNIVERS VENEZ VICE VISION ÉCRAN ACTEURS AUGMENTATION AUTEURS BRETAGNE BRUIT CLASSEMENT CONSEILLER DOCTEUR ENTEND FORMES FRANCHEMENT GÉNÉRATION HÉROS MECS PERSONNAGES POURRAIENT RACONTE RAPPELER REINE REJOINDRE RESSEMBLE ROMAN STAR STRUCTURE TEXTES TIERS VOITURES ÉCONOMIQUES ÉCOUTER ÉTAPE AJOUTER AVANTAGE BATAILLE BOÎTE CAPITAL CERTES CHEVAL CLIENT CONSÉQUENCES DANGEREUX DANSE DOCUMENTS DÉFENDRE EXERCICE FRANÇAISES INSTITUT INTERVENTION LOCAUX LOGIQUE MILLIERS MONTER OUVERTE PALAIS PASSANT PROCHES REPRENDRE REVOIR ROBERT RÉALISER RÉCEMMENT SAVEZ SENTIMENT SOIN STATISTIQUES STATUT SÉLECTION SÛREMENT TENTE TYPES VIVANT WEB ZONES ÉTRANGERS ARTS BAISSE BESOINS CANDIDATS CLAUDE COLLÈGE CONSTRUIRE DOMICILE EFFORTS EMPLOYÉS EXAMEN HUMAINE MAX MOTEUR OFFICIEL OUVRAGE PARTAGER PATRON PERMETTANT POSSÈDE POURRAIS PRINCIPAUX PRÉPARER RENTRE REVENUS RÉDUCTION RÉEL RÉFORME SOUVENIR SUIT TENTER TEST TRANSPORTS UTILE ACHAT BORDEAUX BÂTIMENT CERVEAU CIVILE COMMENTAIRES CONCEPT DISPOSITION DÉPUTÉS ENVOIE FORTEMENT HUMAINS INDÉPENDANCE JAPON JUSTEMENT LANCER MATÉRIEL MONTANT NATIONS NOMMÉ NOTES PARAÎT PARLES QUATRIÈME QUITTE RÉACTION RÉDUIRE RÉPOND SENTIR SOURIRE TOURNER VAN AGIR ALCOOL AMIE ARME AUTREMENT BATTRE CARTES COÛT DIFFÉRENT DISPONIBLE FLEURS III INDIQUE INTENTION JARDIN LAC MARC MINUTE MONDIAL OBLIGÉ PATRIMOINE PENSEZ PHASE PUBLIQUES RARE SOINS SOIS SUPÉRIEURE SÉANCE SÉRIES THOMAS TV URGENCE VÉCU YOU ACCEPTER AGENT AGRICULTURE ALLÉ AMÉLIORER ATTENDANT AUTO CANCER CHAMPIONNAT CHASSE COMPLET COMPLEXE CONCERT CONSTITUTION DÉCLARATION DÉVELOPPER ESSAIE FN FORCÉMENT GÉRER HEUREUSEMENT IMPACT INSCRIT JOIE KILOMÈTRES LAURENT LESQUELS LOCAL MICHAEL MÉTIER NEZ OBTENU OCCUPE PRISES PROFITER REVANCHE SAUVER SAVAIS SCOLAIRE SPÉCIAL TOTALE TROUPES TROUVENT TÉLÉVISION VIEILLE ÉVÉNEMENT ACCUEIL AGENTS AIMER AURAI AUTORITÉS BERNARD BIENS BORDEL CADEAU CENT CHEFS CO COLÈRE CONDITION CONDUIT DIVERSES DORMIR DÉPEND EAUX ESPÈCES EXCELLENT FERAIT FOUTRE HASARD HTTP IMPORTANTS JAUNE JOLIE JÉSUS LONGUEUR MINIMUM MOMENTS MORTE MUSULMANS NUMÉRIQUE NÉCESSAIRES PERMETTENT PHRASE POINTE PRINCIPALE PROPOSITION PUBLICATION SECOURS SOMMET SYSTÈMES US ÉLECTRIQUE ŒIL ACHETÉ ACTEUR AJOUTE ARABE ASSURE AUGMENTER BAR BLAGUE CHAMPION CHUTE COMPLÈTE COMPÉTITION CRIME CROIX DESCRIPTION DEVRAIENT DIFFICULTÉS DURE DÉPENSES EFFICACE ESSAYÉ EUROPÉENS FICHE GARÇON HISTOIRES INTERDIT ISSUE JOURNALISTES JUIFS MILLE PAIN PAROLES PENSAIS PERD PLANS POUVONS PRATIQUES QUELLES QUELS REPAS RÉSISTANCE SOUTENIR SUIVANTE TERMINÉ VÊTEMENTS ÉCHELLE AIMES APPARTIENT AÉROPORT CANAL CHIER CHIFFRE COMTE CONSTITUE DÉFAUT ENFANCE ESTIME GARE GLACE HOMMAGE HUMANITÉ INFO INTÉRESSE LOGEMENT MAXIMUM MEILLEURES NICE PISTE PLAGE POLICIERS POST POUVOIRS PROCÉDURE PRODUIRE PROXIMITÉ PRÉCISE PRÊTS RESTENT STATION STRATÉGIE TELLES TERRES TOURNE VOLUME VOYEZ ÉGALITÉ ÉLUS BOIRE CHÔMAGE CLAIRE CLÉ COMPORTEMENT CONGRÈS CRITIQUES DEMEURE DISCUSSION DISTRIBUTION DIVISION DR DÉFINITION EFFORT IMPORTANTES LANGUES MANDAT MONTAGNE MÉDECINE NET NOIRS NOURRITURE PAPE PARLENT PHÉNOMÈNE PORTANT PORTÉE PRÉCÉDENT PRÊTE REFUSE RENCONTRES REPRISE REPRÉSENTANT RÉPONDU SALE TENUE TOULOUSE ŒUVRES AMOUREUX ANIMAL APPARTEMENT BATEAU BILAN BLANCS CABINET CAP CLASSES CONSIDÉRÉ DEMANDES DEVENUE DISPARU DONNENT DOULEUR DÉCÈS DÉMOCRATIE EMPLOIS ESPAGNOL FAIM FORMULE LAIT LUNE OFFICE ORDRES PEINTURE PRINTEMPS PROFIT PROGRAMMES RESTAURANT RETOURNER RUES SEINE TEMPÉRATURE UP VÉHICULE ALAIN ALLEMANDS ANDRÉ APPORTER ARRIVENT BALLE BARRE BIBLIOTHÈQUE CLIMAT CONFLIT DIFFICULTÉ ESSENTIEL EURO EXCEPTION EXTRÊMEMENT FOR FORÊT FRONTIÈRE GRATUIT GÉNIE HENRI HONTE INVITÉ ISLAM LOCALE MENACE METTENT MOBILE MOUVEMENTS OCCUPER ORANGE PAUVRES PAYÉ PRÉSENTATION QUANTITÉ RACE RARES RECONNU RÉELLEMENT SARKOZY SOLUTIONS THÈME TOURS USINE VINCENT AIENT AMBIANCE ANNE AVENTURE BLESSÉ CENTRAL CONTIENT DANIEL DESSIN DUC DÉCLARÉ DÉFAITE EMPÊCHE ERREURS FINANCES FINIT FOUS FÉDÉRATION HUILE INQUIÈTE ISRAËL JAMES LITTÉRATURE MESSAGES MIN MÉDECINS MÉTRO NATION PENSES PQ RAPPORTS RELATIVEMENT RIVIÈRE ROBE RÉALISATION RÉPONSES SALAIRE TOUCHER TRADUCTION TRANQUILLE TRENTE VÉRIFIER ÉCRITURE ÉPREUVE ÉTOILES ACADÉMIE AUPARAVANT BASSE BLACK BRÉSIL CHALEUR COMMANDE COMMENTAIRE CONCURRENCE CONDUITE DENIS DISCUTER DOIGTS DÉTAIL FIT FRUITS HAINE HEUREUSE HUMOUR INFORMATIQUE INTERNE LESQUELLES LÉGENDE MAGASIN MONTE ORGANISÉ PARFAITE PC PENSENT PLAÎT POSTES RANG RECOURS REPRISES RÉFLEXION SENTIMENTS SOUVENIRS TRADITION TRAVAILLEURS VEILLE VERRA VIENNE VIVE ÉLÉMENT ÉPOUSE AIMENT ALLIANCE APPAREMMENT ARBRE ASPECT ATTENDU AUQUEL BAC BEL COMPOSÉ CONCEPTION DÉCISIONS ENGAGEMENT ENNEMI EUH FONCTIONNE IMPÔT INDIVIDUS INITIATIVE INUTILE MAINTENIR MAROC MODÈLES NATURELLE OBJECTIFS PAPA PASSION POURRONT PROFIL PROPOSER PRÉPARATION RECORD REMPLACER RESPECTER RICHARD ROYAL SAVAIT SERAI SOUVIENS SÉRIEUSEMENT UNITÉS UNS ÉLECTRICITÉ APPARAÎT AVOUE BELGE BLOG CANADIEN CENTAINES CHAMPS CHANGEMENTS CHAPITRE CIRCULATION CONDUIRE CONVERSATION CORRESPOND COUCHER DEVRAIS DI ENTENDS ENTRAÎNEUR ESSAI FINANCEMENT FR GENTIL INFOS INSTITUTIONS JAPONAIS JUGEMENT LIMITES MARCHER MONNAIE MURS NANTES NEIGE NUCLÉAIRE PETER PLUIE POTE PRIMAIRE PROMIS RICHES RYTHME SYRIE UE UNI VÉLO YA ÉCHEC AMITIÉ ASSOCIATIONS BAIN CHANCES CONSTRUIT CONSÉQUENCE DENTS DEVONS DIRAIS DOUX ENCEINTE FANS LAISSEZ LANGAGE LILLE LÉGÈREMENT MANGE ORIGINAL PEN PERSO PHILOSOPHIE PLATEAU POUVANT PRINCIPALES QUASI REMISE RUSSES RÉCUPÉRER RÉDUIT RÉSIDENCE SALARIÉS SEMBLENT SITUÉE TALENT TOURISME TRAITER VENAIT VENDU VENUS VRAIS ÉTRANGÈRES APPREND ARCHIVES ARRÊTEZ BRAVO CHANSONS COMMANDANT COMMERCIAL CONVENTION COUCHE COUVERTURE DISPOSE DOCUMENT DOMAINES DÉTESTE EMPEREUR FIER GEORGE GROSSES IMPÔTS ITALIEN LEVER MINI MÉTHODES OPTION ORIENT PATRICK PLANTES POLICIER PP PROMOTION PRÉCIS PRÉSENTS REMARQUE RÈGLEMENT SACRÉ SCÉNARIO SIGNES SOCIALISTE SOYEZ SPÉCIALE SURVEILLANCE TAS TECHNOLOGIE TORT TOURNÉE TROU VENUE VOIES VOISINS VOTER VÉHICULES ÉTUDIANT AFFICHE ALLEMANDE APPORTE ARABES ARBRES CACHE CAISSE CASSE CENTRES CM COLLECTIF COMPLIQUÉ CONDAMNÉ CONSISTE COUPER EUT EXCUSE EXPRIMER FERMER HAUSSE JOLI JOURNAUX JUDICIAIRE LIBÉRATION MAIRIE MANUEL MILLION MINISTRES MR OFFICIELLE ONE ORGANISME PASSENT PASSÉE PERSONNALITÉ PRINCESSE PROGRÈS PROUVER PUISSANT QUARTIERS RESPONSABLES RETIRER RETOURNE REÇOIT RÉFLÉCHIR RÉSUMÉ SUFFISAMMENT TIRE VASTE VOUDRAIS YOUTUBE ÉQUILIBRE ACCEPTE ALEXANDRE ATTENTE BY CERCLE CESSE CHARGES CHIENS CONNUE COURTE DETTE DOIGT DOUCE DOUZE DÉMOCRATIQUE EXEMPLES FENÊTRE FORMER FOURNIR FRAPPE GRÈVE HA IMAGINER INDE JUSQUE MEURTRE MISES MÉLANGE NORMALEMENT OMBRE PERSONNELLE PILOTE PLAT REPRIS SAN SERVI SURPRIS TERRIBLE ÉTABLIR ÉTAGE ACTUALITÉ AGRÉABLE ASIE AVANCER AVANTAGES BIENVENUE BÊTE CATHOLIQUE CHAMPIONS CHAUSSURES CHRÉTIENS CIBLE CITY DEVRA DONNÉE DÉCIDER DÉCRIT ENDROITS FORMAT GÉNIAL INSTALLER IS JAMBES LIEUTENANT LIVE LIÉ LOCALES MAGAZINE MARCHÉS NULLE OLIVIER PARTENAIRE PARTICULIERS PATIENTS PERFORMANCE PLAINTE PORTABLE PORTRAIT PRENEZ PREUVES ROUGES ROUTES RÉUSSIR RÊVES SCORE SORS SUPERBE TOURNOI VENTES VIANDE VIERGE WASHINGTON ÉTRANGE ANTOINE ATTITUDE BALLES BATTERIE CHACUNE CHRIST COLONEL COMMIS COMPOSITION CONTENTE CONVAINCRE COPINE COURSES DEVEZ DIFFUSION DIFFÉRENTE DIRIGEANTS EMMANUEL ENTIÈRE ESSENCE FONDATION GUIDE IMMOBILIER IMPOSE IMPOSER JETER JOSEPH LIÉS NORMALE NÉCESSITÉ OUVRAGES POISSON POPULATIONS RECONNAÎTRE RÉGLER SIMPLES SPÉCIALISTE STAGE SUPPOSE TOM USA VIVENT ÉVIDENT ACQUIS ACTIF ALLAIS AUTOMNE BLOC CHOCOLAT COLLÈGUES CONFIRME EXTRAIT FINANCIÈRE FIXE FOULE FÉDÉRAL GAY GRÈCE GUILLAUME HAUTS IMMENSE IMMEUBLE INTERVIEW INVERSE LOL LONGUES LÉGER MACHINES MALADIES ORDINATEUR OS OUTILS POUVAIS PRINCIPES PRÉCISÉMENT PRÉPARE PUB PÊCHE RAREMENT RE RECETTES RENTRÉE SOUCI SOUMIS SPORTS SÉJOUR TAXE TRANSFERT TURQUIE VIGUEUR VOIENT VOILE ZÉRO ALLANT APPLE AUREZ BANQUES BILLETS CALCUL CHEVAUX CHOC CIVIL CLÉS CONNAISSENT DISQUE DÉCRET DÉSIR DÉTERMINER ENLEVER ENTRAÎNEMENT EXPÉRIENCES FABRICATION GARÇONS GEORGES HARRY IV LOURD MENER MICRO MONT MORALE NIVEAUX OBLIGATION OFFICIER POCHE PRENANT PRÉNOM ROCK RÉELLE SOLIDE TENTATIVE VALLÉE ÉGARD ÉMISSIONS AGRICOLE APPLIQUER ATTAQUER AUTORISATION BASES CIRCUIT COURIR DÉBATS DÉJEUNER DÉLAI EFFICACITÉ EMPLOYÉ ENNEMIS EXPERTS FAN FEUILLES GO IDÉAL INDIVIDU INTELLIGENCE LOIRE LUC MENTION METTANT NÉE OFFERT ORGANISER PARTENAIRES PAUSE PORTENT PROPOSITIONS QUART REMIS RIDICULE RÉPUTATION SECONDAIRE SEULES SOUCIS STUDIO SUCRE SÉNAT TRAFIC UTILISATEURS VENANT VIOLENCES VOISIN ÉCHANGES ÉLECTEURS ÉTUDIER AFFIRME ANGLE APPUI ATTAQUES AURAS BERLIN BIG BILLET BIÈRE BÂTIMENTS CACHER CHÈRE CLUBS COMPÉTENCES COUPABLE CULTUREL CÉRÉMONIE DEBOUT DISAIS DROGUE DÉCOUVRE DÉTRUIRE ENFER EUROPÉENNES FRONTIÈRES GARDIEN GENÈVE GESTE IT JACK JUGER MAJEUR MEURT MÈNE NOTION PARDON PARTICIPÉ POSSIBLES POURSUIVRE POUSSE RACONTER RELÈVE RÈGNE RÉCIT SALLES SOMMEIL SUICIDE TOME TRACES TÂCHE ULTRA ÉTABLI ACCUEILLIR ALPES ASSOCIÉ ATELIER AUTOMOBILE CHARTE CHRISTIAN CINQUIÈME COMMUNAUTÉS CONSERVER DEVIENNENT DO DONNANT DÉMARCHE FOOT GOUVERNEUR GRATUITEMENT INCENDIE JOURNÉES JUGES JULIEN JURIDIQUE LEADER LOVE LUXE MAN MARQUES MORAL MULTIPLES MUNICIPAL NOTER PARLANT PARTICULIÈRE POSITIF PROCUREUR PROF PRÉ PÉTROLE REPOSE SHOW SIMON SIÈCLES STRASBOURG SUIVANTES UTILISÉS VAGUE ABUS ACTIVE AISE ANCIENNES APPAREILS BAT CITOYEN COMMISSAIRE COMPAGNIES CONVIENT COOPÉRATION DEGRÉ DISPONIBLES DITE DRAPEAU DÉTRUIT ERIC ESSAIS FRANC FUITE GAMME INSTITUTION INVITÉS LUNETTES MESSIEURS MINE MOSCOU NEWS OBLIGATOIRE OP PARADIS POTENTIEL POUSSER REPOS REPREND ROYALE SEC SEMBLAIT SONDAGE STANDARD TROUVAIT TRÉSOR ÉLECTRONIQUE ÉVIDENCE ALERTE ARCHITECTURE BAISER BOURSE CHAMBRES COMPARAISON CONNERIES CONNUS COÛTE CRIMES CYCLE DESTINATION DOSSIERS DOUCHE EXPLICATION EXÉCUTION FALLOIR FAUSSE FORTES FRANCO FÊTES HENRY INSCRIPTION IRA LIBRES LÈVRES MADRID MAIL MONTRENT MY OFFRES OISEAUX OREILLES OUTIL PAIEMENT PARISIEN PARLAIT POISSONS PROFITE PROFONDEUR PRÉCÉDENTE PUBLICITÉ PUBLIÉE QUEUE QUINZE REJOINT RELIGIEUSE REPRÉSENTENT RÉGIONAL RÉSOUDRE RÉUSSITE SEXY SITUATIONS SOURIS SÛRE TESTS TIR TONNES TRADUIT TÉMOIN TÉMOINS UTILISÉE ÉCHAPPER ADULTES ALIMENTATION APPARITION ARMÉES ARTISTIQUE BALLON BIO BRANCHE CAMÉRA CHERCHEURS COMBATS CONCLUSION CONTRATS CONTRÔLER CORSE COURONNE CURIEUX DIALOGUE DISPOSITIF DÉCOUVREZ ENGAGÉ EXCELLENTE FACTEURS FAMEUX FERONT FILLON FINANCIER GREC HABITE HISTORIQUES HUMAINES INGÉNIEUR LABORATOIRE LAISSANT LANCEMENT LARMES LIBÉRAL LIQUIDE LOT LUTTER LÉGÈRE MATIÈRES MAUVAISES MONTPELLIER MÉDICAMENTS OLYMPIQUE PATIENT PENSÉES POSITIONS PRIME PRÉVENIR PUISSENT PUR REMPLIR RUPTURE SECRETS SKI SOLIDARITÉ SOMBRE SUIVANTS SUIVENT SUPPORTER SUPPRIMER TEMPLE TERRITOIRES TRANSITION TÊTES VIES VOYONS ÎLES AMÉLIORATION ANGE AUGMENTE AUSTRALIE BLEUS BOUGER BOUTEILLE CATHERINE CATÉGORIES CONSIDÉRER CORÉE COU CRITÈRES CROYEZ DESTINÉ DIRECTE DISONS DIZAINES DÉVELOPPÉ ENGAGER FAVORABLE FEUILLE FOLLE FORTS FORTUNE HORREUR INSTALLÉ INTRODUCTION JURE LIÉES LOGEMENTS MAGASINS MANCHE MISS MONTAGE MONTAGNES MONTÉE MORCEAU MORCEAUX NAVIRE OCÉAN PERSPECTIVE PISCINE POURSUIT POUVAIENT PRÉSIDENCE RAPPEL RAPPORTE RESTERA REVIENS RÉSOLUTION SAISONS SIGNATURE STREET SYMBOLE TENSION THÈSE TROUBLES TROUVEZ UTILISANT VENTRE VIRUS VOLER ÉCRIVAIN ÉQUIVALENT ABRI ACCOMPAGNÉ ACCUSÉ ADOPTÉ APPELS BUREAUX BUSINESS CELLULES CHRISTOPHE COMBATTRE COMMENCENT COUVERT CULTE CULTURELLE DIFFICILES DIGNE DISPARITION DÉPÔT FAISAIENT FIDÈLE GRAVES HÂTE INDUSTRIEL INSTALLATION INTÉGRATION JOB JURY LIS LOS LÂCHE LÈVE MISSIONS MÉDAILLE MÉNAGE ODEUR PEUPLES PITIÉ PLANTE PORTUGAL POÉSIE PRIORITÉ PROBABLE RAMENER REFUS RENDENT RICHESSE RÉVÈLE SACHANT SENSIBLE SOUFFLE SOUTIENT TOTALITÉ TRUMP VISE WITH ÉDITIONS ACTRICE AIDES AIMEZ ARC ATTENDENT BALANCE BLESSÉS CAUSES CHARLIE CLASSIQUES COMÉDIE CORRUPTION CROIENT CRÈME DEGRÉS DEMANDENT DISPOSITIONS EXTENSION FINS FOLIE FORUM FÉMININ GARANTIE HONNÊTE HYPOTHÈSE INDUSTRIELLE INDÉPENDANT LICENCE MANQUER MEXIQUE NORMES OREILLE PARALLÈLE PROFONDÉMENT PROVINCES PRÉCISION PRÊTRE PURE RATÉ REGRETTE RENNES ROY RÉALISÉE SALAIRES SEXUELLE SPORTIF SPÉCIALEMENT SPÉCIFIQUE STRUCTURES TECHNOLOGIES TOIT YVES ÉCART ACTIFS ADULTE ANGLAISE APPLIQUE ASSIS BATTU CF CHEMINS CHRONIQUE CONS CONTRIBUTION COPIE CULTURES DESSINS DESTRUCTION DEVAIENT DIPLÔME ENVOI ESPACES ESPÉRER EXISTENT FAIBLES FINANCIERS FONDÉ FOYER FRUIT GUY HORRIBLE HUMEUR IMMIGRATION INCONNU INNOVATION JOUENT LITTÉRAIRE LONGS MAGIQUE MAINTIEN MALADES MARRANT MAÎTRISE MÉCANIQUE PARS PARTICIPANTS PARU PERMETTRA POPULAIRES PUBLIER PUTE REMARQUER REMONTER RESTAURATION ROMAIN SABLE SARAH SEL SUPRÊME SYNDICAT SÉRIEUSE TERMINER TOILE TÉMOIGNAGE VAINQUEUR VUES ÉNORMÉMENT ÉTOILE ÉVALUATION ÉVÊQUE ABANDONNÉ ADAPTATION ADJOINT AGISSAIT ALEX APPELÉE AVENUE AXE CALENDRIER CANADIENNE CHAMPAGNE CONSACRÉ CONVAINCU CONÇU COUSIN DIFFÉRENCES DRAME DURABLE DYNAMIQUE DÉPLACEMENT EXPERT FALLU FERMETURE FONDATEUR FRANK FUTURE GALERIE INDICE INTERDICTION IRAN MAJOR MINES ORGANISMES ORGANISÉE PAIE PAPIERS PASCAL PHYSIQUES PIERRES PIS PLACER PLAQUE POP PRIVÉS PROFOND QUALITÉS REFAIRE RÉACTIONS RÉALISATEUR RÉDACTION SAUVAGE SCÈNES SECTEURS SEUIL SIGNER SOLO TEAM TRACE VINS VISIBLE VISITER VOYAGES VOYANT ÉPISODES ABANDONNER ACCENT ANIMATION ANNONCER ASPECTS ATTIRER BASSIN BOUTIQUE CANON CARRÉ CARRÉMENT CASSER CH CHAPEAU CHRIS COL COURRIER CRÉÉE DESTIN DISCUSSIONS DIVERSITÉ DIZAINE DÉCHETS DÉPASSE FOUT FRÉDÉRIC HYPER LOGICIEL LOUP MARGE MAURICE MONACO MÉDICAL MÉTIERS ONCLE POÈTE PRÉCISER RENDS RÉFUGIÉS STOP STRESS TRAVAILLENT UTILISENT VILLAGES VISANT VOULONS ÉLEVÉE ÉQUIPEMENT ACCÉDER AILLE ALLIÉS AMOUREUSE ASSISTANCE ATMOSPHÈRE ATTENTAT BARCELONE BOMBE CADEAUX CADRES CAPABLES CHARME COM COMMERCIALE COMPORTE COPAIN COÛTS DIMENSION DINGUE DISCIPLINE DÉFI EFFECTUER FACTEUR GAGNANT HAUTES HEY IDENTIFIER INTELLIGENT ITALIENNE JUSTIFIER KIM LEÇON LIMITER LIÉE MAC MAJEURE MARIA MARRE MIT MYSTÈRE MÉCHANT NATIONALES OPPOSÉ ORIENTATION ORIGINALE ORIGINES PAQUET PASSES PAYSAGE PERTES PISTES PLEURER POTES PRISONNIERS PROUVE PROVENCE PRÉSIDENTE PÔLE QUASIMENT RECETTE RECONNAÎT RED REMONTE REPRÉSENTER RETRAIT ROGER RÉCEPTION SOLDAT VICTOR VISITEURS ÉTIONS AMENDE AMENER AMÉNAGEMENT AMÉRICAINES APPLICATIONS ATLANTIQUE ATTEINTE AUTONOMIE AUTOROUTE CAMPAGNES CAPACITÉS CHANTER CHANTEUR CHERS CHEVALIER COMMANDES COMMUNIQUÉ CONSTATER CONTINENT DESTINÉE DIABLE DIRIGE DISE DISPARAÎTRE DÉPARTEMENTS FAISONS FERAIS FLEUR FRANCS FREE FUSION GRIS JUIF LECTEUR LUXEMBOURG MARINS MATÉRIAUX MILIEUX MILITANTS MODERNES MOTIF MÉTAL MÉTÉO NATURELLES OBLIGATIONS OBTIENT OUBLIEZ OUVRIERS PAUVRETÉ POSSESSION PRATIQUEMENT PROVENANT PRÉVUE REFUSER REMPLACEMENT REMPORTÉ RETENIR RÉPARTITION SACHE SCANDALE SNCF SUÈDE TAPER TERRAINS TERRORISME TERRORISTES TITULAIRE TUNISIE VERTS VIVEMENT ÉQUIPAGE ÉTRANGÈRE ÊTRES ABSOLUE ADAM ADVERSAIRE ALBERT ALL ASSOCIÉS AUDIENCE AUTRICHE CANADIENS CENSÉ CITER COMPOSÉE COMPRENNENT CONFLITS CONSÉQUENT CONTENANT DATES DESIGN DOCUMENTAIRE ENREGISTRÉ EXPLOSION FAC FACULTÉ FAISAIS FISCALE FONDÉE FORMATIONS GORGE GUERRES GÉNÉRAUX IGNORE INTÉRESSANTE INVESTIR JOYEUX MAGIE MODIFIER MÉDICALE NATIONAUX NETTEMENT NUITS OPEN ORDINAIRE PAIRE PERSONNELS PLEINS POLOGNE POURSUITE PRIT PROMESSE REGISTRE RELATIVE REMPLI SEREZ SERVENT SORTANT SOUFFRIR SOUTENU SUIVEZ SUPPRESSION TOURNAGE TRANSFORMER TROMPE VAL VOYAGEURS ÉCRITS ÉMOTIONS ÉTAPES ACCORDS ALIMENTAIRE ANNUEL APPARENCE AUTREFOIS BILL BOB BRUNO BÉNÉFICE CHAÎNES CLINIQUE COMMUNISTE CONNAISSEZ COUTEAU DIEUX DOUCEMENT DÉRANGE ED FERAI FI FILE FLEUVE GRAS GÉNÉRATIONS GÉRARD HOCKEY INSCRIRE INSTRUMENTS INTERVENIR INTÉGRER INTÉRIEURE LECTEURS LIAISON MARKETING MIGRANTS MIROIR NU OFFICIERS PARAÎTRE PARTENARIAT PERFORMANCES PLATEFORME PROCÉDÉ PROPRIÉTÉS PRÉFECTURE PRÉFET PRÉSENTENT RENFORCER RENÉ RESPECTE RHÔNE RÉFÉRENDUM RÉGIONALE SENSATION SUPPORT SYNDICATS SÉPARATION VEND VERTE VICTOIRES VOUDRAIT ÉCRITE ÉLECTRIQUES ÉMOTION ÉTONNANT ACQUISITION AFRICAINS AGRICOLES AMATEURS APPRÉCIER ARRIVÉS ATTENDAIS AVOCATS BOUGE CHARGÉE CHERCHENT CHOISIS COLLECTIVE COLLÈGUE CONSTATE COUPLES COUVRE CROYAIS DOMINIQUE DOMMAGES DÉFEND DÉSERT DÉÇU ENJEUX ENSEIGNE ESPRITS FEUX FRAPPER GARDES GILLES GLOIRE HÉRITAGE IMPLIQUE INDUSTRIELS INFÉRIEUR INSTRUCTION JULIE JUS KEVIN KG LATIN LIMITÉE LIVRAISON MAILLOT MARIO MARK MARQUER METTEZ MOTO OISEAU OLYMPIQUES ONZE PARISIENNE PARLEZ PLASTIQUE PLATE PRIVÉES PRIÈRE PRODUCTEURS PROFESSION PROFONDE PSEUDO RECRUTEMENT RELIGIEUSES REMPLACÉ RÉPONDS RÉUNIS SALOPE SAUTER SIGNAL SIÈGES SORTENT SOUFFRE TABLEAUX THIERRY TOILETTES TONY TUÉS UNIES UNIVERSITÉS VI VILLA VOLANT ÈRE ÉDITEUR ACCESSIBLE ALI AMBASSADEUR AUTORISÉ CARBONE CELLULE CHANTIER CHAPELLE CHINOISE CIVILS COMPARER CONNARD CONSEILLERS CONSERVATEUR CONSTITUENT DESCENDRE DEVOIRS DIRA DUE DUO EFFECTUÉ ENTRAÎNE FAMILIALE FC FLICS FÉDÉRALE GAMIN GLOBAL GÉNÉRALES HOP HORIZON HÉSITE INSPIRÉ INTITULÉ IPHONE JOE MARITIME MIGNON NAN NORMANDIE NÉGOCIATIONS PARISIENS PASSAIT PENSAIT PROCHAINES PRÉCIEUX QUELCONQUE RAYON SAISIR SCOLAIRES SEMBLANT SIMILAIRE STARS STEVE SUBIR TERRORISTE TESTER TRANSMISSION TÉMOIGNAGES VERTU WOW ÉCRIS ÉQUIPEMENTS ÉVOQUE ACCOMPAGNER ADOPTER ADOPTION APPRÉCIE ASSISTER AVEUGLE BAISSER BEST BEURRE BIAIS BLESSURE BOUCLE BULLETIN CANDIDATURE CATALOGUE CHANT COACH DEL DER DEVAIS DIRIGER DÎNER ESSAYEZ EXCUSES FAVORISER FICTION FINANCE FINANCER FINE FLOTTE FORCER FROIDE FROMAGE GUÈRE INCAPABLE INTER ISSUS JETTE JO LAISSENT LION MARIN MASQUE MASSIF MENTIONNÉ MILAN MOTEURS MUSULMAN NAVIRES NOMINATION OBSERVER OCCUPATION OPÉRA OSE PARTISANS PEINTRE PERSONNELLES POT PRÉSENTÉE RACISME REMERCIE RÉCENTE RÉPÈTE SAGE SAVONS SESSION SOPHIE SORTES SOUFFRANCE SUPPORTERS TARIFS TEMPÊTE TENNIS VIOLENT VOULAIENT ÉPREUVES ABBÉ ACIER ADAPTÉ ALLÉE AMATEUR AMENÉ ANGELES APPARTENANT APPELLENT ARGUMENT AUTOMATIQUE CARDINAL CHANTE CHAUDE COMMUNIQUER CONSULTER DÉFINIR ENSEIGNANTS EXEMPLAIRES FANTASTIQUE FENÊTRES GAME GÉANT INDÉPENDANTE ISLAMIQUE LIBERTÉS LÉGITIME MENSONGE MIKE ONTARIO ORLÉANS OUT PERDUE POSITIVE PRODUCTEUR PRÉCÉDEMMENT PRÉVENTION PÉRIODES REAL REPORTAGE RESTES RIO SERAS SOLAIRE SORTIES SUBI SÉNATEUR TAPIS TAXES TRAITÉS TROUVES VIOL ACCUEILLE ADAPTER AFFRONTER AFRICAIN AFRICAINE AILES ALSACE ARBITRE ARGUMENTS ARTHUR ATTENDAIT BANDES BANLIEUE BE BLESSURES BLEUE BONUS BOUFFE BÉNÉFICES CAMION CAMPS CEINTURE CENTS CHARBON CHATS CHRÉTIEN COMPÉTENCE CONFÉRENCES CONSEILLE CONSIDÉRÉE COUVRIR DA DAN DONNEZ DONS DÉCÉDÉ DÉPLACER DÉPOSER ENTRAÎNER ENVIRONS EXPRESS EXPRIME FLUX FRÉQUENCE INSTRUMENT IVOIRE LUMIÈRES LÉGISLATIVES LÉGUMES MAÎTRES MINEURS MINUIT MOTIFS NATIONALITÉ NOURRIR PRENDRA PRÉVOIT RELAIS RELEVER ROND RONDE RÉFÉRENCES SEINS STATIONS SUCCESSION THÈMES TIENNENT TRAINS UMP VAISSEAU VALLS VISIBLEMENT VOLONTAIRE VOYAGER WILLIAM ÉCONOMIES ÉGLISES ÉTUDIÉ ACCIDENTS ADMIS ANALYSES ARGENTINE AT ATELIERS AVOUER BASÉE BATEAUX BIJOUX BOULEVARD BRITANNIQUES BÉNÉFICIER CASQUE CHAISE COMMANDEMENT CONCERTS CONDUCTEUR CONFIRMER CONSERVATION COUILLES DAMES DEVENUS DIMENSIONS DOUCEUR DÉBUTS DÉCENNIES EMPLACEMENT EXACT EXÉCUTIF FORMENT FOUR FOURNI FOUTU FRANCOPHONE HAHA HTTPS INGÉNIEURS INSCRITS INSPIRATION KING LIBÉRAUX LIVRER MARIÉE MENACES MÉTROPOLE NAPOLÉON NOIRES OBSERVATION ONDES OPINIONS PACIFIQUE PARENT PARK PATIENCE PIANO POSSIBILITÉS PUBLIÉS QUARANTE QUÊTE RESTANT RIZ RÉCOMPENSE RÉFORMES RÉSERVES SAUCE SCRUTIN SO SPÉCIALISTES STABLE SUIVIE TABAC TENDANCES TERMINÉE TIME TISSU TRÔNE UNIFORME VARIÉTÉ WINDOWS WORLD ÉNERGÉTIQUE ÉTHIQUE ALTERNATIVE ANDROID ANNUELLE ATTENDEZ ATTENTATS BAIE BAINS BASKET BENOÎT BIBLE CALIFORNIE CARTON CATHOLIQUES CHAUFFEUR CHIMIE CINQUANTE CONGO CONTINUENT CORRECTEMENT CRÉDITS DIMINUER DISTINCTION DÉGÂTS DÉPASSER EXCELLENCE EXCEPTIONNEL EXERCER FAUTES FIDÈLES FINANCIÈRES FORÊTS GOLF GRENOBLE GÈRE HABITUDES HUGO INCIDENT IRAK JULES JUSTIN LENTEMENT LÉGALE MARCEL MARY MUNICIPALITÉ MÈRES NAVIGATION NORME OBSERVE OCCIDENT ONU OPPORTUNITÉ PARTANT PARVENIR PASSAGERS PASSERA PHOTOGRAPHE PLAINDRE POITRINE POUDRE PROFESSEURS PRÉTEXTE QUALIFIÉ RAISONNABLE RECUEIL REMARQUABLE REMERCIER RESSORT RETROUVENT RETROUVEZ RIVE ROIS RÉAGIR SAM SMITH SONS STUPIDE SYMPTÔMES TAPE TENANT TOMBÉE TOURISTES TRAVERSER TROMPER URBAIN UTILISATEUR UTILISÉES VOLUMES ÉLECTORALE ACIDE ADVERSAIRES AGRESSION ALLAIENT APPELAIT APPELÉS ATTACHÉ AUSSITÔT AUXQUELS BELGES BITE BONSOIR BOX CARACTÈRES CD CHRÉTIENNE CITÉS CONFORMÉMENT CRÉATEUR DIFFUSÉ DONNERA DOSE DÉBIT DÉFENSEUR EFFECTIF ENTOURAGE EXPLICATIONS EXPÉDITION FACILITER FATIGUE FORFAIT FORMIDABLE FRAUDE FUMER GRATUITE INFÉRIEURE INSPECTEUR INTENTIONS IRLANDE ITALIENS JARDINS JOINT LAVAL LEÇONS LISTES MARIER MASTER MENTIR MENÉE MERVEILLEUX MINCE MISÈRE NANCY NATURELS NÉGATIF OURS OUVERTS PERMANENTE POLLUTION PORTAIT POULET PROMESSES PROVOQUER PUBLICATIONS RECUL REGARDANT REMET RESTAIT RÉVEILLE SACS SATISFAIT SCOTT SECONDAIRES SERVEUR SIGNALER SIXIÈME SUFFISANT SURVIE SŒURS TAXI TRAIT TRAVERSE TRIBUNE TROUBLE VEUILLEZ VIEILLES WE ÉLITE ABANDON ABONNÉS ACCORDE AMBITION ANGES APPUIE AUBE AVENTURES BLANCHES BOUTON BRONZE CALAIS CANNES CATASTROPHE CHAIR CHERCHEZ CLAN CLIP COMPROMIS CONCLUSIONS DIAMÈTRE DÉNONCE EXISTER FACTURE FAÇONS HABITANT LEE MATERNELLE MODIFICATION NUMÉROS NÉO OFFRENT PARTS POIL POUTINE PRENNE PRIE PRÉCÉDENTES PRÉCÉDENTS PRÉSENTES QUÉBÉCOISE RAGE REMPORTER RÉPÉTER SEMI SERGE SOUVERAINETÉ STATISTIQUE SÉANCES TVA UNIVERSEL UTILES UTILITÉ VOCATION VOISINE VS ÉGAL ACCORDER ACHATS ACTUELLES ADMETTRE AFFIRMER AFP APPARAÎTRE ASSUMER BAIL BANC BOSSER CHANTEUSE CHIMIQUES CIVILISATION COLONNE COMMERCIAUX CONSTAMMENT CONSTANTE CRAINT CRIER CRIMINEL CÉSAR DANSER DEVRONT DOMINATION DVD DÉCLARATIONS DÉPRESSION EXISTAIT EXPOSÉ FESSES GENRES GIRL GOSSE GRAPHIQUE GÂTEAU INDÉPENDANTS INTENSE JOINDRE LAS LI LIBÉRER MALHEUR MALI MANIFESTANTS MARNE MARQUÉE MATHIEU MIEN MIRACLE MOTIVATION NOBLE OPTIQUE OUVERTES PHOTOGRAPHIE PLAFOND POMME PORNO PROCÉDER PROGRESSION PROPORTION PRÉSENTANT RECOMMANDE RENDUS ROUEN ROUES RÊVER STÉPHANE SUSPECT TALENTS TORONTO TRAJET TROUVERA ULTIME VESTE VIENDRA VINGTAINE VOLS ÉCOLOGIQUE ÉLIMINER ÉPAULE ÉVOLUER ACTUELS AGRICULTEURS APPUYER BABY BAISE BANCAIRE BERTRAND BOSS BOY CAROLINE CENTRALES CLIMATIQUE COLLE COMMERCIALES COMPLEXES CONCLURE CONSERVE CONTACTS CONTEMPORAIN DICTIONNAIRE DISNEY DURER DÉCOR DÉDIÉ DÉLÉGATION DÉMISSION DÉNONCER ENLÈVE ENTOURÉ ESCALIER EXTERNE FAIBLESSE FIERTÉ FOURNIT GLOBALE INDIEN INFORMER JEANNE MANAGEMENT MANAGER MODES MUSICALE MÉDITERRANÉE OPTIONS ORDONNANCE ORIGINAIRE PARKING PARLAIS PERMANENCE PILOTES POMMES PONTS PORTUGAIS POULE POURREZ PROMOUVOIR PROPAGANDE PROTÈGE PRÉSERVER PUISSANTE QUAI QUOTIDIENNE RACISTE RAYMOND RETENU RETIRE ROBOT ROMANS ROUE RÉCENT RÉGULIÈRE RÉUNIONS RÔLES SOCIALISTES SONDAGES SOUDAIN STRATÉGIQUE TIRAGE TUBE VAR VERSAILLES VISITES VOLÉ VOTES VOYAIT XAVIER ÉPARGNE ABONNEMENT ACCUSATION AILE AIMAIT AMPLEUR APPARAISSENT ARRIVERA ATTIRE BARBE BLONDE BLOQUÉ BOULE CALMER CAMARADES CHICAGO CHOISIT CLIENTÈLE CONCLU CONQUÊTE CONSULTATION COSTUME CRÂNE CURIOSITÉ CÉLIBATAIRE DESCENTE DISTINGUE DOC DUQUEL DÉPIT EMPLOYEUR EXCÈS FAILLI FAUSSES FONTAINE FUIR FUMÉE FÉMININE GENOUX GUITARE HABITATION HALL HÔPITAUX INSTANCE INTERDIRE INTERNES JONES JÉRÔME LOCATION LOGO LÂCHER MANIFESTE MENU MONUMENTS MOYENNES MÉCANISME OCCIDENTALE PARFUM PASSAGES PHRASES PIRES POLÉMIQUE PROCÉDURES PRÉVOIR PYRÉNÉES RENDEMENT RIVIÈRES RÉDUITE RÉPUBLICAINS SERRE SEXUEL SMS SOIGNER SOIRÉES SPÉCIFIQUES STABILITÉ STATUE SUGGÈRE TRAITEMENTS USINES VAPEUR VENDEUR ÉPÉE AC AIE ANNA ARABIE ARCHITECTE ASSURANCES AV BOL CENTAINE COALITION COLLECTIONS COMBINAISON CONCENTRER CONNAISSAIS CONTACTER CONTE COUCHES CRIS CULTURELLES DIAGNOSTIC DIDIER DIRAI DOUTES DRAGON DÉCOUVERTES DÉCRIRE DÉMONTRER ESCLAVES ESPAGNOLE FABRIQUE FAMILIAL FERMÉE FIGARO FLASH FUTURS GAIN GESTES GRANDI GÊNE IMAGINATION INTRODUIT INVENTÉ ISSU JAMBE JETÉ JÉRUSALEM LOUISE LOURDE LÉGAL LÉGISLATION MANQUENT MENT MESURER METZ MONUMENT MUNICIPALE MUSICIENS NÉS PILE PLACÉE PRENAIT PRESTATION PROFS PROMET PRONONCÉ PROVISOIRE PRÉVENU PUREMENT ROCHE RÉALISÉS RÉVEILLER SATISFACTION SAUVÉ SIMILAIRES SMARTPHONE SOULIGNE SPECTACLES SPÉCIALES SURVEILLER SÉBASTIEN SÉPARER TARIF TROUS UKRAINE UNES URBAINE VOLONTAIRES VRAIES ÉPOUX ÉVALUER ALIMENTAIRES ALTITUDE AMUSER ANIMÉ ANONYME ARRESTATION ARRÊTÉS ASSISE ATTENTES BENJAMIN BLOQUER BOSSE BRUT CAMÉRAS CARDIAQUE CARREFOUR CITATION CODES CONFORT CONGÉ CONNAISSAIT CONTRAINTES CUIR CV CÂBLE DESTINÉS DIRECTRICE DIRIGEANT DONALD DÉPENSE DÉPOSÉ ENCOURAGER EXIGE EXIGENCES FONCTIONNER GOSSES HERBE HÉ INDUSTRIES INTERVIENT INTÉRESSER INVITATION JAZZ LANCÉE LORRAINE MALHEUREUX MASCULIN MICROSOFT MOBILES MODIFIÉ MONSTRE NETFLIX OBAMA ORCHESTRE PATTES PLEINEMENT POMPIERS PRODUCTIONS RACINES RAY ROMAINE ROMANTIQUE RUGBY SENTI SEXUELLES SOUPE SPÉCIALISÉ SURVIVRE SYMBOLIQUE SYNTHÈSE TOKYO TOURNANT TRADITIONNEL VAGUES VERSIONS VIVANTS ACQUÉRIR APERÇU ASSISTANT AUTONOME BARON BARRAGE BRILLANT BÉTON CAMILLE CANARD CASE CATHÉDRALE CAVE CHANGENT CHÉRIE CIRQUE COMMANDER COMPAGNON COMPRENANT CONFUSION CONTRIBUER CONTRIBUÉ COPAINS COURTS DIGNITÉ DIMINUTION DÉLIT DÉSIGNE ENCONTRE ENQUÊTES ESTHÉTIQUE EXTRAITS FIGURES FORD FRANCOPHONES FRENCH GARANTIR GERMAIN IDENTIQUE INDIENS INDIVIDUELLE ISABELLE JOHNNY LEAGUE LEVÉE LIBÉRÉ LOUER MARCHAND MARÉCHAL MENTALE MEUBLES MIENNE MONTRANT MÉDIATIQUE MÉPRIS PANNE PANNEAUX PHILOSOPHE PLAY PRESTATIONS PRONONCER PROVOQUE RAMÈNE RAPIDES RELATIF RELATIVES RELIGIONS RENDUE REPROCHE REPRODUCTION RIGUEUR ROBIN ROSES RÉGIONALES RÉPARER RÉPUBLICAIN SATISFAIRE SAUVAGES SENSIBLES SOLS SONNE SPÉCIALISÉE SPÉCIAUX SUPÉRIEURS SUSPENSION SÉNÉGAL TENAIT TENDRE TROUPE UNIVERSELLE ÉTEND ŒUFS AGENCES ALICE ANNONCES ASILE ASSAUT ATTAQUANT AVANCÉE BOURGEOIS BOURGOGNE CANTON CHIMIQUE COLOMBIE COMMUNS CONDAMNATION CONNEXION CONNUES CONSACRÉE COURANTS CRAINTE DEMANDANT DIVORCE DONNA DRAMATIQUE DÉCLARER DÉLIRE DÉROULE ESPAGNOLS ESPOIRS ESPÉRONS EXPANSION EXTÉRIEURE FACILITÉ FINIS FISCAL FOIE GAULLE IGNORER IMAGINAIRE INTENSITÉ INTÉGRÉ LAVER LUCAS MAJESTÉ MARITIMES MUSULMANE MÉMOIRES OBSERVATIONS OFF OSCAR PANIQUE PASSÉES PERCEPTION PERMANENT PHYSIQUEMENT PIQUE PLATS PR PROPOSENT PROTOCOLE PRÉFÉRENCE PSG RANGS RENAULT RESTÉE ROULE ROULER ROUX RÉUSSIT SOIXANTE STOCK SUSCEPTIBLES SÉVÈRE SÛRETÉ TENTATIVES TOURISTIQUE TRADITIONS VARIABLE VENDUS VENGEANCE VIF VUS YOUR ÉCOLOGIE ÉDIFICE ÉTABLIE ÉTABLIT ÉVITE ABSOLU AD AFFICHER AIMAIS AMAZON ANGLO APPART ARSENAL BD BOUTEILLES BROWN BÉBÉS CAMEROUN CANAPÉ CHIANT CIMETIÈRE COMPTAIT CONSIDÉRÉS CONSTITUER CONSTRUCTEUR DANGEREUSE DEMANDEZ DEVINT DISTRICT DÉFAUTS DÉFICIT DÉMOCRATE DÉSIGNER ENTRÉES ETIENNE EXERCICES EXPERTISE FAUTEUIL FRAGILE FROM GABRIEL GARAGE GRAVITÉ GÉOGRAPHIQUE HAMON HITLER HÉLAS ILLUSTRE IMMEUBLES INCLUS JUNIOR LARGEUR LATINE LL LORD MALIN MIEL MOBILISATION MOCHE MODESTE MUSIQUES NÉGOCIER OPÉRATEUR ORGANES PANNEAU PARTENT PASSEZ PENSION PIB PIÈGE PLAIRE PLAQUES PRATIQUER PRISONNIER PRÉVUES PSYCHOLOGIE QUICONQUE RAPPELÉ RECONNUE REGARDES ROMAINS RUMEURS RÉPRESSION RÉVEIL SAURA SAUT SEPTIÈME SHIRT SOUHAITENT SPECTATEURS SPORTIVE SUPPORTE TANTE TEMPORAIRE THIS TRANSFORME TRIMESTRE TÂCHES VALABLE VENTS VON ÉLEVAGE ÉPAULES ÉTENDUE ÉTONNE ADN AIX AMBASSADE AMIES AÉRIENNE BRANCHES BÉNÉFICIE CAN CENSURE CESSER CHALLENGE CHARLOTTE CHASSEURS CHAUSSÉE CHEMISE CHIRURGIE CHRISTINE COLIS COLONIE CONNERIE CONTENUS COUPES DETTES DIE DONNAIT EMPLOIE ENTREPRENEUR ENVELOPPE EXPLORER EXPLOSER FIXER FIÈRE FIÈVRE FRANCIS GRILLE HORAIRES IMAGINEZ INDIQUER INFORMÉ INSULTE INTERPRÈTE JIM LIBRAIRIE LIFE LOYER MOBILITÉ MUNICIPALES NEUVE NOBLESSE NUAGES OCCUPÉE OFFICIELS PARLONS PEINT PLEURE PORC PORTAIL POURCENTAGE POURRAS POÈME PRÉALABLE PRÉSIDENTS PUISSANTS PUITS QUOIQUE RESTAURANTS RHIN RYAN RÉSISTER RÉVOLTE SACRÉE SAVOIE SORTIS SOUVIENT SPORTIFS STRICTEMENT SÈCHE TABLES TAIRE TEMPÉRATURES TRIPLE VACHE VALOIR WALTER WEST WHITE ÉLEVER ÉNORMES ALBUMS ALGER ALGÉRIEN ALIMENTS ASSASSINAT ASSISTÉ BIOLOGIQUE BLAGUES BOÎTES BREVET BRUN CAEN CAISSES CARLOS CEST CONCERNÉS CONSOLE CONTINU CONTINUEZ CONTRAINTE CROYAIT DAY DÉBARRASSER DÉLÉGUÉ DÉSOLÉE EGYPTE EMPORTER ENTRETENIR ENVISAGER ESCLAVAGE EXEMPLAIRE EXPRÈS FAMEUSE FRÉQUEMMENT GANG HARCÈLEMENT HÉLÈNE INCONNUE INDICES INITIALE INSECTES INSTRUCTIONS JACKSON KONG LIBAN LIÈGE LOISIRS MAIRES MANIÈRES MASSACRE MATINÉE MAXIME MAÎTRESSE MINEUR MUSÉES NERVEUX NEUTRE OPPOSER PANTALON PARCS PASTEUR PEINES PERDS PLANCHE PLU PLUME POIGNÉE POPULARITÉ PORTEFEUILLE POSTER POSÉE POUCE PRIMAIRES PRIORI PROVENANCE REFUGE REPOSER RÉCENTES RÉPONDENT RÉVISION SAINTS SCHÉMA SENTENT SINCÈRE SINCÈREMENT SOYONS SUPÉRIEURES SÉPARE TIM TIRS TRAITS TRANCHE TRIO TRISTESSE VIOLENTE VOULANT WILL ÉCHO ÉTAGES ÉTUDIANTE ABBAYE ADIEU ALENTOURS AMUSE ANALYSER ANTENNE APPRENDS ARTILLERIE BAL BLÉ BRETON BRIAN BRIGADE BRISE CHARGER CLOS CLÉMENT COMMERCES COMPLÉTER CONSCIENT CONSENTEMENT CONSTAT COUCOU CRITIQUER DEVIENDRA DIJON DISPOSER DOUTER DÉGAGE DÉPLACEMENTS EFFECTIFS EMMA ENSEIGNANT ENTHOUSIASME ESPÉRANT EXAMENS EXTRA FIFA GENDARMERIE GOÛTS GÉNÉREUX GÉOGRAPHIE HIGH HONG IDIOT IMMÉDIATE INDIVIDUEL INSISTE INTIME JALOUX JOUES KILOS LIBREMENT LOOK MANCHESTER MANTEAU MATT MESSE MIXTE MOULIN ORDONNÉ OTTAWA PARI PLOMB POCHES POSSÈDENT PRODUITE PROVIENT PRÉTEND RAPPROCHE RAYONS REBELLES RENDANT RENONCER RETENUE REÇOIVENT RÉMUNÉRATION RÉUNIR SAISI SALARIÉ SOUVERAIN SUISSES SURPRENANT SUSCEPTIBLE THAT TRAGÉDIE TRANSMETTRE TRANSPARENCE TRAVAILLANT TRIBUNAUX TROPHÉE ÉNERGIES ÉTENDRE ABORDER ACCUEILLI ACCUSATIONS ACTUALITÉS AUXQUELLES AYEZ BAD BLUE BORDS BRISER BULLE CHAOS CLAVIER CLÔTURE COFFRE COLLECTE COLONISATION COMPLOT CONFORME CONTRAINT CONTRÔLES CORDE CRIMINELS CROISSANT DENSITÉ DISPUTE DISQUES DOULEURS DÉBILE DÉLAIS DÉTENTION EDF EMPORTE ENGAGEMENTS ENJEU FAILLITE FAVORABLES FLORENCE GENTILLE GLOBE GRECS GUINÉE GÉNÉTIQUE HABITAT HECTARES HISTORIEN HOUSE IDENTIFIÉ IMMÉDIAT INSCRIPTIONS INVASION JOSÉ LADY LAPIN LOURDES LÉON MANCHES MARCHANDISES MARQUIS MENSONGES MILLIARD MUSICAL MYTHE MÉNAGES NETTOYER NÉGOCIATION OCCASIONS PAYÉS PERDENT PIC POUSSIÈRE PÈRES PÉTITION QUALIFIER QUARTS RANGER RECHERCHER REIMS REVIENNENT ROLAND RÉPARATION RÉUNIT RÉVÉLATION SIR SOLIDAIRE STEPHEN SUBIT TENSIONS THREAD THÉORIES TIMES TOMBENT TÉMOIGNE VERRAS VEUVE XIXE ÉCHANTILLON ÉCHAPPE ÉGALE ACTIONNAIRES ADHÉSION AGENDA AIRE ANTIQUE ARRÊTS BACK BOSTON BRÛLER BU BÂTON BÊTES CAGE CHÈQUE CIGARETTE COLONIES CORRECT CRAINDRE CRI CRÉATURES CÉLÈBRES DEUIL DÉMONTRÉ DÉPENDANCE ENVOYÉS ESPÉRANCE FAÇADE FERMES FICHIER FUSIL GAMINS GOÛTER GRANDEUR GROSSESSE INCLUANT INUTILES JACOB JOUANT LAURA LIKE LOURDS MATCHES MENTAL MIAMI MOHAMED MÉDIA NAPLES NUCLÉAIRES NUE OCCIDENTAUX OCCUPENT OFFENSIVE OUVRIER OXYGÈNE PACTE PARQUET PERSPECTIVES PHÉNOMÈNES PIZZA POILS POLONAIS PROCHAINS PRÉTENDRE PÂTE RAPPROCHER REGARDS REMBOURSER REPARTIR SENSIBILITÉ SITUÉS SOVIÉTIQUE SUBSTANCE TAYLOR TEND TOULON TRADUIRE TUNNEL TÉLÉPHONES VERRES VIRER WILLIAMS ÉCOUTEZ ÉLECTORAL ABSENT ADRESSER AIMERAI ANNULER APPORT ARRIVAIT ASSEOIR AURONS AVÈRE AZUR BALL BRÉSILIEN CAMPUS CHOUETTE COLLIER COMMUNISTES COMPTENT CONCLUT CONFIÉ CONSIDÉRANT CONSOMMATEUR CORRIGER COURBE DESTINÉES DITS DORS DORT DÉFINI DÉGAGER EMBRASSER ENTENTE EXAMINER EXPOSITIONS FIDÉLITÉ FILIÈRE FRANCHISE FRANCISCO FRANCK FRANÇOISE FUR GAFFE GLOBALEMENT GRÉ HEBDOMADAIRE HYGIÈNE HÔTELS INITIAL INITIALEMENT INTÉRESSÉS INVENTION INVITER JAUNES JOHNSON LAÏCITÉ LOGICIELS LYONNAIS MANGA MANIFESTER MANQUAIT MATHS MILITANT MONSTRES MONÉTAIRE MÉRITENT NOMBRES NUMÉRIQUES OBLIGÉS OBSERVATOIRE PAREILLE PARVIENT PATRONS PERDUS PME PO POUSSÉE PROPOSÉE REMARQUES RESSENTI RÉALISÉES RÉCOLTE RÉGULIER RÉNOVATION RÉPERTOIRE RÉSIDE SEMBLABLE SOLIDES SOUMETTRE SYMPATHIQUE SÉQUENCE TECH TERRASSE TERRESTRE TESTÉ TISSUS VARIATIONS VARIE VENISE ABSURDE ADOPTÉE ALARME ANCÊTRES ANGERS ANTHONY ARNAUD BAPTISTE BARRIÈRE CC CHAUFFAGE CHERCHEUR COINS COLONNES COMMISSIONS CONDAMNÉS CONFIER CONSACRER CONSIDÉRABLE COURANTE CRIMINELLE CRISES CÉDER CÉRÉALES DEMANDAIT DESCEND DISTINGUER DÉCORATION DÉFINITIVE ENGAGÉE ENREGISTRER EXERCE FLAMMES FOIRE FUN GOOD HONNÊTEMENT HORAIRE HUITIÈME HUM INJUSTE INQUIÉTUDE INVENTAIRE INVISIBLE JASON JONATHAN JOUAIT JUAN JURIDIQUES LABEL LINGUISTIQUE MADEMOISELLE MAGNIFIQUES MAJEURS MINORITÉ MOSQUÉE MÂLE MÉDAILLES MÉDICAMENT NA NOMMER NÉERLANDAIS OFFRANT PALESTINE PARTICULES PAVILLON PAYSAGES PENSANT PERMETTRAIT PLAINE PRÊTER QUALIFIÉS RACINE RAP REFUSENT RENAISSANCE RÉCENTS RÉELS RÉGIMENT RÉGIMES SAGESSE SAOUDITE SATELLITE SOIRS SOLDE SOLITUDE STOCKAGE SUBVENTIONS SURFACES SUSPENDU TESTAMENT TEXAS TIENNE TRANSPORTER TURC USAGES VIOLENTS ÂMES ÉCHANGER ÉCRIVAINS ACCOMPAGNÉE ACCOMPLIR AM AMIRAL ARTISANS ASSIETTE AUDIO AUGUSTE BORNES CAHIER CALCULER CANNABIS CARBURANT CERTIFICAT CHRONIQUES CIRCULAIRE CONFIRMATION CONSTRUITE CONTINUITÉ CROISÉ CUIVRE DC DENT DESSERT DIPLOMATIQUE DIRIGÉE DISCRET DÉFINIT DÉFIS DÉTERMINÉ EFFACER EFFICACES EMBRASSE ENGAGÉS ENSEIGNER EXCUSER EXPLOITER FILIALE FÊTER GOLFE GREEN GÉNÉRIQUE HOLLYWOOD HONGRIE INFLATION INTERDITE INTERROGER INTÉGRALITÉ IRAI JAPONAISE LAVE NERFS NETTE NEVEU NOT NOTICE PAROISSE PARTICIPENT POMPE POUBELLE POURRAI PRIER PRODUISENT PROMO PROPHÈTE PRÉFÉRÉE PRÊTRES PUBLIQUEMENT RADICAL RATER REGARDENT REJET REQUÊTE RESSEMBLENT RETRAITES RÉCLAME RÉCUPÉRÉ RÉPÉTITION RÉVÉLER SAMSUNG SANCTIONS SECRÈTE SOLITAIRE SOUTIENS STEVEN SUITES SUPPRIMÉ SUÉDOIS SYSTÉMATIQUE SÉPARÉS TRENTAINE TROUVÉE TYPIQUE UNITED VERSER VIVANTE XV ÉCRANS ALLURE AMERICAN ANIMATEUR ASIATIQUE ASSURÉE AUTRUI AVIEZ AÉRIEN BELL BOULES CARL CARRÉS CASINO CHÉRI CLEF COMBATTANTS CONCEPTS CONFONDRE CONSTANT CONTENIR CONVICTION CORRECTION COTISATIONS COTON CULTURELS DIGITAL DOTÉ DÉMARCHES EMPREINTE EXPLORATION EXPRESSIONS FABRICANT FABRIQUER FACILES FAILLE FAUNE FIBRE FRED GRAINES GRECQUE HAVRE HIÉRARCHIE HOME HÉRITIER HÉSITEZ HÔTE IA IDÉOLOGIE ILLÉGAL INCONNUS INNOCENT INÉGALITÉS JET JORDAN JUSTIFIE LITRES MARBRE MATURITÉ METTE MS MÈTRE MÉLENCHON MÉTRAGE NANA NORVÈGE NOYAU PAILLE PANIER PARTAGENT PAYSANS PEOPLE PL PLAGES POUCES POURSUIVI PROMENADE PUBLIÉES PÈSE RESSORTIR RÉALISTE RÉTABLIR SAIN SAURAIT SERVANT SOULIGNER STORY SUCCESSEUR SÉMINAIRE TERRITORIALE URGENT VANCOUVER VERBE VISAGES VISIBILITÉ VISIBLES VOCABULAIRE ÉTEINT ÉTIEZ ÉVOLUE AFFICHES AIMERAIT AMENDEMENT AMUSANT ANNEAU APPROCHER ARE ARRIVANT CALCULS CHAMPIONNATS CHERCHANT CHOU COCO COMIQUE COMMERÇANTS COMPARE CONSIDÈRENT COULER CÉLÉBRER DANEMARK DEVIENS DIESEL DIFFUSER DIVISIONS DJ DROGUES DÉBUTE DÉDIÉE ESSENTIELLE FICHIERS FIGURENT FLIC GROUP GUISE HANDICAP HARMONIE HOT IGNORANCE ILLUSION INDEX INFECTION INITIATIVES INSPECTION INSTALLÉE INTELLIGENTE ISOLÉ ISSUES JUDICIAIRES JUIVE LARGES MAINTIENT MALAISE MODALITÉS NOMMÉE NÉGATIVE OBTENUS OPÉRATEURS PATRIE PAYANT PORTO POURRI RENVOIE RESSENTIR REÇOIS RUMEUR RÉGIONAUX SACHEZ SALADE SALES SAMUEL SERMENT SERONS SEXUELS SIGNÉE SOIF SOUFFERT SYMBOLES TENDU TOLÉRANCE TORTURE TRANSMIS TUEUR VERREZ VIDES VIEIL VIVAIT VOLET ÂGÉES ÉCLAIRAGE ÉLOIGNER ÉTIQUETTE ADORABLE ALEXIS ALTERNANCE ANTIQUITÉ ASSUME ATTRIBUÉ BOISSON CANONS CASH CHANGERA CHATTE CHOISIE COMMISSARIAT CONCERNENT CONCEVOIR CONCURRENTS CONSENSUS COORDINATION CORDES COULE COURTES DIVINE DONNES DORMI DÉFENDU DÉTRIMENT ENVOYEZ EXCLUSION EXTRÊMES FIABLE FILTRE FINISSENT FISCALITÉ GENOU GRANDIR GÉANTS HELLO INDIQUENT INFIRMIÈRE INSTALLÉS JEFF JIMMY KARL LAMPE LIVRET MADAGASCAR MAQUILLAGE MARIAGES MASSIVE MAT MONDES MUSCLES NOUVEAUTÉ ONDE PARAGRAPHE PEINTURES PENTE PERMISSION PHASES PLAINTES PORTEUR POURRIEZ PROPREMENT PRUDENCE PUISSANCES RATTRAPER RESPIRER RESTO RUINES RÉCITS RÉFLEXIONS SAISIE SOUTIENNENT SS TENUS TRAHISON URGENCES USAGERS VII VOYAIS VÉRITABLES WIFI ÂGÉE ADOLESCENTS AFFECTION AFFECTÉ ALLIÉ ANNEXE ANNULÉ APPARU ARCHEVÊQUE ASIATIQUES ASSASSINÉ ASSOCIÉE ATTRIBUTION AVIGNON BOMBES BREST BYE CAUSER CHAMPIONNE CHARITÉ CHASSEUR COLLER COLLINE COMPLÉMENT CONVERSION COSTA COULOIR CRÉATIONS DIRECTEURS DOCTRINE ESCLAVE ESTIMATION EXCLU EXTRÉMITÉ FILET FINALES FRAÎCHE GOUTTE HO ILLUSTRATION INSTANTS INSULTER INSULTES INTÉRESSENT INVESTI ISLAND JANE JOLIES LIBÉRALE LÉGION MAJORITAIRE MAUX MERVEILLE METTRA MORGAN MUSIC MÉCANISMES MÉDICAUX NIER OBSTACLES ORDINATEURS ORIENTALE PNEUS POLICIÈRE PRINCES PRÉFÈRENT PRÉVUS QUINZAINE RACES RACISTES RASSURER RECOMMENCER RECONNAIS RELIEF RENVOYER RICHESSES ROCHER SACRIFICE SANCTION SIMPLICITÉ SOUMISE SUFFISANTE SURPRISES TERREUR TRAGIQUE VAIN';
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { text: '', kept: [], phase: 'Bienvenue', mode: 'session', step: 'start', sugg: [], mapOpen: false, mapView: 'sky', voyOn: false };
+    // musique : coupée par défaut ; si on l'avait activée, elle reprend au premier toucher (règle des navigateurs)
+    let son = false; try { son = localStorage.getItem('jardin-son') === '1'; } catch (e) {}
+    this.state.music = son;
+    if (son) { const go = () => { document.removeEventListener('pointerdown', go, true); if (this.state.music) Ambient.start(); }; document.addEventListener('pointerdown', go, true); }
+    this.W = 390; this.H = 520; this.hue = 260;
+    this.trail = []; this.last = Date.now(); this.pressing = false;
+    this.stars = [];
+    for (let i = 0; i < 420; i++) this.stars.push(this.newStar(Math.random()));
+    this.rings = [];
+    for (let i = 0; i < 16; i++) this.rings.push({ z: (i + 1) / 16, i });
+    this.cvRef = (el) => { this.cv = el; };
+    this.strokes = []; this.lastUp = 0;
+    this.nodes = []; this.links = []; this.drag = null; this.focus = null; this.nodeId = 1;
+    this.step = 'start'; this.stepT = Date.now(); this.sortI = 0; this.one = null; this.lastOne = null;
+    this.voy = null; this.sessionNight = null;
+    try { this.nights = JSON.parse(localStorage.getItem('jardin-nuits') || '[]'); } catch (e) { this.nights = []; }
+    this.mode = 'session';
+    this.lex = LEX.split(' ').map((w) => w.toLowerCase()).filter((w) => w.length >= 3);
+    try { localStorage.removeItem('jardin-lettres'); this.linkedOnce = !!localStorage.getItem('jardin-lien'); } catch (e) {}
+  }
+  startSession() {
+    this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.one = null; this.nightQ = ''; this.nextStep = ''; this.sessionNight = null; this.voy = null; this.editNight = null;
+    this.goStep('flow');
+  }
+  // l'étoile la plus reliée devient « ce qui compte »
+  pickBright() {
+    const deg = new Map(); this.links.forEach((l) => { deg.set(l.a, (deg.get(l.a) || 0) + 1); deg.set(l.b, (deg.get(l.b) || 0) + 1); });
+    let best = null, bd = 0; deg.forEach((d, n) => { if (d > bd && !n.fade) { bd = d; best = n; } });
+    this.one = bd >= 2 ? best : null;
+  }
+  // ---------- saisie : propositions de mots pendant la frappe ----------
+  fold(w) { return (w || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  vocab() {
+    const cnt = new Map();
+    const add = (txt, k) => (txt || '').split(/[\s,;:.!?«»"()]+/).forEach((w) => {
+      w = w.replace(/^[’']+|[’']+$/g, ''); if (w.length < 3) return;
+      const f = this.fold(w); const e = cnt.get(f) || { w: w.toLowerCase(), n: 0 }; e.n += k; cnt.set(f, e);
+    });
+    this.nights.forEach((n) => { (n.stars || []).forEach((s) => add(s.t, s.w === 'call' ? 2 : 1)); (n.morning || []).forEach((t) => add(t, 1)); add(n.one, 2); });
+    this.nodes.forEach((n) => add(n.text, 1));
+    return [...cnt.entries()].sort((a, b) => b[1].n - a[1].n);
+  }
+  suggest(text) {
+    const m = /([^\s’']+)$/.exec(text || ''); if (!m) return [];
+    const pre = this.fold(m[1]); if (!pre) return [];
+    const out = [], seen = new Set();
+    this.vocab().forEach(([f, e]) => { if (out.length < 2 && f.startsWith(pre) && f !== pre) { out.push({ w: e.w, mine: true }); seen.add(f); } });
+    for (let i = 0; i < this.lex.length && out.length < 3; i++) {
+      const w = this.lex[i], f = this.fold(w);
+      if (f.startsWith(pre) && f !== pre && !seen.has(f)) { out.push({ w, mine: false }); seen.add(f); }
+    }
+    return out;
+  }
+  pickSugg(w) {
+    const t = this.state.text.replace(/([^\s’']+)$/, w);
+    this.setState({ text: t, sugg: this.suggest(t) });
+    const el = document.getElementById('mot'); if (el) el.focus();
+  }
+  // ---------- le voyage : des paysages nés des mots de la soirée ----------
+  themes() {
+    if (this._TH) return this._TH;
+    const T = this._TH = {
+      mer: { name: 'Au-dessus de la mer', keys: 'mer ocean plage vague eau bateau ile port nager poisson pluie riviere lac bleu marin large voile', sky: ['#03050F', '#0E1C3D', '#2B4672'], haze: [120, 150, 200], moon: { x: 0.5, y: 0.56, r: 18 }, hor: 0.64, water: true,
+        layers: [{ k: 'ridge', c: '#0B1530', amp: 14, f: 0.006, base: 0.64, sp: 0.12 }], part: 'none', milky: false },
+      foret: { name: 'La forêt', keys: 'foret arbre bois nature feuille vert racine mousse oiseau animal chemin marche sentier calme respir', sky: ['#020508', '#0A1A21', '#1B3840'], haze: [110, 160, 160], moon: { x: 0.12, y: 0.2, r: 12 }, hor: 0.7,
+        layers: [{ k: 'ridge', c: '#13303A', amp: 34, f: 0.004, base: 0.62, sp: 0.1 }, { k: 'trees', c: '#0A1C22', amp: 16, f: 0.008, base: 0.74, sp: 0.35, th: 46 }, { k: 'trees', c: '#03090C', amp: 10, f: 0.01, base: 0.9, sp: 0.9, th: 90 }], part: 'fireflies', mist: true },
+      montagne: { name: 'Les sommets', keys: 'montagne sommet rocher pierre roc travail effort defi grimper projet objectif avancer ambition force solide boulot reussir', sky: ['#02030A', '#0D1533', '#34467A'], haze: [130, 150, 210], moon: { x: 0.87, y: 0.19, r: 10 }, hor: 0.7,
+        layers: [{ k: 'peaks', c: '#2A3762', amp: 120, f: 0.007, base: 0.66, sp: 0.06, rim: 0.35 }, { k: 'peaks', c: '#1A2346', amp: 90, f: 0.009, base: 0.76, sp: 0.18, rim: 0.2 }, { k: 'peaks', c: '#0C1128', amp: 60, f: 0.012, base: 0.9, sp: 0.45 }, { k: 'ridge', c: '#05070F', amp: 20, f: 0.02, base: 1.0, sp: 1 }], part: 'none', milky: true },
+      neige: { name: 'Le grand nord', keys: 'neige froid hiver glace seul solitude silence blanc noel gel vide nord pur fatigue lent', sky: ['#01040C', '#071A2C', '#17344C'], haze: [140, 190, 210], moon: null, hor: 0.72, aurora: true,
+        layers: [{ k: 'peaks', c: '#2C3D55', amp: 80, f: 0.006, base: 0.72, sp: 0.06, rim: 0.5 }, { k: 'ridge', c: '#3F5470', amp: 36, f: 0.005, base: 0.8, sp: 0.2, rim: 0.4 }, { k: 'trees', c: '#0B1520', amp: 8, f: 0.01, base: 0.86, sp: 0.5, th: 34, sparse: true }, { k: 'ridge', c: '#6F86A3', amp: 16, f: 0.008, base: 0.95, sp: 0.9, rim: 0.5 }], part: 'snow' },
+      desert: { name: 'Le désert', keys: 'desert soleil chaud chaleur sable soif vacances ete voyage sud loin partir liberte horizon libre aventure route', sky: ['#04020C', '#1A1035', '#5A3A62'], haze: [190, 130, 170], moon: { x: 0.12, y: 0.22, r: 9 }, hor: 0.7, milky: true,
+        layers: [{ k: 'dune', c: '#2B1C36', amp: 30, f: 0.005, base: 0.7, sp: 0.1, rim: 0.25 }, { k: 'dune', c: '#1D1327', amp: 40, f: 0.004, base: 0.82, sp: 0.3, rim: 0.3 }, { k: 'dune', c: '#0F0916', amp: 50, f: 0.003, base: 0.98, sp: 0.8, rim: 0.35 }], part: 'none' },
+      feu: { name: 'Terres de braise', keys: 'feu colere rage passion energie braise volcan enerve stress conflit cri rouge guerre urgence brule tension dispute', sky: ['#050206', '#1A0910', '#4A1716'], haze: [255, 110, 60], moon: null, hor: 0.7, glowH: true,
+        layers: [{ k: 'peaks', c: '#2A0E12', amp: 120, f: 0.005, base: 0.76, sp: 0.08, lava: true, rim: 0.35 }, { k: 'ridge', c: '#140709', amp: 36, f: 0.01, base: 0.86, sp: 0.4 }, { k: 'ridge', c: '#070304', amp: 20, f: 0.016, base: 0.98, sp: 1 }], part: 'embers' },
+      ville: { name: 'La ville endormie', keys: 'ville bureau argent metro rue maison appartement reunion client telephone ecran paris lumiere bruit voiture courses facture banque', sky: ['#03040A', '#0E1230', '#2C2B52'], haze: [170, 150, 210], moon: { x: 0.11, y: 0.21, r: 11 }, hor: 0.7, water: true,
+        layers: [{ k: 'city', c: '#141632', amp: 70, base: 0.7, sp: 0.15, win: 0.18 }, { k: 'city', c: '#090A1C', amp: 110, base: 0.7, sp: 0.35, win: 0.3 }], part: 'none' },
+      cosmos: { name: 'Le cosmos', keys: 'reve etoile ciel espace univers lune infini espoir idee imagination mystere nuit sens ame futur demain cosmos planete', sky: ['#020108', '#0A0820', '#160F33'], haze: [160, 130, 255], moon: null, hor: 1.2, milky: true, nebula: true, planet: true, layers: [], part: 'none' },
+      prairie: { name: 'Les collines douces', keys: 'amour famille enfant ami maman papa coeur douceur tendresse fleur jardin joie rire bonheur printemps calin couple bebe merci aime', sky: ['#05040F', '#1E1438', '#6A3F68'], haze: [220, 150, 190], moon: { x: 0.87, y: 0.2, r: 13, cres: true }, hor: 0.74,
+        layers: [{ k: 'dune', c: '#2A2040', amp: 34, f: 0.003, base: 0.74, sp: 0.1, rim: 0.3 }, { k: 'dune', c: '#1A1530', amp: 40, f: 0.0035, base: 0.86, sp: 0.3, rim: 0.25 }, { k: 'trees', c: '#0D0A1A', amp: 18, f: 0.006, base: 0.94, sp: 0.8, th: 40, sparse: true, round: true }], part: 'fireflies' }
+    };
+    // réglages de réalisme communs
+    const MW = { mer: false, foret: true, montagne: true, neige: true, desert: true, feu: false, ville: false, cosmos: true, prairie: true };
+    Object.keys(T).forEach((k) => { T[k].k = k; T[k].milky = MW[k]; T[k].city = k === 'ville'; T[k].aurOk = ['mer', 'foret', 'montagne', 'neige', 'prairie'].indexOf(k) >= 0; });
+    return T;
+  }
+  pickThemes(words) {
+    const TH = this.themes(); const score = {}, by = {};
+    words.forEach((o) => {
+      this.fold(o.t).split(/[^a-z]+/).forEach((w) => {
+        if (w.length < 2) return;
+        Object.keys(TH).forEach((k) => {
+          const hit = TH[k].keys.split(' ').some((s) => w === s || (s.length >= 4 && w.startsWith(s)) || (w.length >= 5 && s.startsWith(w)));
+          if (hit) { score[k] = (score[k] || 0) + o.k; if (!by[k]) by[k] = o.t; }
+        });
+      });
+    });
+    let ks = Object.keys(score).sort((a, b) => score[b] - score[a]).slice(0, 3);
+    if (!ks.length) {
+      const pool = ['cosmos', 'mer', 'montagne', 'desert', 'foret'];
+      let h = 7; words.forEach((o) => { for (const ch of (o.t || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; });
+      ks = [pool[h % pool.length]];
+    }
+    return ks.map((k) => ({ k, word: by[k] || '' }));
+  }
+  makeVoyage(n, now) {
+    const st = (n && n.stars) || [];
+    const words = st.filter((s) => s.k !== 'draw' && s.t && s.w !== 'pass').map((s) => ({ t: s.t, k: s.w === 'call' ? 2 : 1 }));
+    if (n && n.one) words.push({ t: n.one, k: 3 });
+    const R = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+    // étoiles de fond : couleur selon la température (types spectraux), éclat selon une loi de
+    // magnitude (beaucoup d'étoiles faibles, très peu de brillantes)
+    const COL = [[155, 176, 255], [202, 215, 255], [248, 247, 255], [255, 244, 234], [255, 222, 180], [255, 204, 140]];
+    const CW = [0.08, 0.2, 0.3, 0.22, 0.12, 0.08];
+    const sky = Array.from({ length: 420 }, (_, i) => {
+      const band = i < 220; const u = R(i, 1);
+      const x = band ? u * 390 : R(i, 2) * 390;
+      const y = band ? 40 + u * 230 + (R(i, 3) - 0.5) * (40 + 60 * R(i, 7)) : R(i, 4) * 360;
+      let q = R(i, 8), ci = 0; while (ci < 5 && q > CW[ci]) { q -= CW[ci]; ci++; }
+      const m = Math.pow(R(i, 5), 11);           // flux relatif : très peu d'étoiles brillantes
+      return { x, y, b: band ? m * 0.6 : m, c: COL[ci], p: R(i, 6) * 6.28, f: 1.5 + 2.5 * R(i, 9), band };
+    });
+    const AUR = 'nord froid calme silence glace hiver aurore boreale polaire laponie islande norvege gel neige'.split(' ');
+    sky.aurora = words.some((w) => AUR.indexOf(this.fold ? this.fold(w.t) : w.t) >= 0);
+    return { t0: now, list: this.pickThemes(words), n, sky, seed: ((now / 1000) | 0) % 997 };
+  }
+  nz(x, s) {
+    const h = (i) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+    const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+    return h(i) * (1 - u) + h(i + 1) * u;
+  }
+  fbm(x, s, sharp) {
+    let v = 0, a = 0.55, fq = 1;
+    for (let o = 0; o < 4; o++) { let n = this.nz(x * fq, s + o * 17); if (sharp) n = 1 - Math.abs(n * 2 - 1); v += n * a; a *= 0.48; fq *= 2.05; }
+    return v;
+  }
+  mix(c1, rgb, k) {
+    const n = parseInt(c1.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return 'rgb(' + Math.round(r + (rgb[0] - r) * k) + ',' + Math.round(g + (rgb[1] - g) * k) + ',' + Math.round(b + (rgb[2] - b) * k) + ')';
+  }
+  // Voie lactée : bande diffuse, nuages d'étoiles et bande sombre de poussière (rendu une fois)
+  milkyWay(W, H, seed) {
+    this.mwC = this.mwC || {}; if (this.mwC[seed]) return this.mwC[seed];
+    const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2; const x = cv.getContext('2d'); x.scale(2, 2);
+    x.translate(W / 2, 150); x.rotate(-0.42); x.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 70; i++) {
+      const u = i / 70, px = -330 + u * 660 + (this.nz(i * 1.7, seed) - 0.5) * 30, py = (this.nz(i * 2.3, seed + 1) - 0.5) * 36;
+      const r = 26 + 40 * this.nz(i * 0.9, seed + 2), a = 0.028 + 0.04 * this.nz(i * 0.37, seed + 3) * (1 - Math.abs(u - 0.45));
+      const g = x.createRadialGradient(px, py, 0, px, py, r);
+      g.addColorStop(0, 'rgba(' + (200 + 30 * this.nz(i, 5)) + ',200,' + (215 - 20 * this.nz(i, 6)) + ',' + a + ')'); g.addColorStop(1, 'rgba(190,190,220,0)');
+      x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2);
+    }
+    for (let i = 0; i < 900; i++) {                 // poussière d'étoiles non résolues
+      const px = -330 + Math.random() * 660, py = (Math.random() + Math.random() + Math.random() - 1.5) * 34;
+      x.fillStyle = 'rgba(230,228,245,' + (0.05 + 0.12 * Math.random()) + ')'; x.fillRect(px, py, 0.6, 0.6);
+    }
+    x.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 40; i++) {                  // bande sombre irrégulière
+      const u = i / 40, px = -300 + u * 600, py = 4 + (this.nz(i * 0.8, seed + 7) - 0.5) * 16, r = 10 + 14 * this.nz(i * 1.3, seed + 8);
+      const g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2);
+    }
+    this.mwC[seed] = cv; return cv;
+  }
+  drawScene(c, W, H, th, v, T, cam) {
+    const hy = th.hor * H;
+    const sky = c.createLinearGradient(0, 0, 0, Math.min(H, hy));
+    sky.addColorStop(0, th.sky[0]); sky.addColorStop(0.6, th.sky[1]); sky.addColorStop(1, th.sky[2]);
+    c.fillStyle = sky; c.fillRect(0, 0, W, H);
+    // brume lumineuse à l'horizon
+    const hz = c.createRadialGradient(W / 2, Math.min(hy, H), 0, W / 2, Math.min(hy, H), 320);
+    hz.addColorStop(0, 'rgba(' + th.haze.join(',') + ',' + (th.glowH ? 0.45 : 0.16) + ')'); hz.addColorStop(1, 'rgba(' + th.haze.join(',') + ',0)');
+    c.fillStyle = hz; c.fillRect(0, 0, W, H);
+    // voie lactée et étoiles
+    c.globalCompositeOperation = 'lighter';
+    if (th.milky) c.drawImage(this.milkyWay(W, H, v.seed || 0), 0, 0, W, H);
+    if (th.nebula) {
+      [[0.25, 0.3, 280, 170], [0.75, 0.55, 190, 150], [0.55, 0.18, 320, 120]].forEach((b, i) => {
+        const x = b[0] * W + Math.sin(T * 0.03 + i) * 12, y = b[1] * H, g = c.createRadialGradient(x, y, 0, x, y, b[3]);
+        g.addColorStop(0, 'hsla(' + b[2] + ',70%,55%,0.16)'); g.addColorStop(1, 'hsla(' + b[2] + ',70%,40%,0)');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+      });
+    }
+    const pol = th.city ? 0.45 : 1;              // pollution lumineuse : seules les plus brillantes restent
+    v.sky.forEach((s) => {
+      if (s.b === undefined || s.y > hy - 4) return; if (s.band && !th.milky) return;
+      const x = ((s.x - cam * 0.02) % W + W) % W, z = Math.max(0, Math.min(1, s.y / hy));
+      // près de l'horizon : plus d'air traversé, donc éclat atténué, teinte plus chaude, scintillement plus fort
+      const ext = Math.min(1, (hy - s.y) / 70) * (1 - 0.45 * z * z);
+      const tw = 1 - (0.06 + 0.55 * z * z * z) * (0.5 + 0.5 * Math.sin(T * s.f * (1 + 2 * z) + s.p));
+      const a = Math.min(1, (0.16 + 1.25 * s.b) * ext * tw) * (s.b > 0.15 ? 1 : pol);
+      if (a < 0.03) return;
+      const col = s.c, r = Math.round(col[0]), g = Math.round(col[1] - 18 * z * z), bl = Math.round(col[2] - 45 * z * z);
+      const rs = 0.5 + 1.3 * Math.sqrt(s.b);
+      if (s.b > 0.4) {
+        const gg = c.createRadialGradient(x, s.y, 0, x, s.y, rs * 4);
+        gg.addColorStop(0, 'rgba(' + r + ',' + g + ',' + bl + ',' + 0.22 * a + ')'); gg.addColorStop(1, 'rgba(' + r + ',' + g + ',' + bl + ',0)');
+        c.fillStyle = gg; c.fillRect(x - rs * 4, s.y - rs * 4, rs * 8, rs * 8);
+      }
+      c.fillStyle = 'rgba(' + r + ',' + g + ',' + bl + ',' + a + ')'; c.fillRect(x - rs / 2, s.y - rs / 2, rs, rs);
+    });
+    if (v.sky.aurora && th.aurOk) {
+      // rideau d'aurore : base verte (oxygène), sommet rose très pâle, rayons verticaux, lent
+      for (let b = 0; b < 2; b++) {
+        for (let x = 0; x <= W; x += 3) {
+          const y = hy * (0.42 + b * 0.1) + Math.sin(x * 0.009 + T * 0.05 + b * 2.3) * 22 + Math.sin(x * 0.023 - T * 0.07) * 7;
+          const ray = 0.45 + 0.55 * this.nz(x * 0.18 + T * 0.06, b * 7 + 3), h = (55 + 70 * this.nz(x * 0.015 + T * 0.03, b * 9)) * (0.7 + 0.3 * ray);
+          const a0 = (0.11 - b * 0.04) * ray * (0.5 + 0.5 * this.nz(x * 0.006 - T * 0.02, b + 20));
+          const g = c.createLinearGradient(0, y - h, 0, y + 6);
+          g.addColorStop(0, 'rgba(190,120,170,0)'); g.addColorStop(0.35, 'rgba(170,140,170,' + a0 * 0.35 + ')');
+          g.addColorStop(0.85, 'rgba(110,200,150,' + a0 + ')'); g.addColorStop(1, 'rgba(110,200,150,0)');
+          c.fillStyle = g; c.fillRect(x, y - h, 3, h + 6);
+        }
+      }
+    }
+    c.globalCompositeOperation = 'source-over';
+    // lune
+    if (th.moon) {
+      const mx = th.moon.x * W, my = th.moon.y * H, r = th.moon.r;
+      const gb = c.createRadialGradient(mx, my, r, mx, my, r * 22);  // diffusion large dans l'air
+      gb.addColorStop(0, 'rgba(210,215,240,0.10)'); gb.addColorStop(0.4, 'rgba(200,205,235,0.035)'); gb.addColorStop(1, 'rgba(200,205,235,0)');
+      c.fillStyle = gb; c.fillRect(0, 0, W, H);
+      const g = c.createRadialGradient(mx, my, r * 0.5, mx, my, r * 6);
+      g.addColorStop(0, 'rgba(240,236,255,0.24)'); g.addColorStop(1, 'rgba(240,236,255,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(mx, my, r * 6, 0, 6.283); c.fill();
+      const d = c.createRadialGradient(mx - r * 0.3, my - r * 0.3, 0, mx, my, r);
+      d.addColorStop(0, '#FBF8EE'); d.addColorStop(1, '#D9D3C4');
+      if (th.moon.cres) {
+        c.save(); c.beginPath(); c.rect(0, 0, W, H); c.arc(mx + r * 0.42, my - r * 0.18, r * 0.92, 0, 6.283); c.clip('evenodd');
+        c.fillStyle = d; c.beginPath(); c.arc(mx, my, r, 0, 6.283); c.fill(); c.restore();
+      } else {
+        c.fillStyle = d; c.beginPath(); c.arc(mx, my, r, 0, 6.283); c.fill(); c.fillStyle = 'rgba(150,140,130,0.18)'; [[-0.3, 0.1, 0.22], [0.25, -0.25, 0.16], [0.2, 0.35, 0.12]].forEach((k) => { c.beginPath(); c.arc(mx + k[0] * r, my + k[1] * r, k[2] * r, 0, 6.283); c.fill(); }); }
+    }
+    if (th.planet) {
+      const px = W * 0.5, py = H + 380, R = 470;
+      const g = c.createRadialGradient(px, py - R * 0.2, R * 0.6, px, py, R);
+      g.addColorStop(0, '#07051A'); g.addColorStop(0.97, '#1A1440'); g.addColorStop(1, 'rgba(170,150,255,0.55)');
+      c.fillStyle = g; c.beginPath(); c.arc(px, py, R, 0, 6.283); c.fill();
+      const at = c.createRadialGradient(px, py, R, px, py, R + 40);
+      at.addColorStop(0, 'rgba(150,130,255,0.25)'); at.addColorStop(1, 'rgba(150,130,255,0)');
+      c.fillStyle = at; c.beginPath(); c.arc(px, py, R + 40, 0, 6.283); c.fill();
+    }
+    // reliefs, du plus lointain au plus proche (perspective atmosphérique)
+    th.layers.forEach((L, li) => {
+      const off = cam * L.sp, base = L.base * H, col = L.c, sd = v.seed + li * 13;
+      const yAt = (x) => {
+        const wx = x + off;
+        if (L.k === 'dune') { const p = (wx * L.f * 6.283) + this.nz(wx * L.f * 0.5, sd) * 3; return base - L.amp * Math.pow(0.5 + 0.5 * Math.sin(p), 1.6) - 10 * this.nz(wx * 0.01, sd + 3); }
+        if (L.k === 'peaks') return base - L.amp * Math.pow(this.fbm(wx * L.f, sd, true), 1.8);
+        if (L.k === 'city') return base;
+        return base - L.amp * this.fbm(wx * L.f, sd, false);
+      };
+      c.fillStyle = col; c.beginPath(); c.moveTo(0, H);
+      for (let x = 0; x <= W + 3; x += 3) c.lineTo(x, yAt(x));
+      c.lineTo(W, H); c.closePath(); c.fill();
+      const rimA = (L.rim || 0) + (th.moon && li === 0 ? 0.25 : 0);
+      if (rimA > 0 && !L.rim) {
+        // crête éclairée par la lune, plus vive du côté de la lune
+        const mx0 = th.moon.x * W, lg = c.createLinearGradient(0, 0, W, 0);
+        lg.addColorStop(0, 'rgba(220,225,245,' + (mx0 < W / 2 ? 0.22 : 0.05) + ')'); lg.addColorStop(1, 'rgba(220,225,245,' + (mx0 < W / 2 ? 0.05 : 0.22) + ')');
+        c.strokeStyle = lg; c.lineWidth = 0.8; c.beginPath();
+        for (let x = 0; x <= W + 3; x += 3) { const y = yAt(x); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+        c.stroke();
+      }
+      if (li < th.layers.length - 1 && th.k !== 'cosmos') {
+        // brume basse entre deux plans, éclairée par la lune ou par la brume de l'horizon
+        const hc = th.moon ? '200,208,230' : th.haze.join(','), my2 = base + 4;
+        const fg = c.createLinearGradient(0, my2 - 26, 0, my2 + 18);
+        fg.addColorStop(0, 'rgba(' + hc + ',0)'); fg.addColorStop(0.6, 'rgba(' + hc + ',' + (0.07 - li * 0.02) + ')'); fg.addColorStop(1, 'rgba(' + hc + ',0)');
+        c.fillStyle = fg; c.fillRect(0, my2 - 26, W, 44);
+      }
+      if (L.rim) {
+        c.strokeStyle = 'rgba(' + th.haze.join(',') + ',' + L.rim * 0.5 + ')'; c.lineWidth = 1; c.beginPath();
+        for (let x = 0; x <= W + 3; x += 3) { const y = yAt(x); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+        c.stroke();
+      }
+      if (L.lava) {
+        const g = c.createLinearGradient(0, base - L.amp, 0, base);
+        g.addColorStop(0, 'rgba(255,120,50,0)'); g.addColorStop(1, 'rgba(255,90,30,0.18)');
+        c.fillStyle = g; c.fillRect(0, base - L.amp, W, L.amp);
+      }
+      if (L.k === 'trees') {
+        const sp = 7;
+        for (let i = Math.floor(off / sp) - 2; i < (off + W) / sp + 2; i++) {
+          const r = this.nz(i * 0.73, sd + 5), r2 = this.nz(i * 1.37 + 0.5, sd + 8);
+          if (L.sparse && r2 < 0.62) continue;
+          const x = i * sp - off + (r2 - 0.5) * 5, h = L.th * (0.45 + 0.7 * r), y = yAt(x) + 3;
+          c.fillStyle = col;
+          if (L.round) { c.beginPath(); c.ellipse(x, y - h * 0.55, h * 0.28, h * 0.42, 0, 0, 6.283); c.fill(); c.fillRect(x - 1, y - h * 0.2, 2, h * 0.2); }
+          else { c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + h * 0.17, y - h * 0.45); c.lineTo(x + h * 0.1, y - h * 0.45); c.lineTo(x + h * 0.24, y); c.lineTo(x - h * 0.24, y); c.lineTo(x - h * 0.1, y - h * 0.45); c.lineTo(x - h * 0.17, y - h * 0.45); c.closePath(); c.fill(); }
+        }
+      }
+      if (L.k === 'city') {
+        let x = -((off % 24) + 24), i = Math.floor(off / 24) - 1;
+        while (x < W + 30) {
+          const r = this.nz(i * 0.91, sd), r2 = this.nz(i * 1.7 + 0.3, sd + 4);
+          const w = 14 + r2 * 18, h = L.amp * (0.25 + 0.75 * r);
+          c.fillStyle = col; c.fillRect(x, base - h, w - 2, h + 2);
+          for (let yy = base - h + 5; yy < base - 4; yy += 6) for (let xx = x + 3; xx < x + w - 5; xx += 5) {
+            const q = this.nz(xx * 0.37 + yy * 0.71, sd + 9);
+            if (q > 1 - L.win) { c.fillStyle = 'rgba(255,214,150,' + (0.35 + 0.4 * q) * (0.9 + 0.1 * Math.sin(T * 0.5 + xx)) + ')'; c.fillRect(xx, yy, 1.6, 2); }
+          }
+          x += w; i++;
+        }
+      }
+      // voile de profondeur : les plans lointains se fondent dans l'air
+      if (li === 0 && th.mist) {
+        for (let m = 0; m < 3; m++) {
+          const mx = ((m * 160 - cam * 0.2 + T * 4) % 560 + 560) % 560 - 90, my = base + 10 + m * 14;
+          const g = c.createRadialGradient(mx, my, 0, mx, my, 150);
+          g.addColorStop(0, 'rgba(170,200,210,0.10)'); g.addColorStop(1, 'rgba(170,200,210,0)');
+          c.fillStyle = g; c.fillRect(mx - 150, my - 50, 300, 100);
+        }
+      }
+    });
+    // eau : reflet de la lune et des lumières
+    if (th.water) {
+      const g = c.createLinearGradient(0, hy, 0, H);
+      g.addColorStop(0, this.mix(th.sky[2], [0, 0, 0], 0.55)); g.addColorStop(1, '#020309');
+      c.fillStyle = g; c.fillRect(0, hy, W, H - hy);
+      const sr = c.createLinearGradient(0, hy, 0, hy + 40);   // reflet du ciel bas sur l'eau
+      sr.addColorStop(0, 'rgba(' + th.haze.join(',') + ',0.16)'); sr.addColorStop(1, 'rgba(' + th.haze.join(',') + ',0)');
+      c.fillStyle = sr; c.fillRect(0, hy, W, 40);
+      c.globalCompositeOperation = 'lighter';
+      v.sky.forEach((s) => {                                    // étoiles brillantes, reflet brisé par les vagues
+        if (!(s.b > 0.2) || s.y > hy) return;
+        const ry = hy + (hy - s.y) * 0.5; if (ry > H) return;
+        const x = ((s.x - cam * 0.02) % W + W) % W + (this.nz(ry * 0.3 + T * 1.2, 7) - 0.5) * 4;
+        c.fillStyle = 'rgba(' + s.c.join(',') + ',' + 0.18 * s.b * this.nz(ry + T * 2, 2) + ')'; c.fillRect(x - 1.5, ry, 3, 1);
+      });
+      const mx = th.moon ? th.moon.x * W : W / 2;
+      for (let y = hy + 2; y < H; y += 3) {
+        const d = (y - hy) / (H - hy), w = 6 + d * 70, k = this.nz(y * 0.3 + T * 1.6, 3);
+        c.fillStyle = 'rgba(230,225,255,' + (0.28 * (1 - d * 0.7) * k) + ')';
+        c.fillRect(mx - w / 2 + (this.nz(y * 0.21 - T, 5) - 0.5) * w * 0.6, y, w * (0.3 + 0.7 * k), 1);
+      }
+      c.globalCompositeOperation = 'source-over';
+    }
+    // particules
+    c.globalCompositeOperation = 'lighter';
+    if (th.part === 'snow') for (let i = 0; i < 90; i++) {
+      const sp = 10 + 22 * this.nz(i * 3.1, 2), x = ((this.nz(i * 7.3, 1) * W + Math.sin(T * 0.5 + i) * 14 - cam * 0.6 * sp / 30) % W + W) % W, y = ((this.nz(i * 5.7, 4) * H + T * sp) % H);
+      c.fillStyle = 'rgba(240,245,255,' + (0.25 + 0.5 * sp / 32) + ')'; c.beginPath(); c.arc(x, y, 0.6 + sp / 24, 0, 6.283); c.fill();
+    }
+    if (th.part === 'embers') for (let i = 0; i < 60; i++) {
+      const sp = 8 + 20 * this.nz(i * 3.1, 2), life = ((T * sp / H + this.nz(i * 5.7, 4)) % 1);
+      const x = ((this.nz(i * 7.3, 1) * W + Math.sin(T * 0.8 + i) * 20 - cam * 0.5) % W + W) % W, y = H - life * H * 0.9;
+      const a = Math.sin(life * Math.PI) * (0.5 + 0.5 * Math.sin(T * 6 + i));
+      c.fillStyle = 'rgba(255,' + (120 + 60 * this.nz(i, 9)) + ',60,' + 0.7 * a + ')'; c.beginPath(); c.arc(x, y, 1 + this.nz(i, 3) * 1.2, 0, 6.283); c.fill();
+    }
+    if (th.part === 'fireflies') for (let i = 0; i < 26; i++) {
+      const x = ((this.nz(i * 7.3, 1) * W + Math.sin(T * 0.3 + i * 2) * 30 - cam * 0.4) % W + W) % W, y = hy - 20 + this.nz(i * 5.7, 4) * (H - hy + 10) + Math.cos(T * 0.4 + i) * 12;
+      const a = Math.max(0, Math.sin(T * 0.9 + i * 1.7)) ** 3;
+      const g = c.createRadialGradient(x, y, 0, x, y, 9); g.addColorStop(0, 'rgba(220,255,150,' + 0.8 * a + ')'); g.addColorStop(1, 'rgba(220,255,150,0)');
+      c.fillStyle = g; c.fillRect(x - 9, y - 9, 18, 18);
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+  // la constellation de la soirée, posée dans un cadre du ciel
+  drawStars(c, n, box, a, T, big) {
+    const st = (n && n.stars) || []; if (!st.length) return;
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    st.forEach((s) => { x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); y0 = Math.min(y0, s.y); y1 = Math.max(y1, s.y); });
+    const k = Math.min(box.w / Math.max(60, x1 - x0), box.h / Math.max(60, y1 - y0));
+    const P = (s) => [box.x + box.w / 2 + (s.x - (x0 + x1) / 2) * k, box.y + box.h / 2 + (s.y - (y0 + y1) / 2) * k];
+    c.globalAlpha = a;
+    (n.links || []).forEach((l) => {
+      const A = st[l[0]], B = st[l[1]]; if (!A || !B) return; const p = P(A), q = P(B);
+      const g = c.createLinearGradient(p[0], p[1], q[0], q[1]);
+      g.addColorStop(0, 'hsla(' + A.h + ',80%,80%,0.5)'); g.addColorStop(1, 'hsla(' + B.h + ',80%,80%,0.5)');
+      c.strokeStyle = g; c.lineWidth = big ? 1.4 : 1; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke();
+    });
+    st.forEach((s, i) => {
+      const p = P(s), isOne = n.one && s.t === n.one, dim = s.w === 'pass' ? 0.4 : 1;
+      const r = (isOne ? 3.4 : s.w === 'call' ? 2.6 : 2) * (big ? 1.4 : 1) * (0.9 + 0.1 * Math.sin(T * 1.7 + i));
+      c.globalCompositeOperation = 'lighter';
+      const g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 7);
+      g.addColorStop(0, (isOne ? 'rgba(255,231,184,' : 'hsla(' + s.h + ',95%,78%,') + 0.55 * dim + ')'); g.addColorStop(1, 'hsla(' + s.h + ',95%,60%,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(p[0], p[1], r * 7, 0, 6.283); c.fill();
+      c.fillStyle = isOne ? '#FFF3D6' : 'rgba(255,255,255,' + 0.95 * dim + ')'; c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
+      if (isOne) { c.strokeStyle = 'rgba(255,231,184,0.5)'; c.lineWidth = 1; c.beginPath(); c.arc(p[0], p[1], r + 6, 0, 6.283); c.stroke(); }
+      c.globalCompositeOperation = 'source-over';
+      if (s.k === 'draw' && s.p && big) {
+        c.strokeStyle = 'hsla(' + s.h + ',90%,85%,0.8)'; c.lineWidth = 1.4; c.lineCap = 'round';
+        s.p.forEach((s2) => { c.beginPath(); s2.forEach((pt, j) => { const px = p[0] + pt[0] * 30, py = p[1] + 22 + pt[1] * 30; j ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); });
+      } else if (s.t && (big || st.length <= 9)) {
+        let t = s.t; if (t.length > 18) t = t.slice(0, 17) + '…';
+        c.font = '700 ' + (big ? (isOne ? 24 : 20) : 15) + 'px Caveat, cursive'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = isOne ? 'rgba(255,231,184,0.95)' : 'rgba(237,234,245,' + (big ? 0.85 : 0.6) * dim + ')';
+        c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 6;
+        const tw = c.measureText(t).width; const tx = Math.max(8 + tw / 2, Math.min(382 - tw / 2, p[0]));
+        c.fillText(t, tx, p[1] + (big ? 18 : 12)); c.shadowBlur = 0;
+      }
+    });
+    c.globalAlpha = 1;
+  }
+  voyageFrame(c, W, H, now, v) {
+    const t = (now - v.t0) / 1000, T = now / 1000, TH = this.themes();
+    const SEG = 20, FADE = 4, cam = t * 16;
+    const nS = v.list.length, i = Math.floor(t / SEG) % nS, f = t % SEG;
+    const cur = TH[v.list[i].k];
+    this.drawScene(c, W, H, cur, v, T, cam);
+    // passage d'un paysage à l'autre : fondu enchaîné, la caméra continue d'avancer
+    if (nS > 1 && f > SEG - FADE) {
+      const nxt = TH[v.list[(i + 1) % nS].k];
+      if (!this.vbuf) { this.vbuf = document.createElement('canvas'); this.vbuf.width = W * 2; this.vbuf.height = H * 2; this.vctx = this.vbuf.getContext('2d'); }
+      const b = this.vctx; b.setTransform(2, 0, 0, 2, 0, 0); b.globalAlpha = 1; b.globalCompositeOperation = 'source-over';
+      this.drawScene(b, W, H, nxt, v, T, cam);
+      const k = (f - (SEG - FADE)) / FADE; c.globalAlpha = k * k * (3 - 2 * k); c.drawImage(this.vbuf, 0, 0, W, H); c.globalAlpha = 1;
+    }
+    this.drawStars(c, v.n, { x: 70, y: 104, w: 250, h: 80 }, Math.min(1, t / 4) * 0.9, T, false);
+    // vignette
+    const vg = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.8);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,1,8,0.55)');
+    c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    // entrée en fondu depuis le noir
+    if (t < 2 && !v.noFade) { c.fillStyle = 'rgba(5,4,11,' + (1 - t / 2) + ')'; c.fillRect(0, 0, W, H); }
+    const L = v.list[nS > 1 && f > SEG - FADE / 2 ? (i + 1) % nS : i];
+    return TH[L.k].name + (L.word ? ' · ' + L.word : '');
+  }
+  endVoyage() {
+    const now = Date.now(); const old = this.voy; this.voy = null;
+    const idx = this.sessionNight ? this.nights.indexOf(this.sessionNight) : -1;
+    if (idx >= 0) {
+      if (old) {
+        // le dernier paysage du voyage devient le sol de l'image finale
+        const tt = (now - old.t0) / 1000, nS = old.list.length; let k = Math.floor(tt / 20) % nS; if (nS > 1 && tt % 20 > 18) k = (k + 1) % nS;
+        this.sessionNight.theme = old.list[k].k; try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
+        this.finalV = { n: this.sessionNight, sky: old.sky, seed: old.seed, cam: tt * 16 };
+      }
+      this.step = 'map'; this.stepT = now; this.nodes = []; this.links = []; this.mapNight = idx; this.setState({ step: 'map' });
+      if (old) { this.trVoy = old; this.startTr('ascent', 'map', 'fade', 1100); }
+    }
+    else this.startSession();
+  }
+  finishInk(now) {
+    const st = this.strokes.filter((s) => s.length > 2); this.strokes = [];
+    if (!st.length) return;
+    if (this.garden()) { const b = this.bbox(st); this.addNode({ kind: 'draw', strokes: st }, b.cx, b.cy, now); this.inkNote = { text: 'Une nouvelle étoile', t: now }; }
+  }
+  inkStep() { return ['flow', 'bed', 'morning'].indexOf(this.step) >= 0; }
+  garden() { return this.mode === 'session' && (this.step === 'flow' || this.step === 'bed' || this.step === 'morning'); }
+  addPoint(e, press) {
+    const q = this.pos(e);
+    this.hue = (this.hue + (press ? 5 : 2)) % 360;
+    this.trail.push({ x: q.x, y: q.y, h: this.hue, t: Date.now(), press });
+    if (this.trail.length > 80) this.trail.shift();
+    if (press) { const s = this.strokes[this.strokes.length - 1]; if (s) s.push({ x: q.x, y: q.y, h: this.hue }); }
+  }
+  switchMode(m) {
+    this.mapNight = null; this.voy = null; this.setState({ mapOpen: false, img: '', mapView: 'sky', voyOn: false });
+    if (m === 'session' && this.mode !== 'session') this.startSession();
+    this.mode = m; this.strokes = [];
+    this.setState({ mode: m });
+  }
+  // accueil : on est sur Terre, horizon en bas, ciel au-dessus
+  drawHome(c, W, H, now) {
+    const TH = this.themes(); let key = 'mer';
+    for (let i = this.nights.length - 1; i >= 0; i--) if (this.nights[i].theme) { key = this.nights[i].theme; break; }
+    if (!this.homeV || this.homeV.key !== key) { const v = this.makeVoyage(null, 0); this.homeV = { key, sky: v.sky, seed: 11, cam: 0 }; }
+    this.drawScene(c, W, H, TH[key] || TH.mer, this.homeV, now / 1000, (now / 1000) * 3);
+    const vg = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,1,8,0.5)');
+    c.fillStyle = vg; c.fillRect(0, 0, W, H);
+  }
+  // fin : revenir modifier la même constellation, ou en commencer une nouvelle
+  editAgain() {
+    const n = this.nights[this.mapNight]; this.editNight = n || null;
+    this.goStep('flow'); this.stepT = Date.now() - 21000;
+    this.startTr('map', 'flow', 'scope', 1400, 195, 200);
+  }
+  newConstellation() {
+    this.editNight = null; this.startSession(); this.stepT = Date.now() - 21000;
+    this.startTr('map', 'flow', 'scope', 1400, 195, 200);
+  }
+  deleteNights(idx) {
+    this.nights = this.nights.filter((_, i) => idx.indexOf(i) < 0);
+    try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
+    this.homeV = null; this.mapNight = null;
+  }
+  // « Valider » : les étoiles restent où elles sont, puis la caméra recule et redescend sur Terre
+  finishFlow() {
+    const now = Date.now();
+    if (this.strokes.length) this.finishInk(now);
+    this.nodes.forEach((n) => { n.cx = n.x; n.cy = n.y; });
+    this.pickBright(); this.sessionNight = null;
+    this.inkNote = null;
+    if (this.editNight) { const k = this.nights.indexOf(this.editNight); if (k >= 0) this.nights.splice(k, 1); }
+    this.saveNight(now);
+    const n = this.sessionNight; if (!n) return;
+    const v = this.makeVoyage(n, now); n.theme = v.list[0].k;
+    try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    n.stars.forEach((s) => { x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); y0 = Math.min(y0, s.y); y1 = Math.max(y1, s.y); });
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, bw = Math.max(60, x1 - x0), bh = Math.max(60, y1 - y0);
+    this.finalV = { n, sky: v.sky, seed: v.seed, cam: 0, b0: { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh } };
+    this.mapNight = this.nights.indexOf(n); this.step = 'map'; this.stepT = now; this.setState({ step: 'map' });
+    this.startTr('flow', 'map', 'fade', 500);
+  }
+  // image finale : la constellation dans le ciel, vue du sol, au-dessus du dernier paysage
+  // oculaire de télescope : champ circulaire, bord flou, léger liseré chromatique
+  scopeMask(c, W, H, x, y, R, a) {
+    if (a <= 0.01) return;
+    c.save(); c.globalAlpha = Math.min(1, a);
+    const g = c.createRadialGradient(x, y, R * 0.8, x, y, R);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.6, 'rgba(0,0,0,0.3)'); g.addColorStop(0.9, 'rgba(0,0,0,0.92)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'lighter'; c.lineWidth = 1.5;
+    c.strokeStyle = 'rgba(90,140,255,0.10)'; c.beginPath(); c.arc(x, y, R * 0.9, 0, 6.283); c.stroke();
+    c.strokeStyle = 'rgba(255,170,90,0.07)'; c.beginPath(); c.arc(x, y, R * 0.93, 0, 6.283); c.stroke();
+    c.restore();
+  }
+  // image finale, vue au télescope : on vise la constellation, on grossit, puis on réduit le
+  // grossissement jusqu'à la vue « de la Terre », et on lève l'œil de l'oculaire.
+  // La constellation ne subit qu'une homothétie : sa forme ne change jamais.
+  drawFinal(c, W, H, n, now, age) {
+    const TH = this.themes(), th = TH[n.theme] || TH.cosmos;
+    if (!this.finalV || this.finalV.n !== n) { const v = this.makeVoyage(n, 0); this.finalV = { n, sky: v.sky, seed: ((n.ts || 0) / 1000 | 0) % 997, cam: 0 }; }
+    const fv = this.finalV, st = n.stars || [];
+    const hy = Math.min(th.hor, 0.9) * H;
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    st.forEach((s2) => { x0 = Math.min(x0, s2.x); x1 = Math.max(x1, s2.x); y0 = Math.min(y0, s2.y); y1 = Math.max(y1, s2.y); });
+    if (!st.length) { x0 = y0 = 0; x1 = y1 = 60; }
+    const bw = Math.max(60, x1 - x0), bh = Math.max(60, y1 - y0), fc = [(x0 + x1) / 2, (y0 + y1) / 2];
+    // vue finale : constellation petite dans le ciel, au-dessus de l'horizon
+    const kF = Math.min(170 / bw, 115 / bh), c1 = [W / 2, Math.max(120, Math.min(175, hy - 70 - bh * kF / 2))];
+    const E = [W / 2, H * 0.44], R = 158;
+    const kMax = Math.max(kF * 1.6, Math.min(2 * R * 0.78 / Math.max(bw, bh), kF * 3.2));   // la constellation remplit l'oculaire
+    const fromFlow = !!fv.b0, k0 = fromFlow ? 1 : kMax;
+    const ez = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const ph = (a, b) => ez(Math.min(1, Math.max(0, (age - a) / (b - a))));
+    const pA = fromFlow ? ph(120, 1000) : 1, pB = ph(1150, 3700), pC = ph(3400, 4400);
+    const L = (a, b, t) => a + (b - a) * t;
+    // grossissement (pixels écran par pixel de constellation) et point visé à l'écran
+    const kk = pB > 0 ? L(kMax, kF, pB) : L(k0, kMax, pA);
+    const O0 = fromFlow ? fc : E, O = pB > 0 ? [L(E[0], c1[0], pB), L(E[1], c1[1], pB)] : [L(O0[0], E[0], pA), L(O0[1], E[1], pA)];
+    // paysage : même homothétie, centrée sur la constellation
+    const s = kk / kF;
+    const B = this.trBuf(2); B.x.setTransform(2, 0, 0, 2, 0, 0); B.x.globalAlpha = 1; B.x.globalCompositeOperation = 'source-over';
+    this.drawScene(B.x, W, H, th, fv, now / 1000, fv.cam);
+    c.fillStyle = th.sky[0]; c.fillRect(0, 0, W, H);
+    c.globalAlpha = fromFlow ? Math.min(1, pA * 1.4) : 1;
+    c.drawImage(B.cv, O[0] - c1[0] * s, O[1] - c1[1] * s, W * s, H * s);
+    c.globalAlpha = 1;
+    const dim = c.createLinearGradient(0, 0, 0, O[1] + (hy - c1[1]) * s); dim.addColorStop(0, 'rgba(3,2,10,0.45)'); dim.addColorStop(1, 'rgba(3,2,10,0)');
+    c.fillStyle = dim; c.fillRect(0, 0, W, H);
+    // étoiles : position homothétique, taille constante (une étoile reste un point au télescope)
+    this.drawStars(c, n, { x: O[0] - bw * kk / 2, y: O[1] - bh * kk / 2, w: bw * kk, h: bh * kk }, 1, now / 1000, true);
+    // oculaire : se ferme autour de la cible, puis s'ouvre quand on lève l'œil
+    const diag = Math.hypot(W, H);
+    const Rm = pC > 0 ? L(R, diag * 1.1, pC) : L(diag * 1.1, R, pA), M = pB > 0 ? E : O;
+    this.scopeMask(c, W, H, M[0], M[1], Rm, 1 - pC);
+    const vg = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,1,8,0.5)');
+    c.globalAlpha = pC; c.fillStyle = vg; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
+  }
+  // ---------- plan-séquence : mouvements de caméra entre les écrans ----------
+  startTr(from, to, kind, dur, ox, oy) { this.tr = { from, to, kind, dur, t0: Date.now(), ox: ox === undefined ? 195 : ox, oy: oy === undefined ? 240 : oy }; }
+  trBuf(i) {
+    this.trB = this.trB || [];
+    if (!this.trB[i]) { const cv = document.createElement('canvas'); cv.width = this.W * 2; cv.height = this.H * 2; this.trB[i] = { cv, x: cv.getContext('2d') }; }
+    return this.trB[i];
+  }
+  renderStep(x, st, now, dt) {
+    x.setTransform(2, 0, 0, 2, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    if (st === 'ascent') { const v = this.trVoy || this.voy; if (v) this.voyageFrame(x, this.W, this.H, now, v); return; }
+    const s = this.step; this.step = st; this.sessionFrame(x, this.W, this.H, dt, now); this.step = s;
+  }
+  drawTr(c, W, H, now, dt) {
+    const tr = this.tr, k = Math.min(1, (now - tr.t0) / tr.dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    const A = this.trBuf(0), B = this.trBuf(1);
+    this.trMute = true; this.renderStep(A.x, tr.from, now, dt); this.trMute = false;
+    this.renderStep(B.x, tr.to, now, dt);
+    // un seul axe : zoom avant vers le ciel, puis zoom arrière vers la Terre
+    const zin = tr.kind === 'in', ox = tr.ox, oy = tr.oy;
+    const sBig = zin ? 1 + 1.3 * e : 2.3 - 1.3 * e;      // couche qui grandit (couvre tout l'écran)
+    const sSmall = zin ? 0.6 + 0.4 * e : 1 - 0.4 * e;     // couche qui rapetisse (bords fondus)
+    const small = zin ? B : A, big = zin ? A : B;
+    // bords fondus de la couche qui rapetisse : on ne voit jamais le cadre
+    const q = (sSmall - 0.6) / 0.4, fw = 110 * (1 - q) + 1, X = small.x;
+    X.setTransform(2, 0, 0, 2, 0, 0); X.globalCompositeOperation = 'destination-out';
+    [[0, 0, fw, 0, 0, 0, fw, H], [W, 0, W - fw, 0, W - fw, 0, fw, H], [0, 0, 0, fw, 0, 0, W, fw], [0, H, 0, H - fw, 0, H - fw, W, fw]].forEach((d) => {
+      const g = X.createLinearGradient(d[0], d[1], d[2], d[3]); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      X.fillStyle = g; X.fillRect(d[4], d[5], d[6], d[7]);
+    });
+    X.globalCompositeOperation = 'source-over';
+    c.fillStyle = '#05040B'; c.fillRect(0, 0, W, H);
+    const put = (b, s, a) => { c.globalAlpha = Math.max(0, Math.min(1, a)); c.drawImage(b.cv, ox - ox * s, oy - oy * s, W * s, H * s); };
+    if (tr.kind === 'scope') {
+      // on porte l'œil au télescope : le champ se resserre et grossit, puis s'ouvre sur le ciel
+      const f = (a, b) => { const t = Math.min(1, Math.max(0, (k - a) / (b - a))); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      const p1 = f(0, 0.5), p2 = f(0.38, 0.62), p3 = f(0.5, 1), diag = Math.hypot(W, H);
+      put(A, 1 + 1.4 * p1, 1); put(B, 1.5 - 0.5 * p3, p2);
+      c.globalAlpha = 1; this.scopeMask(c, W, H, ox, oy, k < 0.5 ? diag * 1.1 + (150 - diag * 1.1) * p1 : 150 + (diag * 1.1 - 150) * p3, 1);
+    }
+    else if (tr.kind === 'fade') { put(B, 1, 1); put(A, 1, 1 - e); }
+    else if (zin) { put(B, sSmall, e); put(A, sBig, 1 - e); }
+    else { put(B, sBig, e); put(A, sSmall, 1 - e); }
+    c.globalAlpha = 1;
+    if (k >= 1) { this.tr = null; this.trVoy = null; }
+  }
+  draw() {
+    const cv = this.cv; if (!cv) return;
+    const c = cv.getContext('2d'); const W = this.W, H = this.H;
+    const now = Date.now(); const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
+    c.setTransform(2, 0, 0, 2, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+    if (this.mode === 'nights') { this.tr = null; this.nightsFrame(c, W, H, now); } else if (this.tr) this.drawTr(c, W, H, now, dt); else this.sessionFrame(c, W, H, dt, now);
+    // traînée du doigt
+    c.globalCompositeOperation = 'lighter';
+    this.trail = this.trail.filter((p) => now - p.t < 1400);
+    this.trail.forEach((p) => {
+      const a = (now - p.t) / 1400; const r = (p.press ? 14 : 20) + 60 * a;
+      const tg = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      tg.addColorStop(0, 'hsla(' + p.h + ',95%,70%,' + (p.press ? 0.6 : 0.3) * (1 - a) + ')');
+      tg.addColorStop(1, 'hsla(' + p.h + ',90%,60%,0)');
+      c.fillStyle = tg; c.beginPath(); c.arc(p.x, p.y, r, 0, 6.283); c.fill();
+    });
+    c.globalCompositeOperation = 'source-over';
+    // dessin en cours : il devient une étoile après 2 s sans toucher
+    if (this.strokes.length) {
+      this.paint(c, this.strokes, 1);
+      if (!this.pressing) {
+        const q = (now - this.lastUp) / 2000;
+        if (q >= 1) this.finishInk(now);
+        else {
+          const b = this.bbox(this.strokes); const ax = Math.min(W - 18, b.x1 + 16), ay = Math.max(18, b.y0 - 16);
+          c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.25)'; c.beginPath(); c.arc(ax, ay, 11, 0, 6.283); c.stroke();
+          c.strokeStyle = '#FFFFFF'; c.beginPath(); c.arc(ax, ay, 11, -1.571, -1.571 + 6.283 * q); c.stroke();
+        }
+      }
+    } else if (this.inkNote && now - this.inkNote.t < 2200) {
+      c.globalAlpha = 1 - (now - this.inkNote.t) / 2200; c.font = '600 14px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#E4DAFF'; c.shadowColor = '#000'; c.shadowBlur = 6; c.fillText(this.inkNote.text, 195, 108); c.shadowBlur = 0; c.globalAlpha = 1;
+    }
+  }
+  strip(w) { return w.replace(/Œ/g, 'OE').replace(/Æ/g, 'AE').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  // correction : le mot du dictionnaire le plus proche, en tenant compte des lettres que le tracé rend probables
+  paint(c, strokes, alpha) {
+    c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; c.lineJoin = 'round';
+    [[12, 0.22], [3.5, 0.95]].forEach((pass) => {
+      strokes.forEach((s) => {
+        for (let i = 1; i < s.length; i++) {
+          c.strokeStyle = 'hsla(' + s[i].h + ',95%,' + (pass[0] > 5 ? 60 : 78) + '%,' + pass[1] * alpha + ')';
+          c.lineWidth = pass[0];
+          c.beginPath(); c.moveTo(s[i - 1].x, s[i - 1].y); c.lineTo(s[i].x, s[i].y); c.stroke();
+        }
+      });
+    });
+    c.globalCompositeOperation = 'source-over';
+  }
+  bbox(strokes) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    strokes.forEach((s) => s.forEach((p) => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }));
+    return { x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  }
+  // fin d'un tracé : si les traits forment un mot connu, c'est un mot ; sinon, c'est un dessin
+  newStar(z) { return { x: (Math.random() * 2 - 1) * 1.6, y: (Math.random() * 2 - 1) * 1.6, z: z, h: Math.random() * 360 }; }
+  componentDidMount() {
+    window.__jardin = this;
+    const loop = () => { this.draw(); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  hash(ix, iy, sd) {
+    let h = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(sd, 1442695041);
+    h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  recall() {
+    let n = null; for (let i = this.nights.length - 1; i >= 0; i--) { if (!this.nights[i].bed) { n = this.nights[i]; break; } }
+    return n && n.q && !n.morning && Date.now() - (n.ts || 0) > (this.recallDelay !== undefined ? this.recallDelay : 3 * 3600 * 1000) ? n : null;
+  }
+  finishMorning() {
+    const now = Date.now(); if (this.strokes.length) this.finishInk(now);
+    const n = this.recall();
+    if (n) { n.morning = this.nodes.map((m) => m.text || 'un dessin'); try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {} }
+    this.lastOne = n && n.morning.length ? 'Venu cette nuit : ' + n.morning.slice(0, 3).join(', ') : this.lastOne;
+    this.step = 'start'; this.stepT = now; this.nodes = []; this.links = []; this.setState({ step: 'start' });
+  }
+  finishBed() {
+    const now = Date.now(); if (this.strokes.length) this.finishInk(now);
+    if (this.nodes.length) this.saveNight(now);
+    this.lastOne = this.nodes.length ? 'Idées du demi-sommeil : ' + this.nodes.length : this.lastOne;
+    this.step = 'start'; this.stepT = now; this.nodes = []; this.links = []; this.setState({ step: 'start' });
+  }
+  // ---------- séance guidée : descendre, déposer, sentir, choisir, remonter ----------
+  goStep(st) {
+    const now = Date.now();
+    if (this.step === 'flow' && this.strokes.length) this.finishInk(now);
+    if (this.step === 'flow') this.nodes.forEach((n) => { n.cx = n.x; n.cy = n.y; });
+    this.step = st; this.stepT = now; this.strokes = []; this.drag = null; this.focus = null;
+    this.ownQ = false;
+    if (st === 'descent' || st === 'bed' || st === 'morning') { this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.one = null; this.released = false; this.nightQ = ''; this.nextStep = ''; this.sessionNight = null; this.voy = null; }
+    if (st === 'sort') { this.sortI = 0; this.sortList = this.nodes.filter((n) => !n.fade); if (!this.sortList.length) return this.goStep(this.nodes.length ? 'seed' : 'ascent'); }
+    if (st === 'one') { const c = this.nodes.filter((n) => n.w === 'call' && !n.fade); if (!c.length) return this.goStep(this.nodes.some((n) => n.w === 'heavy' && !n.fade) ? 'release' : 'seed'); if (c.length === 1) { this.one = c[0]; return this.goStep(this.nodes.some((n) => n.w === 'heavy' && !n.fade) ? 'release' : 'seed'); } }
+    if (st === 'release' && !this.nodes.some((n) => n.w === 'heavy' && !n.fade)) return this.goStep('seed');
+    if (st === 'seed') this.nightQ = this.one ? 'Comment avancer sur « ' + (this.one.text || 'ce dessin') + ' » ?' : 'Qu\u2019est-ce qui veut émerger ?';
+    if (st === 'ascent') { this.pickBright(); this.saveNight(now); this.voy = this.makeVoyage(this.sessionNight, now); this.voy.noFade = true; }
+    this.setState({ step: st });
+  }
+  feel(w) {
+    const n = this.sortList[this.sortI]; if (!n) return;
+    n.w = w; const now = Date.now();
+    if (w === 'pass') { n.fade = 0.001; n.fadeT = now; }
+    this.sortI++; this.sortT = now;
+    if (this.sortI >= this.sortList.length) this.goStep('one'); else this.forceUpdate();
+  }
+  pickOne(q) {
+    const n = this.hitNode(q); if (!n || n.w !== 'call') return;
+    this.one = n; const now = Date.now(); this.oneT = now;
+    setTimeout(() => this.goStep(this.nodes.some((m) => m.w === 'heavy' && !m.fade) ? 'release' : 'seed'), 1600);
+  }
+  saveNight(now) {
+    const pool = (this.allNodes && this.allNodes.length) ? this.allNodes : this.nodes;
+    const stars = pool.map((n) => ({ k: n.kind, t: n.text, h: n.h, w: n.w || '', d: Math.round((n.depth || 0) * 100) / 100, x: Math.round(n.cx !== undefined ? n.cx : n.x), y: Math.round(n.cy !== undefined ? n.cy : n.y), p: n.pts ? n.pts.map((s) => s.filter((_, i) => i % 3 === 0).map((p) => [Math.round(p.x * 100) / 100, Math.round(p.y * 100) / 100])) : null }));
+    if (!stars.length && !this.nodes.length) return;
+    const ids = pool;
+    const links = (this.allLinks || []).concat(this.links).filter((l, i, arr) => arr.indexOf(l) === i).filter((l) => ids.includes(l.a) && ids.includes(l.b)).map((l) => [ids.indexOf(l.a), ids.indexOf(l.b)]);
+    const d = new Date(now);
+    const night = { ts: now, date: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }), stars, links, one: this.one ? (this.one.text || 'un dessin') : '', n: this.nodes.length, q: this.step === 'bed' ? '' : (this.nightQ || ''), next: this.nextStep || '', bed: this.step === 'bed' };
+    this.nights.push(night); this.sessionNight = night;
+    this.nights = this.nights.slice(-30);
+    this.lastOne = this.one ? (this.one.text || 'un dessin') : null;
+    try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
+  }
+  drawTunnel(c, W, H, now, dt, dir, hueA) {
+    const k = dt * 60, T = now / 1000;
+    const g = c.createRadialGradient(195, 240, 0, 195, 240, 460);
+    g.addColorStop(0, 'hsl(' + hueA + ',50%,16%)'); g.addColorStop(1, '#04030A');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'lighter';
+    this.rings.forEach((r) => {
+      r.z -= 0.0012 * k * dir; if (r.z <= 0.04) r.z += 1; if (r.z > 1.04) r.z -= 1;
+      const R = 60 / r.z; if (R > 700) return;
+      const a = Math.min(1, (1 - r.z) * 1.5) * 0.35; const hu = (hueA + r.i * 9 + T * 4) % 360;
+      c.lineWidth = Math.min(30, 4 / r.z); c.strokeStyle = 'hsla(' + hu + ',70%,65%,' + 0.25 * a + ')';
+      c.beginPath(); c.ellipse(195, 240, R, R * 0.9, T * 0.05 + r.i, 0, 6.283); c.stroke();
+      c.lineWidth = Math.min(3, 0.8 / r.z); c.strokeStyle = 'hsla(' + hu + ',80%,80%,' + a + ')';
+      c.beginPath(); c.ellipse(195, 240, R, R * 0.9, T * 0.05 + r.i, 0, 6.283); c.stroke();
+    });
+    this.stars.forEach((s) => {
+      s.z -= 0.0012 * k * dir; if (s.z <= 0.05 || s.z > 1) Object.assign(s, this.newStar(dir > 0 ? 1 : 0.06 + Math.random() * 0.1));
+      const x = 195 + s.x * 170 / s.z, y = 240 + s.y * 170 / s.z; if (x < 0 || x > W || y < 0 || y > H) return;
+      c.fillStyle = 'rgba(235,235,255,' + Math.min(0.8, (1 - s.z)) + ')'; const r = Math.max(0.6, (1 - s.z) * 1.8); c.fillRect(x - r / 2, y - r / 2, r, r);
+    });
+    c.globalCompositeOperation = 'source-over';
+  }
+  breathRing(c, now) {
+    const T = now / 1000, cyc = T % 10, inh = cyc < 4, e = inh ? cyc / 4 : 1 - (cyc - 4) / 6, ease = 0.5 - 0.5 * Math.cos(e * Math.PI);
+    const R = 60 + 60 * ease;
+    c.strokeStyle = 'rgba(255,255,255,' + (0.25 + 0.2 * ease) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(195, 240, R, 0, 6.283); c.stroke();
+    const g = c.createRadialGradient(195, 240, R * 0.5, 195, 240, R * 1.4);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(220,210,255,' + (0.06 + 0.08 * ease) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(195, 240, R * 1.4, 0, 6.283); c.fill();
+    return inh ? 'Inspirez…' : 'Expirez…';
+  }
+  softText(c, txt, y, a, size) {
+    c.globalAlpha = a; c.font = '700 ' + (size || 28) + 'px Caveat, cursive'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#F3EEFF'; c.shadowColor = 'rgba(160,130,255,0.8)'; c.shadowBlur = 14;
+    const words = txt.split(' '); let line = '', lines = [];
+    words.forEach((w) => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > 320) { lines.push(line); line = w; } else line = t; });
+    lines.push(line); lines.forEach((l, i) => c.fillText(l, 195, y + (i - (lines.length - 1) / 2) * (size || 28) * 1.15));
+    c.shadowBlur = 0; c.globalAlpha = 1;
+  }
+  sessionFrame(c, W, H, dt, now) {
+    const st = this.step, el = (now - this.stepT) / 1000;
+    const setL = (l) => { if (!this.trMute && this.state.phase !== l) this.setState({ phase: l }); };
+    if (st === 'start') {
+      this.drawHome(c, W, H, now);
+      const cue = 'Bienvenue';
+      this.softText(c, this.nights.length ? 'Qu\u2019est-ce qui vient, ce soir ?' : 'Posez vos pensées. Reliez-les. Puis partez.', 190, this.trMute ? 0 : 0.95, 28);
+      this.softText(c, 'Touchez le ciel', 420, this.trMute ? 0 : 0.35 + 0.25 * Math.sin(now / 900), 22);
+      setL(cue);
+      return;
+    }
+    if (st === 'breathe') {
+      this.drawTunnel(c, W, H, now, dt * 0.25, 1, 235 + Math.min(30, el));
+      c.fillStyle = 'rgba(5,4,11,0.72)'; c.fillRect(0, 0, W, H);
+      setL(this.breathRing(c, now));
+      const q = Math.min(1, el / 30);
+      c.strokeStyle = 'rgba(201,182,255,0.28)'; c.lineWidth = 2; c.lineCap = 'round';
+      c.beginPath(); c.arc(195, 240, 168, -1.571, -1.571 + 6.283 * q); c.stroke();
+      if (el < 2) { c.fillStyle = 'rgba(5,4,11,' + (1 - el / 2) * 0.6 + ')'; c.fillRect(0, 0, W, H); }
+      if (el > 30) { this.goStep('flow'); this.stepT = now - 21000; }
+      return;
+    }
+    if (st === 'ascent') {
+      if (!this.voy) this.voy = this.makeVoyage(this.sessionNight, now);
+      setL(this.voyageFrame(c, W, H, now, this.voy));
+      if (el > 64) this.endVoyage();
+      return;
+    }
+    if (st === 'descent') {
+      const dir = st === 'descent' ? 1 : -1;
+      const hueA = st === 'descent' ? 235 + Math.min(40, el * 0.6) : 40 + 20 * Math.sin(el);
+      this.drawTunnel(c, W, H, now, dt, dir, hueA);
+      const cue = this.breathRing(c, now);
+      const lines = st === 'descent'
+        ? ['Laissez vos épaules descendre.', 'Imaginez un escalier qui s’enfonce doucement dans la nuit.', 'À chaque expiration, vous descendez d’une marche.', 'Les pensées passent comme des étoiles. Vous les regardez passer.', 'Ici, rien n’est à juger.', 'Plus bas, il fait calme. Laissez venir ce qui vient.']
+        : ['Remontez doucement, marche après marche.', this.one ? 'Ce qui compte : ' + (this.one.text || 'votre dessin') : 'Ce que vous avez déposé reste ici.', this.nightQ ? 'Pour la nuit : ' + this.nightQ : 'Revenez dans la pièce.', 'Demain matin, notez ce qui est venu.'];
+      const per = st === 'descent' ? 12 : 6; const i = Math.min(lines.length - 1, Math.floor(el / per)), f = (el % per) / per;
+      this.softText(c, lines[i], 400, Math.min(1, Math.min(f * 4, (1 - f) * 4)) * 0.95, 26);
+      if (st === 'descent') { setL(cue); if (el > lines.length * per) this.goStep('flow'); }
+      else {
+        setL('Remontée');
+        if (el > 1.5 && el < 3) { c.fillStyle = 'rgba(255,240,210,' + 0.15 * Math.sin((el - 1.5) / 1.5 * Math.PI) + ')'; c.fillRect(0, 0, W, H); }
+        if (el > lines.length * per) { this.step = 'map'; this.stepT = now; this.nodes = []; this.links = []; this.mapNight = this.nights.length - 1; this.setState({ step: 'map' }); }
+      }
+      return;
+    }
+    if (st === 'map') {
+      setL(now - this.stepT < 4500 ? (this.editNight ? 'Mise à jour ✓' : 'Enregistrée ✓') : '');
+      const n = this.nights[this.mapNight];
+      if (n) this.drawFinal(c, W, H, n, now, now - this.stepT); else this.startSession();
+      return;
+    }
+    if (st === 'bed') {
+      this.zenFrame(c, W, H, dt * 0.5, now, (cue) => 'Demi-sommeil · ' + cue);
+      c.fillStyle = 'rgba(2,1,6,0.72)'; c.fillRect(0, 0, W, H);
+      this.breathRing(c, now);
+      const el2 = (now - Math.max(this.lastUp || 0, this.stepT)) / 1000;
+      if (el2 < 20) this.softText(c, 'Laissez-vous glisser. Si une image vient, griffonnez-la sans ouvrir vraiment les yeux.', 120, 0.5 * Math.max(0, 1 - el2 / 20), 22);
+      return;
+    }
+    if (st === 'morning') {
+      this.zenFrame(c, W, H, dt, now, () => 'Ce qui est venu');
+      const n = this.recall() || this.nights[this.nights.length - 1];
+      if (n && !this.nodes.length) this.softText(c, 'Cette nuit, vous gardiez : ' + n.q + ' Qu\u2019est-ce qui est venu ?', 130, 0.9, 24);
+      return;
+    }
+    if (st === 'flow') {
+      this.zenFrame(c, W, H, dt, now, (cue) => cue);
+      const idle = (now - Math.max(this.lastUp || 0, this.stepT)) / 1000;
+      if (!this.strokes.length && !this.pressing && idle > 20 && !this.nodes.length) {
+        const seeds = ['Un mot, n’importe lequel.', 'Une image qui vient…', 'Quelqu’un à qui vous pensez ?', 'De quoi auriez-vous envie ?'];
+        const j = Math.floor(idle / 9) % seeds.length, f = (idle % 9) / 9;
+        this.softText(c, seeds[j], 110, Math.min(1, Math.min(f * 4, (1 - f) * 4)) * 0.75, 24);
+      }
+      return;
+    }
+    // sentir, choisir, déposer : le jardin reste en fond, plus sombre
+    this.zenFrame(c, W, H, dt, now, () => st === 'sort' ? 'Sentir · ' + Math.min(this.sortI + 1, this.sortList.length) + '/' + this.sortList.length : st === 'one' ? 'Ce qui compte' : 'Déposer');
+    if (st === 'sort') {
+      c.fillStyle = 'rgba(4,3,10,0.6)'; c.fillRect(0, 0, W, H);
+      const n = this.sortList[this.sortI];
+      if (n) {
+        const a = Math.min(1, (now - (this.sortT || this.stepT)) / 600);
+        c.globalAlpha = a;
+        const g = c.createRadialGradient(195, 230, 0, 195, 230, 130);
+        g.addColorStop(0, 'hsla(' + n.h + ',95%,70%,0.4)'); g.addColorStop(1, 'hsla(' + n.h + ',95%,60%,0)');
+        c.fillStyle = g; c.fillRect(65, 100, 260, 260);
+        if (n.kind === 'draw') {
+          c.strokeStyle = 'hsl(' + n.h + ',95%,82%)'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
+          n.pts.forEach((s) => { c.beginPath(); s.forEach((p, i) => { const x = 195 + p.x * 170, y = 230 + p.y * 170; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); });
+        } else { c.globalAlpha = 1; this.softText(c, n.text, 230, a, 54); }
+        c.globalAlpha = 1;
+        const dd = n.depth || 0; c.font = '600 11px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(200,190,255,0.8)'; c.fillText(dd > 0.66 ? 'VENUE DES PROFONDEURS' : dd > 0.4 ? 'VENUE DE L’ENTRE-DEUX' : 'VENUE DE LA SURFACE', 195, 335);
+        this.softText(c, 'Quand vous lisez ceci, ça s’ouvre ou ça se serre ?', 395, 0.85, 22);
+      }
+    }
+    if (st === 'one') {
+      const calls = this.nodes.filter((n) => n.w === 'call' && !n.fade);
+      calls.forEach((n, i) => { const a = i / calls.length * 6.283 - 1.571; const tx = 195 + Math.cos(a) * 115, ty = 240 + Math.sin(a) * 115; n.x += (tx - n.x) * 0.06; n.y += (ty - n.y) * 0.06; });
+      this.nodes.forEach((n) => { if (n.w !== 'call' && !n.fade) { n.y += (470 - n.y) * 0.03; } });
+      this.softText(c, this.one ? 'Demain : ' + (this.one.text || 'ce dessin') : 'Si une seule chose comptait demain ?', 240, 0.95, this.one ? 34 : 26);
+      if (this.one) { const q = Math.min(1, (now - this.oneT) / 800); c.strokeStyle = 'rgba(255,240,200,' + (1 - q * 0.5) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(this.one.x, this.one.y, 30 + q * 10, 0, 6.283); c.stroke(); }
+    }
+    if (st === 'release' || st === 'seed') { c.fillStyle = 'rgba(4,3,10,0.55)'; c.fillRect(0, 0, W, H); }
+    if (st === 'release') {
+      const hv = this.nodes.filter((n) => n.w === 'heavy' && !n.fade).map((n) => n.text || 'un dessin');
+      this.softText(c, 'Ce qui pèse : ' + hv.join(', '), 170, 0.9, 26);
+      this.softText(c, this.nextStep ? 'Petit pas : ' + this.nextStep : 'Un tout petit pas pour demain ? Écrivez-le au doigt. Sinon, déposez simplement.', 290, 0.85, 22);
+    }
+    if (st === 'seed') {
+      this.softText(c, 'Une question à confier à la nuit :', 150, 0.75, 22);
+      this.softText(c, this.nightQ, 230, 0.95, 32);
+      this.softText(c, 'Pas besoin d\u2019y répondre. Le sommeil travaille pour vous.', 330, 0.7, 20);
+    }
+  }
+  nightsFrame(c, W, H, now) {
+    if (this.voy) { const l = this.voyageFrame(c, W, H, now, this.voy); if (this.state.phase !== l) this.setState({ phase: l }); return; }
+    const T = now / 1000;
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B0820'); g.addColorStop(1, '#04030A');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 120; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.2 + 0.5 * this.hash(i, 9, 1) * (0.6 + 0.4 * Math.sin(T + i))) + ')'; c.fillRect(this.hash(i, 1, 1) * W, this.hash(i, 2, 1) * H, 1.3, 1.3); }
+    if (this.mapNight !== null && this.mapNight !== undefined && this.nights[this.mapNight]) {
+      if (this.state.phase !== this.nights[this.mapNight].date) this.setState({ phase: this.nights[this.mapNight].date });
+      const nn = this.nights[this.mapNight];
+      if (this.state.mapView === 'carte') { this.drawMindMap(c, W, H, nn, now - this.mapT, now); return; }
+      if (nn.theme) this.drawFinal(c, W, H, nn, now, now - this.mapT);
+      else {
+        const bg = c.createRadialGradient(195, 230, 0, 195, 230, 420); bg.addColorStop(0, 'rgba(40,28,90,0.35)'); bg.addColorStop(1, 'rgba(5,4,11,0)');
+        c.fillStyle = bg; c.fillRect(0, 0, W, H);
+        this.drawStars(c, nn, { x: 50, y: 100, w: 290, h: 250 }, Math.min(1, (now - this.mapT) / 900), T, true);
+      }
+      if (!(nn.stars || []).length) this.softText(c, 'Une nuit calme, sans étoile.', 240, 0.9, 24);
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      if (nn.q) { c.font = '600 12px Inter, sans-serif'; c.fillStyle = 'rgba(200,190,255,0.85)'; let q = '☾ ' + nn.q; if (q.length > 52) q = q.slice(0, 51) + '…'; c.fillText(q, 195, 402); }
+      return;
+    }
+    if (this.state.phase !== '') this.setState({ phase: '' });
+    const ns = this.nights.slice(-6).reverse();
+    this.cells = [];
+    if (!ns.length) { this.softText(c, 'Vos constellations apparaîtront ici.', 240, 0.9, 26); return; }
+    const cnt = {};
+    this.nights.forEach((n) => n.stars.forEach((s) => { if (s.k === 'word' && s.t) cnt[this.strip(s.t)] = (cnt[this.strip(s.t)] || 0) + 1 + (s.w === 'call' ? 1 : 0); }));
+    const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3);
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '600 11px Inter, sans-serif'; c.fillStyle = 'rgba(237,234,245,0.7)'; c.fillText('CE QUI REVIENT', 195, 100);
+    const fz = (w) => 18 + Math.min(10, cnt[w] * 2); const ws = top.map((w) => { c.font = '700 ' + fz(w) + 'px Caveat, cursive'; return c.measureText(w).width; }); const totW = ws.reduce((a, b) => a + b, 0) + 24 * (top.length - 1); let xx = 195 - totW / 2;
+    top.forEach((w, i) => { const x = xx + ws[i] / 2; xx += ws[i] + 24; c.font = '700 ' + fz(w) + 'px Caveat, cursive'; c.fillStyle = '#FFE7B8'; c.shadowColor = '#FFB86B'; c.shadowBlur = 6 + cnt[w] * 3; c.fillText(w, x, 126); c.shadowBlur = 0; });
+    ns.forEach((n, i) => {
+      const cx = i % 2 ? 292 : 98, cy = 190 + Math.floor(i / 2) * 88;
+      this.cells.push({ x: cx, y: cy, idx: this.nights.length - 1 - i });
+      const sel = this.state.sel && this.state.sel.indexOf(this.nights.length - 1 - i) >= 0;
+      if (sel) { c.fillStyle = 'rgba(201,184,255,0.10)'; c.fillRect(cx - 90, cy - 41, 180, 84); }
+      c.strokeStyle = sel ? 'rgba(201,184,255,0.85)' : this.state.sel ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)'; c.lineWidth = sel ? 1.5 : 1; c.strokeRect(cx - 90, cy - 41, 180, 84);
+      if (this.state.sel) { c.strokeStyle = sel ? '#C9B6FF' : 'rgba(255,255,255,0.4)'; c.lineWidth = 1.2; c.beginPath(); c.arc(cx + 76, cy - 27, 7, 0, 6.283); c.stroke(); if (sel) { c.fillStyle = '#C9B6FF'; c.fill(); c.strokeStyle = '#05040B'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx + 72.5, cy - 27); c.lineTo(cx + 75, cy - 24.5); c.lineTo(cx + 79.5, cy - 29.5); c.stroke(); } }
+      const sx = (x) => cx + (x - 195) * 0.38, sy = (y) => cy - 2 + (y - 250) * 0.13;
+      n.links.forEach((l) => { const a = n.stars[l[0]], b = n.stars[l[1]]; if (!a || !b) return; c.strokeStyle = 'rgba(200,190,255,0.35)'; c.beginPath(); c.moveTo(sx(a.x), sy(a.y)); c.lineTo(sx(b.x), sy(b.y)); c.stroke(); });
+      n.stars.forEach((s) => {
+        if (s.w === 'pass') return; const r = s.w === 'call' ? 4 : 2.5; const x = sx(s.x), y = sy(s.y);
+        const gg = c.createRadialGradient(x, y, 0, x, y, r * 4); gg.addColorStop(0, 'hsla(' + s.h + ',95%,75%,0.8)'); gg.addColorStop(1, 'hsla(' + s.h + ',95%,60%,0)');
+        c.fillStyle = gg; c.beginPath(); c.arc(x, y, r * 4, 0, 6.283); c.fill();
+      });
+      c.font = '500 11px Inter, sans-serif'; c.fillStyle = 'rgba(237,234,245,0.75)'; c.fillText(n.date, cx, cy - 30);
+      if (n.one) { c.font = '700 17px Caveat, cursive'; c.fillStyle = '#FFE7B8'; c.fillText('★ ' + n.one, cx, cy + 31); }
+    });
+  }
+  // ---------- carte mentale de la soirée (branches courbes et colorées, à la Buzan) ----------
+  drawMindMap(c, W, H, n, age, now) {
+    const grow = Math.min(1, age / 1800), T = now / 1000;
+    const bg = c.createRadialGradient(195, 250, 0, 195, 250, 420); bg.addColorStop(0, '#1A1238'); bg.addColorStop(1, '#05040B');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    const st = n.stars || [];
+    const groups = [
+      { label: 'M’appelle', hue: 42, items: st.filter((s) => s.w === 'call' && (s.t || 'un dessin') !== n.one) },
+      { label: 'Pèse', hue: 330, items: st.filter((s) => s.w === 'heavy').concat(n.next ? [{ k: 'word', t: '→ ' + n.next }] : []) },
+      { label: 'Déposé', hue: 200, items: st.filter((s) => s.w === 'pass') },
+      { label: 'Idées', hue: 280, items: st.filter((s) => !s.w) },
+      { label: 'Venu la nuit', hue: 150, items: (n.morning || []).map((t) => ({ k: 'word', t })) }
+    ].filter((g) => g.items.length);
+    const cx = 195, cy = 250;
+    const total = groups.reduce((a, g) => a + g.items.length, 0); const fit = total > 12 ? Math.max(0.65, 12 / total) : 1;
+    const pos = new Map();
+    const curve = (x0, y0, x1, y1, w0, w1, col, p) => {
+      const mx = (x0 + x1) / 2 + (y1 - y0) * 0.18, my = (y0 + y1) / 2 - (x1 - x0) * 0.18; const steps = 14;
+      for (let i = 0; i < steps * p; i++) {
+        const a = i / steps, b = Math.min(p, (i + 1) / steps);
+        const P = (t) => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];
+        const pa = P(a), pb = P(b);
+        c.strokeStyle = col; c.lineWidth = w0 + (w1 - w0) * a; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(pa[0], pa[1]); c.lineTo(pb[0], pb[1]); c.stroke();
+      }
+    };
+    const clampX = (x) => Math.max(34, Math.min(356, x)), clampY = (y) => Math.max(108, Math.min(388, y));
+    groups.forEach((g, gi) => {
+      const ga = -Math.PI / 2 + gi * 2 * Math.PI / groups.length + 0.35;
+      const gx = clampX(cx + Math.cos(ga) * 92), gy = clampY(cy + Math.sin(ga) * 82);
+      const col = 'hsl(' + g.hue + ',85%,65%)';
+      curve(cx, cy, gx, gy, 9, 4, col, grow);
+      const sub = Math.max(0, Math.min(1, (age - 700) / 1400));
+      g.items.forEach((it, ii) => {
+        const spread = Math.min(1.25, 0.42 * fit * (g.items.length - 1));
+        const a = ga + (g.items.length > 1 ? (ii / (g.items.length - 1) - 0.5) * spread * 2 : 0);
+        const r = 158 + (ii % 3) * 20 * (fit < 1 ? 1.2 : 1);
+        const x = clampX(cx + Math.cos(a) * r), y = clampY(cy + Math.sin(a) * r * 0.92);
+        curve(gx, gy, x, y, 3.5, 1.5, 'hsla(' + g.hue + ',85%,70%,0.85)', sub);
+        if (sub > 0.6) {
+          c.globalAlpha = (sub - 0.6) / 0.4;
+          if (it.k === 'draw' && it.p) {
+            c.strokeStyle = 'hsl(' + g.hue + ',90%,82%)'; c.lineWidth = 1.6;
+            it.p.forEach((s2) => { c.beginPath(); s2.forEach((pt, i) => { const px = x + pt[0] * 34, py = y + pt[1] * 34; i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); });
+          } else {
+            c.font = '700 ' + Math.round(20 * fit) + 'px Caveat, cursive'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.fillStyle = g.label === 'Déposé' ? 'rgba(220,230,255,0.55)' : '#FFFFFF'; c.shadowColor = 'hsl(' + g.hue + ',90%,55%)'; c.shadowBlur = 10;
+            let txt = it.t || ''; const mx = fit < 1 ? 16 : 22; if (txt.length > mx) txt = txt.slice(0, mx - 1) + '…';
+            const tw2 = c.measureText(txt).width; const tx = Math.max(8 + tw2 / 2, Math.min(382 - tw2 / 2, x));
+            c.fillText(txt, tx, y - 12); c.shadowBlur = 0;
+            if ((it.d || 0) > 0.66) { c.fillStyle = '#FFE7B8'; c.font = '600 10px Inter, sans-serif'; c.fillText('✦', tx + tw2 / 2 + 2, y - 20); }
+          }
+          c.globalAlpha = 1;
+        }
+        if (st.indexOf(it) >= 0) pos.set(st.indexOf(it), [x, y]);
+      });
+      if (grow > 0.8) {
+        c.globalAlpha = (grow - 0.8) / 0.2; c.font = '600 12px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        const tw = c.measureText(g.label).width + 16;
+        c.fillStyle = 'hsla(' + g.hue + ',60%,18%,0.9)'; c.fillRect(gx - tw / 2, gy - 11, tw, 22);
+        c.fillStyle = col; c.fillText(g.label, gx, gy); c.globalAlpha = 1;
+      }
+    });
+    (n.links || []).forEach((l) => {
+      const a = pos.get(l[0]), b = pos.get(l[1]); if (!a || !b || age < 2000) return;
+      c.setLineDash([3, 5]); c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.setLineDash([]);
+    });
+    const pulse = 1 + 0.04 * Math.sin(T * 1.2);
+    const cg = c.createRadialGradient(cx, cy, 0, cx, cy, 70 * pulse); cg.addColorStop(0, 'rgba(255,231,184,0.45)'); cg.addColorStop(1, 'rgba(255,231,184,0)');
+    c.fillStyle = cg; c.beginPath(); c.arc(cx, cy, 70 * pulse, 0, 6.283); c.fill();
+    c.fillStyle = '#2A1E40'; c.strokeStyle = '#FFE7B8'; c.lineWidth = 2; c.beginPath(); c.ellipse(cx, cy, 64, 34, 0, 0, 6.283); c.fill(); c.stroke();
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#FFE7B8';
+    let ct = n.one || n.date; if (ct.length > 16) ct = ct.slice(0, 15) + '…';
+    c.font = '700 ' + (ct.length > 10 ? 20 : 26) + 'px Caveat, cursive'; c.fillText(ct, cx, cy - (n.one ? 4 : 0));
+    if (n.one) { c.font = '500 9px Inter, sans-serif'; c.fillStyle = 'rgba(255,231,184,0.7)'; c.fillText('CE QUI COMPTE', cx, cy + 16); }
+    if (st.some((s2) => (s2.d || 0) > 0.66) && age > 1500) { c.font = '500 10px Inter, sans-serif'; c.textAlign = 'right'; c.fillStyle = 'rgba(255,231,184,0.7)'; c.fillText('✦ venue des profondeurs', 380, 100); c.textAlign = 'center'; }
+    if (n.q && age > 1500) { c.globalAlpha = Math.min(1, (age - 1500) / 800); c.font = '600 12px Inter, sans-serif'; c.fillStyle = 'rgba(200,190,255,0.85)'; c.fillText('☾ ' + (n.q.length > 52 ? n.q.slice(0, 51) + '…' : n.q), 195, 410); c.globalAlpha = 1; }
+    if (!groups.length) { c.font = '700 22px Caveat, cursive'; c.fillStyle = '#EDEAF5'; c.fillText('Une nuit calme, sans étoile.', 195, 340); }
+  }
+  // ---------- le jardin : chaque pensée devient une étoile ----------
+  addNode(o, x, y, now) {
+    const inFlow = this.mode === 'session' && this.step === 'flow';
+    const depth = inFlow ? Math.min(1, 0.1 + 0.5 * Math.min(1, this.nodes.length / 12) + 0.4 * Math.min(1, (now - this.stepT) / 300000)) : 0.3;
+    const n = { id: this.nodeId++, kind: o.kind, text: o.text || '', x: Math.max(40, Math.min(350, x)), y: Math.max(110, Math.min(420, y)), h: this.hue, born: now, fade: 0, depth };
+    this.hue = (this.hue + 47) % 360;
+    let d = '';
+    if (o.kind === 'draw') {
+      const b = this.bbox(o.strokes); const sc = 1 / Math.max(1, b.x1 - b.x0, b.y1 - b.y0);
+      n.pts = o.strokes.map((s) => s.map((p) => ({ x: (p.x - b.cx) * sc, y: (p.y - b.cy) * sc })));
+      const k = Math.min(48 / Math.max(1, b.x1 - b.x0), 28 / Math.max(1, b.y1 - b.y0));
+      d = o.strokes.map((s) => s.map((p, i) => (i ? 'L' : 'M') + ((p.x - b.cx) * k + 28).toFixed(1) + ' ' + ((p.y - b.cy) * k + 18).toFixed(1)).join(' ')).join(' ');
+      this.setState({ kept: this.state.kept.concat([{ kind: 'draw', strokes: o.strokes, b, d, h: n.h }]).slice(-9) });
+    } else this.setState({ kept: this.state.kept.concat([{ w: n.text, h: n.h }]).slice(-9) });
+    this.nodes.push(n); (this.allNodes = this.allNodes || []).push(n);
+    return n;
+  }
+  hitNode(q) {
+    let best = null, bd = 34;
+    this.nodes.forEach((n) => { if (n.fade) return; const d = Math.hypot(n.x - q.x, n.y - q.y); if (d < bd) { bd = d; best = n; } });
+    return best;
+  }
+  dropNode(now) {
+    const dr = this.drag; this.drag = null;
+    if (!dr.moved) { if (now - dr.t < 600) this.focus = { n: dr.n, t: now }; return; }
+    let other = null, bd = 44;
+    this.nodes.forEach((m) => { if (m === dr.n || m.fade) return; const d = Math.hypot(m.x - dr.n.x, m.y - dr.n.y); if (d < bd) { bd = d; other = m; } });
+    if (other) {
+      const i = this.links.findIndex((l) => (l.a === dr.n && l.b === other) || (l.a === other && l.b === dr.n));
+      if (i >= 0) this.links.splice(i, 1); else { if (!this.linkedOnce) { this.linkedOnce = true; try { localStorage.setItem('jardin-lien', '1'); } catch (e) {} } const L2 = { a: dr.n, b: other, t: now }; this.links.push(L2); (this.allLinks = this.allLinks || []).push(L2); }
+      const ang = Math.atan2(dr.n.y - other.y, dr.n.x - other.x) || 0.5;
+      dr.n.x = other.x + Math.cos(ang) * 80; dr.n.y = other.y + Math.sin(ang) * 80;
+      this.inkNote = { text: i >= 0 ? 'Lien défait' : 'Idées reliées', t: now };
+    }
+  }
+  zenFrame(c, W, H, dt, now, labelFn) {
+    const k = dt * 60, T = now / 1000;
+    // souffle : 4 s pour inspirer, 6 s pour expirer
+    const cyc = T % 10; const inh = cyc < 4; const e = inh ? cyc / 4 : 1 - (cyc - 4) / 6;
+    const ease = 0.5 - 0.5 * Math.cos(e * Math.PI);
+    const cue = inh ? 'Inspirez…' : 'Expirez…';
+    const lab = labelFn ? labelFn(cue) : cue;
+    if (!this.trMute && this.state.phase !== lab) this.setState({ phase: lab });
+    const hue = (T * 3) % 360;
+    const bg = c.createRadialGradient(195, 240, 0, 195, 240, 460);
+    bg.addColorStop(0, 'hsl(' + hue + ',45%,' + (13 + 5 * ease) + '%)'); bg.addColorStop(1, '#05040B');
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'lighter';
+    [[-90, -60, 0], [100, 40, 120], [-20, 130, 240]].forEach((b, i) => {
+      const x = 195 + b[0] + Math.sin(T * 0.07 + i) * 40, y = 240 + b[1] + Math.cos(T * 0.05 + i * 2) * 30, r = 190 + 30 * ease;
+      const g = c.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'hsla(' + ((hue + b[2]) % 360) + ',80%,60%,0.16)'); g.addColorStop(1, 'hsla(' + ((hue + b[2]) % 360) + ',80%,50%,0)');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+    });
+    this.stars.forEach((s) => {
+      s.z -= 0.0006 * k; if (s.z <= 0.05) Object.assign(s, this.newStar(1));
+      const x = 195 + s.x * 170 / s.z, y = 240 + s.y * 170 / s.z;
+      if (x < 0 || x > W || y < 0 || y > H) { Object.assign(s, this.newStar(1)); return; }
+      const a = Math.min(0.8, (1 - s.z) * 0.9); c.fillStyle = 'rgba(235,235,255,' + a + ')';
+      const r = Math.max(0.6, (1 - s.z) * 1.8); c.fillRect(x - r / 2, y - r / 2, r, r);
+    });
+    const R = 70 + 60 * ease;
+    const rg = c.createRadialGradient(195, 240, R * 0.6, 195, 240, R * 1.5);
+    rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(0.45, 'rgba(255,255,255,' + (0.05 + 0.06 * ease) + ')'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = rg; c.beginPath(); c.arc(195, 240, R * 1.5, 0, 6.283); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,' + (0.12 + 0.1 * ease) + ')'; c.lineWidth = 1.5; c.beginPath(); c.arc(195, 240, R, 0, 6.283); c.stroke();
+    // cercles de profondeur : la surface au bord, le profond au centre
+    const deepView = this.mode === 'zen' || (this.mode === 'session' && this.step === 'flow');
+    if (deepView) {
+      this.nodes.forEach((n) => {
+        if (n.fade || (this.drag && this.drag.n === n) || n.depth === undefined) return;
+        const dx = n.x - 195, dy = n.y - 240, r = Math.hypot(dx, dy) || 1, tr = 185 - n.depth * 130;
+        const nr = r + (tr - r) * 0.004 * k; n.x = 195 + dx / r * nr; n.y = 240 + dy / r * nr;
+      });
+    }
+    // aperçu du lien : l'étoile glissée cherche sa voisine
+    if (this.drag && this.drag.moved) {
+      let other = null, bd = 44; const dn = this.drag.n;
+      this.nodes.forEach((m) => { if (m === dn || m.fade) return; const d = Math.hypot(m.x - dn.x, m.y - dn.y); if (d < bd) { bd = d; other = m; } });
+      if (other) {
+        const linked = this.links.some((l) => (l.a === dn && l.b === other) || (l.a === other && l.b === dn));
+        c.setLineDash([4, 5]); c.strokeStyle = linked ? 'rgba(255,170,170,0.7)' : 'rgba(255,255,255,0.75)'; c.lineWidth = 1.5;
+        c.beginPath(); c.arc(other.x, other.y, 30 + 3 * Math.sin(T * 6), 0, 6.283); c.stroke(); c.setLineDash([]);
+        c.font = '600 11px Inter, sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(255,255,255,0.85)'; c.fillText(linked ? 'Lâcher pour défaire le lien' : 'Lâcher pour relier', other.x, other.y < 110 ? other.y + 46 : other.y - 42);
+      }
+    }
+    // liens
+    this.links = this.links.filter((l) => !l.a.gone && !l.b.gone);
+    this.links.forEach((l) => {
+      const a = Math.min(1, (now - l.t) / 800) * (0.35 + 0.25 * ease) * (1 - Math.max(l.a.fade, l.b.fade));
+      const g = c.createLinearGradient(l.a.x, l.a.y, l.b.x, l.b.y);
+      g.addColorStop(0, 'hsla(' + l.a.h + ',90%,70%,' + a + ')'); g.addColorStop(1, 'hsla(' + l.b.h + ',90%,70%,' + a + ')');
+      c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); c.moveTo(l.a.x, l.a.y); c.lineTo(l.b.x, l.b.y); c.stroke();
+    });
+    // étoiles-pensées
+    this.nodes.forEach((n) => {
+      if (this.drag && this.drag.n === n && !this.drag.moved && now - this.drag.t > 700 && !n.fade) { n.fade = 0.001; n.fadeT = now; this.inkNote = { text: 'Pensée lâchée', t: now }; this.drag = null; }
+      if (n.fade) { n.fade = Math.min(1, (now - n.fadeT) / 2500); n.y -= 0.4 * k; if (n.fade >= 1) n.gone = true; }
+      else if (!(this.drag && this.drag.n === n)) {
+        n.x += Math.sin(T * 0.4 + n.id * 1.7) * 0.06 * k; n.y += Math.cos(T * 0.33 + n.id) * 0.05 * k;
+        n.x = Math.max(36, Math.min(354, n.x)); n.y = Math.max(108, Math.min(430, n.y));
+      }
+    });
+    this.nodes = this.nodes.filter((n) => !n.gone);
+    this.nodes.forEach((n) => {
+      const appear = Math.min(1, (now - n.born) / 900), al = appear * (1 - n.fade);
+      const dp = n.depth || 0.3; const r = (18 - 5 * dp + 4 * ease) * (0.6 + 0.4 * appear) * (1 + n.fade * 1.5);
+      const g = c.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * (2.2 + 1.6 * dp));
+      g.addColorStop(0, 'hsla(' + n.h + ',95%,75%,' + 0.55 * al + ')'); g.addColorStop(1, 'hsla(' + n.h + ',95%,60%,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(n.x, n.y, r * (2.2 + 1.6 * dp), 0, 6.283); c.fill();
+      c.globalCompositeOperation = 'source-over';
+      c.fillStyle = 'hsla(' + n.h + ',50%,14%,' + 0.75 * al + ')'; c.strokeStyle = 'hsla(' + n.h + ',95%,78%,' + al + ')'; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(n.x, n.y, r, 0, 6.283); c.fill(); c.stroke();
+      if (n.kind === 'draw') {
+        c.strokeStyle = 'hsla(' + n.h + ',95%,85%,' + al + ')'; c.lineWidth = 1.6; c.lineCap = 'round'; c.lineJoin = 'round';
+        n.pts.forEach((s) => { c.beginPath(); s.forEach((p, i) => { const x = n.x + p.x * r * 1.3, y = n.y + p.y * r * 1.3; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); });
+      } else {
+        c.fillStyle = 'hsla(' + n.h + ',95%,88%,' + al + ')'; c.beginPath(); c.arc(n.x, n.y, 3, 0, 6.283); c.fill();
+        c.font = '700 22px Caveat, cursive'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.shadowColor = 'hsl(' + n.h + ',95%,55%)'; c.shadowBlur = 12; c.fillText(n.text, n.x, n.y + r + 16); c.shadowBlur = 0;
+      }
+      if (this.drag && this.drag.n === n && !this.drag.moved) {
+        const q = Math.min(1, (now - this.drag.t) / 700);
+        c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2; c.beginPath(); c.arc(n.x, n.y, r + 7, -1.571, -1.571 + 6.283 * q); c.stroke();
+      }
+      c.globalCompositeOperation = 'lighter';
+    });
+    c.globalCompositeOperation = 'source-over';
+    // indice visuel, tant qu'aucun lien n'a jamais été fait : une lueur va d'une étoile à l'autre
+    const live = this.nodes.filter((n) => !n.fade);
+    if (!this.linkedOnce && live.length >= 2 && !this.links.length && !this.drag && now - live[live.length - 1].born > 1500) {
+      const a = live[live.length - 1], b = live[live.length - 2], q = (T * 0.45) % 1, e = q * q * (3 - 2 * q), al = Math.sin(q * Math.PI);
+      c.setLineDash([2, 6]); c.strokeStyle = 'rgba(255,255,255,' + (0.18 + 0.22 * al) + ')'; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.setLineDash([]);
+      const x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e;
+      c.globalCompositeOperation = 'lighter';
+      const g = c.createRadialGradient(x, y, 0, x, y, 14); g.addColorStop(0, 'rgba(255,255,255,' + (0.3 + 0.6 * al) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, 14, 0, 6.283); c.fill();
+      c.globalCompositeOperation = 'source-over';
+      c.strokeStyle = 'rgba(255,255,255,' + 0.35 * (1 - q) + ')'; c.lineWidth = 1.5; c.beginPath(); c.arc(a.x, a.y, 26 + 14 * q, 0, 6.283); c.stroke();
+    }
+    if (this.focus && this.focus.n.gone) this.focus = null;
+    if (this.focus && now - this.focus.t < 3200) {
+      const q = (now - this.focus.t) / 3200, a = q < 0.15 ? q / 0.15 : q > 0.8 ? (1 - q) / 0.2 : 1, n = this.focus.n;
+      c.fillStyle = 'rgba(5,4,11,' + 0.6 * a + ')'; c.fillRect(0, 0, W, H);
+      c.globalAlpha = a; c.textAlign = 'center'; c.textBaseline = 'middle';
+      if (n.kind === 'draw') {
+        c.strokeStyle = 'hsl(' + n.h + ',95%,80%)'; c.lineWidth = 4; c.lineCap = 'round'; c.shadowColor = 'hsl(' + n.h + ',95%,60%)'; c.shadowBlur = 20;
+        n.pts.forEach((s) => { c.beginPath(); s.forEach((p, i) => { const x = 195 + p.x * 200, y = 240 + p.y * 200; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); });
+      } else {
+        c.font = '700 56px Caveat, cursive'; c.fillStyle = 'hsl(' + n.h + ',95%,88%)'; c.shadowColor = 'hsl(' + n.h + ',95%,60%)'; c.shadowBlur = 24; c.fillText(n.text, 195, 240);
+      }
+      c.shadowBlur = 0; c.globalAlpha = 1;
+    }
+  }
+  // ---------- l'espace : planètes générées, pilotées au doigt ----------
+  pos(e) {
+    const r = e.currentTarget.getBoundingClientRect(); const k = r.width / 390 || 1;
+    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+  }
+  renderVals() {
+    const kept = this.state.kept.map((k) => ({
+      w: k.w, d: k.d || '', color: 'hsl(' + k.h + ',95%,78%)',
+      isDraw: k.kind === 'draw', isWord: k.kind !== 'draw',
+      recall: () => {
+        const now = Date.now();
+        if (!this.garden() || k.kind === 'draw') { this.inkNote = { text: 'Rappel possible pendant « Déposer »', t: now }; return; }
+        if (this.nodes.some((n) => n.text === k.w && !n.fade)) { const n = this.nodes.find((m) => m.text === k.w); this.focus = { n, t: now }; return; }
+        const a = this.nodes.length * 2.4, r = 90 + (this.nodes.length % 3) * 40;
+        this.addNode({ kind: 'word', text: k.w }, 195 + Math.cos(a) * r, 240 + Math.sin(a) * r * 0.9, now);
+      },
+      style: {
+        height: '44px', padding: '0 14px', borderRadius: '22px', cursor: 'pointer',
+        border: '1px solid hsla(' + k.h + ',90%,70%,0.7)', background: 'hsla(' + k.h + ',50%,18%,0.6)',
+        color: 'hsl(' + k.h + ',95%,85%)', font: '700 21px Caveat, cursive',
+        boxShadow: '0 0 14px hsla(' + k.h + ',90%,60%,0.35)'
+      }
+    }));
+    const sess = this.state.mode === 'session'; const nightsM = this.state.mode === 'nights'; const st = this.state.step;
+    const stepText = { start: ['Un jardin d\u2019idées, au rythme du souffle', ''], breathe: ['Respirer', ''], flow: ['Au rythme du souffle', ''], ascent: ['Le voyage', ''], map: ['', ''] }[st] || ['', ''];
+    const pill = (on) => ({ height: '36px', minWidth: '44px', padding: '0 16px', borderRadius: '18px', border: 'none', cursor: 'pointer',
+      font: '600 12px Inter, sans-serif', background: on ? '#C9B6FF' : 'transparent', color: on ? '#05040B' : '#EDEAF5' });
+    const setMode = (m) => () => { this.setState({ sel: null, delAsk: false }); this.switchMode(m); };
+    const mapOpen = nightsM && !!this.state.mapOpen;
+    const sugg = this.state.sugg.map((s) => ({
+      label: s.w, mine: s.mine,
+      pick: () => this.pickSugg(s.w),
+      keep: (e) => e.preventDefault(),
+      style: {
+        height: '36px', padding: '0 14px', borderRadius: '18px', cursor: 'pointer', flex: 'none', display: 'flex', alignItems: 'center', gap: '6px',
+        border: '1px solid ' + (s.mine ? 'rgba(255,231,184,0.45)' : 'rgba(201,182,255,0.3)'),
+        background: s.mine ? 'rgba(255,231,184,0.08)' : 'rgba(201,182,255,0.06)',
+        color: s.mine ? '#FFE7B8' : '#E4DAFF', font: '500 14px Inter, sans-serif'
+      }
+    }));
+    return {
+      sub: sess ? stepText[0] : this.state.voyOn ? 'Le voyage d’une nuit' : mapOpen ? 'Une nuit' : 'Vos nuits : ce qui revient, ce qui compte',
+      hint: '',
+      sessBtn: pill(sess), nightsBtn: pill(nightsM), toSess: setMode('session'), toNights: setMode('nights'),
+      sStart: sess && st === 'start', sSkip: sess && ((st === 'flow' && this.nodes.some((n) => !n.fade)) || st === 'ascent' || st === 'breathe'), sEnd: sess && st === 'map' && !this.state.phase, editAgain: () => this.editAgain(), newOne: () => this.newConstellation(), morningGo: () => this.goStep('morning'), sSort: sess && st === 'sort', sRelease: sess && st === 'release',
+      nextLabel: st === 'map' ? 'Fermer' : st === 'flow' ? 'Valider' : st === 'breathe' ? 'Passer' : 'Arriver', nextMain: st === 'flow',
+      begin: () => this.startSession(), next: () => (st === 'map' ? (this.step = 'start', this.stepT = Date.now(), this.setState({ step: 'start' }), this.startTr('map', 'start', 'out', 1200, 195, 300)) : st === 'ascent' ? this.endVoyage() : st === 'breathe' ? this.goStep('flow') : this.finishFlow()),
+      help: !!this.state.help, toggleHelp: () => this.setState({ help: !this.state.help }),
+      music: !!this.state.music, toggleMusic: () => { const m = !this.state.music; this.setState({ music: m }); try { localStorage.setItem('jardin-son', m ? '1' : '0'); } catch (e) {} m ? Ambient.start() : Ambient.stop(); },
+      feelCall: () => this.feel('call'), feelHeavy: () => this.feel('heavy'), feelPass: () => this.feel('pass'),
+      releaseAll: () => { const now = Date.now(); this.nodes.forEach((n) => { if (n.w === 'heavy') { n.fade = 0.001; n.fadeT = now; } }); this.released = true; this.goStep('seed'); }, keepHeavy: () => this.goStep('seed'),
+      keepQ: () => this.goStep('ascent'),
+      canSave: !this.state.img && ((sess && st === 'map') || (mapOpen && !this.state.voyOn)),
+      showImg: !!this.state.img, imgUrl: this.state.img || '',
+      saveImg: () => { try { this.setState({ img: this.cv.toDataURL('image/png') }); } catch (e) { this.inkNote = { text: 'Image impossible ici', t: Date.now() }; } },
+      closeImg: () => this.setState({ img: '' }),
+      sSeed: sess && st === 'seed', sMorningBtn: sess && st === 'start' && !!this.recall(), bedGo: () => this.goStep('bed'),
+      sNight: mapOpen && !this.state.voyOn,
+      // suppression de nuits : mode sélection dans la liste, et bouton dans une nuit ouverte (2 appuis pour confirmer)
+      sList: nightsM && !mapOpen && !this.state.voyOn && this.nights.length > 0,
+      selOn: !!this.state.sel, selN: (this.state.sel || []).length, delAsk: !!this.state.delAsk,
+      startSel: () => this.setState({ sel: [], delAsk: false }),
+      cancelSel: () => this.setState({ sel: null, delAsk: false }),
+      delSel: () => { const s = this.state.sel || []; if (!s.length) return; if (!this.state.delAsk) { this.setState({ delAsk: true }); return; } this.deleteNights(s); this.setState({ sel: null, delAsk: false }); },
+      delOne: () => { if (!this.state.delAsk) { this.setState({ delAsk: true }); return; } const i = this.mapNight; this.mapNight = null; this.voy = null; this.deleteNights([i]); this.setState({ mapOpen: false, voyOn: false, delAsk: false }); },
+      viewLabel: this.state.mapView === 'carte' ? 'Constellation' : 'Carte',
+      toggleView: () => this.setState({ mapView: this.state.mapView === 'carte' ? 'sky' : 'carte' }),
+      goVoyage: () => { const n = this.nights[this.mapNight]; if (!n) return; this.voy = this.makeVoyage(n, Date.now()); this.setState({ voyOn: true }); },
+      closeNight: () => { this.mapNight = null; this.voy = null; this.setState({ mapOpen: false, voyOn: false, mapView: 'sky', delAsk: false }); },
+      sVoy: nightsM && this.state.voyOn,
+      endVoy: () => { this.voy = null; this.setState({ voyOn: false }); },
+      stop: (e) => e.stopPropagation(),
+      cvRef: this.cvRef, kept, phase: this.state.phase,
+      empty: this.state.kept.length === 0,
+      text: this.state.text, sugg, noSugg: sugg.length === 0,
+      showInput: !(sess && (st === 'breathe' || st === 'start')), breatheGo: () => { this.mode === 'session' ? this.goStep('breathe') : (this.switchMode('session'), this.goStep('breathe')); },
+      type: (e) => this.setState({ text: e.target.value, sugg: this.suggest(e.target.value) }),
+      send: (e) => {
+        e.preventDefault();
+        const w = this.state.text.trim(); if (!w) return;
+        const now = Date.now();
+        if (this.mode === 'session' && this.step === 'release') { this.nextStep = w; this.inkNote = { text: 'Petit pas noté : ' + w, t: now }; this.setState({ text: '', sugg: [] }); return; }
+        if (this.mode === 'session' && this.step === 'seed') { this.nightQ = /\?$/.test(w) ? w : w + ' ?'; this.setState({ text: '', sugg: [] }); this.goStep('ascent'); return; }
+        if (this.garden()) { const a = this.nodes.length * 2.4, r = 90 + (this.nodes.length % 3) * 40; this.addNode({ kind: 'word', text: w }, 195 + Math.cos(a) * r, 240 + Math.sin(a) * r * 0.9, now); this.inkNote = { text: 'Une nouvelle étoile', t: now }; }
+        else this.inkNote = { text: this.mode === 'nights' ? 'Lancez une séance pour déposer vos mots' : 'Les mots se déposent pendant « Déposer »', t: now };
+        this.setState({ text: '', sugg: [] });
+      },
+      down: (e) => {
+        const q = this.pos(e);
+        if (this.mode === 'nights') {
+          if (this.voy) { this.voy = null; this.setState({ voyOn: false }); return; }
+          if (this.mapNight !== null && this.mapNight !== undefined) return;
+          const cl = (this.cells || []).find((c2) => Math.abs(c2.x - q.x) < 90 && Math.abs(c2.y - q.y) < 42);
+          if (cl && this.state.sel) { const s = this.state.sel, k = s.indexOf(cl.idx); this.setState({ sel: k >= 0 ? s.filter((x) => x !== cl.idx) : s.concat([cl.idx]), delAsk: false }); return; }
+          if (cl) { this.mapNight = cl.idx; this.mapT = Date.now(); this.setState({ mapOpen: true, mapView: 'sky' }); }
+          return;
+        }
+        if (this.mode === 'session' && this.step === 'start') { if (!this.tr) { this.startSession(); this.startTr('start', 'flow', 'scope', 1400, 195, 150); } return; }
+        if (!this.inkStep()) { this.trail.push({ x: q.x, y: q.y, h: this.hue, t: Date.now(), press: true }); if (this.step === 'one') this.pickOne(q); this.touching = true; return; }
+        const n = this.hitNode(q); if (n) { this.drag = { n, x0: q.x, y0: q.y, t: Date.now(), moved: false }; return; }
+        this.pressing = true; this.strokes.push([]); this.addPoint(e, true);
+      },
+      move: (e) => {
+        if (this.mode === 'nights') return;
+        if (!this.inkStep()) { if (this.touching) { const q = this.pos(e); this.hue = (this.hue + 3) % 360; this.trail.push({ x: q.x, y: q.y, h: this.hue, t: Date.now(), press: false }); if (this.trail.length > 80) this.trail.shift(); } return; }
+        if (this.drag) { const q = this.pos(e); if (Math.hypot(q.x - this.drag.x0, q.y - this.drag.y0) > 8) this.drag.moved = true; if (this.drag.moved) { this.drag.n.x = q.x; this.drag.n.y = q.y; } return; }
+        this.addPoint(e, this.pressing);
+      },
+      up: () => {
+        if (this.mode === 'nights') return;
+        this.touching = false;
+        if (!this.inkStep()) return;
+        if (this.drag) { this.dropNode(Date.now()); return; }
+        if (this.pressing) this.lastUp = Date.now();
+        this.pressing = false;
+      },
+      reset: () => { this.trail = []; this.strokes = []; this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.focus = null; this.setState({ kept: [], text: '', sugg: [] }); }
+    };
+  }
+}
+
+Component.prototype.render = function () {
+  const v = this.renderVals();
+  return html`<div style="width: 390px; height: 844px; box-sizing: border-box; background: #05040B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEAF5">Jardin d’idées</h1>
+      <span style="font-size: 12px; color: #B7B2C9">${v.sub}</span>
+    </div>
+    <div style="display: flex; gap: 8px"><button onClick=${v.toggleMusic} aria-label=${v.music ? 'Couper la musique' : 'Activer la musique'} title="Musique" style=${'width: 44px; height: 44px; border-radius: 22px; border: 1px solid ' + (v.music ? 'rgba(201,184,255,0.7)' : 'rgba(255,255,255,0.25)') + '; background: ' + (v.music ? 'rgba(201,184,255,0.18)' : 'rgba(255,255,255,0.06)') + '; color: ' + (v.music ? '#EDEAF5' : 'rgba(237,234,245,0.55)') + '; font: 500 17px Inter, sans-serif; cursor: pointer'}>♪</button><button onClick=${v.toggleHelp} aria-label="Aide" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #EDEAF5; font: 500 16px Inter, sans-serif; cursor: pointer">?</button><button onClick=${v.reset} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #EDEAF5; font: 500 14px Inter, sans-serif; cursor: pointer">Vider</button></div>
+  </header>
+
+  <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} style="position: relative; height: 520px; flex: none; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; background: #05040B">
+    <canvas ref=${v.cvRef} width="780" height="1040" style="position: absolute; left: 0; top: 0; width: 390px; height: 520px; display: block"></canvas>
+    ${v.phase ? html`    <div class="lbl" style="position: absolute; right: 12px; top: 58px; padding: 6px 12px; border-radius: 14px; background: rgba(5,4,11,0.45); border: 1px solid rgba(255,255,255,0.15); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #EDEAF5; pointer-events: none">${v.phase}</div>` : null}
+    <div role="group" aria-label="Mode" onPointerDown=${v.stop} style="position: absolute; left: 12px; right: 12px; top: 8px; justify-content: center; display: flex; padding: 3px; gap: 2px; border-radius: 24px; background: rgba(5,4,11,0.55); border: 1px solid rgba(255,255,255,0.15)">
+      <button onClick=${v.toSess} style=${v.sessBtn}>Créer</button>
+      <button onClick=${v.toNights} style=${v.nightsBtn}>Mes constellations</button>
+      
+    </div>
+    ${v.sSkip ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 56px; display: flex; justify-content: center">
+        <button onClick=${v.next} style=${v.nextMain ? 'height: 44px; padding: 0 20px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer' : 'height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.nextLabel}</button>
+      </div>
+    ` : null}
+    ${v.sEnd ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 8px">
+        <button onClick=${v.editAgain} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Modifier</button>
+        <button onClick=${v.newOne} style="height: 44px; padding: 0 18px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer">Nouvelle constellation</button>
+      </div>
+    ` : null}
+    ${v.canSave ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; top: 54px">
+        <button onClick=${v.saveImg} style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.55); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Enregistrer l’image</button>
+      </div>
+    ` : null}
+    ${v.showImg ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(5,4,11,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; box-sizing: border-box; z-index: 5">
+        <img src=${v.imgUrl} alt="Carte de la soirée" style="width: 86%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2)" />
+        <p style="margin: 0; font-size: 13px; color: #EDEAF5; text-align: center">Appui long sur l’image, puis « Enregistrer l’image ».</p>
+        <div style="display: flex; gap: 8px">
+          <a href=${v.imgUrl} download="carte-de-la-soiree.png" style="height: 44px; padding: 0 16px; border-radius: 22px; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; display: flex; align-items: center; text-decoration: none">Télécharger</a>
+          <button onClick=${v.closeImg} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Fermer</button>
+        </div>
+      </div>
+    ` : null}
+    ${v.sNight ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 8px">
+        <button onClick=${v.goVoyage} style="height: 44px; padding: 0 16px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer">Revoir les paysages</button>
+        <button onClick=${v.closeNight} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Retour</button>
+        <button onClick=${v.delOne} style=${'height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,150,150,' + (v.delAsk ? '0.8' : '0.3') + '); background: ' + (v.delAsk ? 'rgba(200,70,70,0.35)' : 'rgba(5,4,11,0.6)') + '; color: #FFD9D9; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.delAsk ? 'Confirmer' : 'Supprimer'}</button>
+      </div>
+    ` : null}
+    ${v.sList ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 8px">
+        ${v.selOn ? html`
+          <button onClick=${v.delSel} disabled=${!v.selN} style=${'height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,150,150,' + (v.delAsk ? '0.8' : '0.35') + '); background: ' + (v.delAsk ? 'rgba(200,70,70,0.35)' : 'rgba(5,4,11,0.6)') + '; color: ' + (v.selN ? '#FFD9D9' : 'rgba(255,217,217,0.4)') + '; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.delAsk ? 'Confirmer : supprimer ' + v.selN : 'Supprimer' + (v.selN ? ' (' + v.selN + ')' : '')}</button>
+          <button onClick=${v.cancelSel} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Annuler</button>
+        ` : html`<button onClick=${v.startSel} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Sélectionner</button>`}
+      </div>
+    ` : null}
+    ${v.sVoy ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center">
+        <button onClick=${v.endVoy} style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Revenir</button>
+      </div>
+    ` : null}
+    ${v.help ? html`
+      <div onPointerDown=${v.stop} onClick=${v.toggleHelp} style="position: absolute; inset: 0; background: rgba(5,4,11,0.9); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; box-sizing: border-box; z-index: 6; font-size: 15px; line-height: 1.45; color: #EDEAF5">
+        <p style="margin: 0">✦ Tapez un mot ou dessinez : chaque pensée devient une étoile.</p>
+        <p style="margin: 0">✦ Glissez une étoile sur une autre pour les relier. Appui long : la laisser partir.</p>
+        <p style="margin: 0">✦ « Valider » : le télescope recule jusqu’à la Terre ; la constellation brille au-dessus d’un paysage né de vos mots. Elle est enregistrée aussitôt. « Modifier » permet d’y revenir.</p>
+        <p style="margin: 0">✦ « Mes constellations » garde chacune d’elles, datée.</p>
+        <p style="margin: 0">♪ Musique d’ambiance, coupée par défaut.</p>
+        <p style="margin: 0">✦ Le ciel respire : inspirez quand il s’éclaire (4 s), expirez quand il s’apaise (6 s).</p>
+        <p style="margin: 8px 0 0; font-size: 12px; color: #B7B2C9">Touchez pour fermer.</p>
+      </div>
+    ` : null}
+    <p style="position: absolute; left: 16px; right: 16px; bottom: 10px; margin: 0; text-align: center; font-size: 12px; line-height: 16px; color: rgba(237,234,245,0.8); text-shadow: 0 1px 4px #000; pointer-events: none">${v.hint}</p>
+  </main>
+
+  ${v.showInput ? html`
+  <div aria-label="Propositions de mots" style="height: 36px; margin: 10px 16px 0; display: flex; gap: 8px; align-items: center; overflow: hidden">
+    ${v.sugg.map((s) => html`<button type="button" onPointerDown=${s.keep} onClick=${s.pick} style=${s.style}>${s.mine ? html`<span aria-hidden="true" style="font-size: 10px; opacity: 0.8">✦</span>` : null}${s.label}</button>`)}
+    
+  </div>
+  <form onSubmit=${v.send} style="margin: 8px 16px 0; display: flex; gap: 8px">
+    <label for="mot" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Un mot à envoyer</label>
+    <input id="mot" autofocus value=${v.text} onInput=${v.type} placeholder="Un mot, une pensée…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 24px; border: 1px solid rgba(201,182,255,0.4); background: rgba(255,255,255,0.05); color: #FFFFFF; font: 700 22px Caveat, cursive; outline: none" />
+    <button type="submit" aria-label="Envoyer dans l'espace" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: #C9B6FF; color: #05040B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+    </button>
+  </form>
+
+  <section aria-label="Mots gardés" style="margin: 16px 16px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #EDEAF5">Gardés</h2>
+      <span style="font-size: 11px; color: #B7B2C9">Touchez un élément pour le rappeler</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      ${v.kept.map((k) => html`
+        ${k.isDraw ? html`
+          <button onClick=${k.recall} aria-label="Rappeler le dessin" style=${k.style}>
+            <svg aria-hidden="true" width="56" height="36" viewBox="0 0 56 36" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d=${k.d} stroke=${k.color} stroke-width="2"></path></svg>
+          </button>
+        ` : null}
+        ${k.isWord ? html`
+          <button onClick=${k.recall} style=${k.style}>${k.w}</button>
+        ` : null}
+      `)}
+      ${v.empty ? html`
+        <span style="font: 500 20px Caveat, cursive; color: #8F89A6">Rien pour l'instant. L'espace attend.</span>
+      ` : null}
+    </div>
+  </section>
+  ` : null}
+</div>`;
+};
+
+render(html`<${Component} />`, document.getElementById('app'));
+})();
+
+</script>
+</body>
+</html>
