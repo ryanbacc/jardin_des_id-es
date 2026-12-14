@@ -16,8 +16,8 @@ L'installation ne marche pas depuis un fichier ouvert en double-clic : Chrome ex
 ## Parcours
 1. **Accueil** : un paysage terrestre la nuit ; toucher n'importe où : on met l'œil au télescope, le champ se resserre et s'ouvre sur le ciel.
 2. **Les mots** : le ciel respire en fond (4 s inspiration, 6 s expiration). Chaque mot tapé ou dessin devient une étoile. Glisser une étoile sur une autre les relie. Appui long : laisser partir une étoile.
-3. **Valider** : vue au télescope. Le champ circulaire vise la constellation et grossit, puis le grossissement baisse jusqu'à la vue de la Terre, et l'oculaire s'ouvre. La forme de la constellation ne change pas ; la constellation reste dans le ciel, au-dessus d'un paysage né des mots. L'étoile la plus reliée brille plus fort. La constellation est enregistrée aussitôt. « Modifier » revient aux mots (la même constellation est mise à jour) ; « Nouvelle constellation » repart d’un ciel vide.
-4. **Mes constellations** : chaque constellation, et « Revoir les paysages » pour revoir les paysages. « Sélectionner » permet de cocher des nuits puis de les supprimer (deux appuis pour confirmer). Une nuit ouverte a aussi un bouton « Supprimer ».
+3. **Valider** : vue au télescope, recul jusqu'à la Terre ; la constellation brille au-dessus d'un paysage né des mots. Elle est enregistrée aussitôt. En bas : « Nouvelle constellation », « Modifier », « Image », « Voir mes constellations ».
+4. **Mes constellations** : liste par mois. Bandeau « Constellation en cours · Reprendre » si des mots sont posés mais pas validés. Une constellation ouverte : Modifier (bandeau « Modification » + Annuler ; la constellation en cours est gardée de côté), Revoir les paysages, Image, Supprimer. « Sélectionner » pour en supprimer plusieurs. Chaque suppression propose « Annuler » pendant 6 s.
 5. **♪** (en haut) : musique d’ambiance générée en direct (nappes lentes, et vagues qui montent à l’inspiration et se retirent à l’expiration), coupée par défaut. Le choix est mémorisé.
 6. **?** (en haut) : l'aide.
 

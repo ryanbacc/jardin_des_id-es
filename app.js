@@ -168,7 +168,7 @@ class Component extends DCLogic {
     try { localStorage.removeItem('jardin-lettres'); this.linkedOnce = !!localStorage.getItem('jardin-lien'); } catch (e) {}
   }
   startSession() {
-    this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.one = null; this.nightQ = ''; this.nextStep = ''; this.sessionNight = null; this.voy = null; this.editNight = null;
+    this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.one = null; this.nightQ = ''; this.nextStep = ''; this.sessionNight = null; this.voy = null; this.editNight = null; this.editFrom = null; this.draft = null;
     this.goStep('flow');
   }
   // l'étoile la plus reliée devient « ce qui compte »
@@ -596,8 +596,9 @@ class Component extends DCLogic {
     if (press) { const s = this.strokes[this.strokes.length - 1]; if (s) s.push({ x: q.x, y: q.y, h: this.hue }); }
   }
   switchMode(m) {
+    this.inkNote = null;
     this.mapNight = null; this.voy = null; this.setState({ mapOpen: false, img: '', mapView: 'sky', voyOn: false });
-    if (m === 'session' && this.mode !== 'session') this.startSession();
+    if (m === 'session' && this.step === 'map' && this.sessionNight) { const k = this.nights.indexOf(this.sessionNight); if (k >= 0) this.mapNight = k; else { this.step = 'start'; this.stepT = Date.now(); this.setState({ step: 'start' }); } }
     this.mode = m; this.strokes = [];
     this.setState({ mode: m });
   }
@@ -612,15 +613,75 @@ class Component extends DCLogic {
   }
   // fin : revenir modifier la même constellation, ou en commencer une nouvelle
   editAgain() {
-    const n = this.nights[this.mapNight]; this.editNight = n || null;
+    const n = this.nights[this.mapNight]; this.editNight = n || null; this.editFrom = 'fin';
     this.goStep('flow'); this.stepT = Date.now() - 21000;
     this.startTr('map', 'flow', 'scope', 1400, 195, 200);
   }
   newConstellation() {
-    this.editNight = null; this.startSession(); this.stepT = Date.now() - 21000;
-    this.startTr('map', 'flow', 'scope', 1400, 195, 200);
+    const fromFin = this.mode === 'session' && this.step === 'map';
+    // une constellation en cours non validée n'est pas perdue en silence : « Annuler » la ramène
+    const lost = this.hasDraft() ? (this.draft || { nodes: this.nodes, links: this.links, allNodes: this.allNodes, allLinks: this.allLinks }) : null;
+    this.editNight = null; this.editFrom = null; this.draft = null; this.startSession(); this.stepT = Date.now() - 21000;
+    this.mapNight = null; this.voy = null; this.mode = 'session'; this.setState({ mode: 'session', mapOpen: false, voyOn: false, sel: null, kept: [] });
+    this.startTr(fromFin ? 'map' : 'start', 'flow', 'scope', 1400, 195, 200);
+    if (lost) { this.lostDraft = lost; this.toast('Constellation en cours mise de côté', 'draft'); }
+  }
+  undoNew() {
+    const d = this.lostDraft; if (!d) return; this.lostDraft = null;
+    this.nodes = d.nodes; this.links = d.links; this.allNodes = d.allNodes; this.allLinks = d.allLinks; this.setState({ toast: null });
+  }
+  // ---------- constellations passées : modifier, reprendre, supprimer avec « Annuler » ----------
+  sig() { return JSON.stringify([this.nodes.filter((n) => !n.fade).map((n) => n.text), this.links.map((l) => [l.a.id, l.b.id]), this.dragN || 0]); }   // mots, liens, déplacements (la dérive lente ne compte pas)
+  hasDraft() { return !!this.draft || (this.step === 'flow' && !this.editNight && this.nodes.some((n) => !n.fade)); }
+  draftCount() { const ns = this.draft ? this.draft.nodes : this.nodes; return ns.filter((n) => !n.fade).length; }
+  stash() { this.draft = { nodes: this.nodes, links: this.links, allNodes: this.allNodes, allLinks: this.allLinks }; }
+  resume() {
+    if (this.draft) { const d = this.draft; this.draft = null; this.nodes = d.nodes; this.links = d.links; this.allNodes = d.allNodes; this.allLinks = d.allLinks; this.editNight = null; this.goStep('flow'); this.stepT = Date.now() - 21000; }
+    this.mapNight = null; this.voy = null; this.mode = 'session'; this.setState({ mode: 'session', mapOpen: false, voyOn: false, sel: null, quitAsk: false });
+  }
+  editOld(i) {
+    const night = this.nights[i]; if (!night) return;
+    if (this.step === 'flow' && !this.editNight && this.nodes.some((n) => !n.fade)) this.stash();
+    const now = Date.now(), ns = night.stars.map((s) => ({ id: this.nodeId++, kind: s.k, text: s.t || '', x: s.x, y: s.y, cx: s.x, cy: s.y, h: s.h, w: s.w, depth: s.d || 0.3, born: now - 9000, fade: s.w === 'pass' ? 1 : 0, pts: s.p ? s.p.map((st) => st.map((p) => ({ x: p[0], y: p[1] }))) : null }));
+    this.nodes = ns.filter((n) => !n.fade); this.allNodes = this.nodes.slice();
+    this.links = (night.links || []).map((l) => ({ a: ns[l[0]], b: ns[l[1]], t: now })).filter((l) => l.a && l.b && !l.a.fade && !l.b.fade); this.allLinks = this.links.slice();
+    this.inkNote = null; this.editNight = night; this.editFrom = 'detail'; this.mapNight = null; this.voy = null; this.mode = 'session';
+    this.setState({ mode: 'session', mapOpen: false, voyOn: false, kept: [] });
+    this.goStep('flow'); this.stepT = now - 21000; this.editSig = this.sig();
+  }
+  // après une modification (enregistrée ou non) : retour à la constellation ouverte, l'en-cours revient
+  afterEdit(night, saved) {
+    const k = this.nights.indexOf(night); this.inkNote = null;
+    this.editNight = null; this.editFrom = null;
+    if (this.draft) { const d = this.draft; this.draft = null; this.nodes = d.nodes; this.links = d.links; this.allNodes = d.allNodes; this.allLinks = d.allLinks; this.step = 'flow'; this.stepT = Date.now() - 21000; }
+    else { this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.step = 'start'; this.stepT = Date.now(); }
+    this.mode = 'nights'; this.mapNight = k >= 0 ? k : null; this.mapT = Date.now(); this.tr = null;
+    this.setState({ mode: 'nights', step: this.step, mapOpen: k >= 0, voyOn: false, quitAsk: false, phase: '' });
+    if (saved) this.toast(k >= 0 ? 'Modifications enregistrées' : '', false);
+  }
+  cancelEdit() {
+    if (this.editFrom === 'detail') {
+      if (this.sig() !== this.editSig && !this.state.quitAsk) { this.setState({ quitAsk: true }); return; }
+      this.afterEdit(this.editNight, false); return;
+    }
+    // modification lancée depuis l'écran de fin : on y revient tel quel
+    const n = this.editNight; this.editNight = null; this.editFrom = null;
+    if (n) { this.mapNight = this.nights.indexOf(n); this.step = 'map'; this.stepT = Date.now() - 9000; this.setState({ step: 'map', phase: '', quitAsk: false }); }
+  }
+  toast(text, undo) {
+    if (!text) return; const t = Date.now(); this.setState({ toast: { text, undo, t } });
+    setTimeout(() => { if (this.state.toast && this.state.toast.t === t) { this.undoDel = null; this.lostDraft = null; this.setState({ toast: null }); } }, 6000);
+  }
+  undoDelete() {
+    const u = this.undoDel; if (!u) return; this.undoDel = null;
+    u.forEach(([i, n]) => this.nights.splice(Math.min(i, this.nights.length), 0, n));
+    try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
+    this.homeV = null; this.setState({ toast: null });
   }
   deleteNights(idx) {
+    const del = idx.slice().sort((a, b) => a - b).map((i) => [i, this.nights[i]]).filter((p) => p[1]);
+    this.undoDel = del;
+    this.toast(del.length > 1 ? del.length + ' constellations supprimées' : 'Constellation « ' + (del[0] && del[0][1].one ? del[0][1].one : 'sans titre') + ' » supprimée', true);
     this.nights = this.nights.filter((_, i) => idx.indexOf(i) < 0);
     try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
     this.homeV = null; this.mapNight = null;
@@ -632,15 +693,18 @@ class Component extends DCLogic {
     this.nodes.forEach((n) => { n.cx = n.x; n.cy = n.y; });
     this.pickBright(); this.sessionNight = null;
     this.inkNote = null;
-    if (this.editNight) { const k = this.nights.indexOf(this.editNight); if (k >= 0) this.nights.splice(k, 1); }
+    const old = this.editNight, k = old ? this.nights.indexOf(old) : -1;
+    if (k >= 0) this.nights.splice(k, 1);
     this.saveNight(now);
     const n = this.sessionNight; if (!n) return;
+    if (k >= 0) { this.nights.splice(this.nights.indexOf(n), 1); this.nights.splice(k, 0, n); n.ts = old.ts; n.date = old.date; }
     const v = this.makeVoyage(n, now); n.theme = v.list[0].k;
     try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     n.stars.forEach((s) => { x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); y0 = Math.min(y0, s.y); y1 = Math.max(y1, s.y); });
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, bw = Math.max(60, x1 - x0), bh = Math.max(60, y1 - y0);
     this.finalV = { n, sky: v.sky, seed: v.seed, cam: 0, b0: { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh } };
+    if (old && this.editFrom === 'detail') { this.afterEdit(n, true); return; }
     this.mapNight = this.nights.indexOf(n); this.step = 'map'; this.stepT = now; this.setState({ step: 'map' });
     this.startTr('flow', 'map', 'fade', 500);
   }
@@ -861,11 +925,11 @@ class Component extends DCLogic {
     const stars = pool.map((n) => ({ k: n.kind, t: n.text, h: n.h, w: n.w || '', d: Math.round((n.depth || 0) * 100) / 100, x: Math.round(n.cx !== undefined ? n.cx : n.x), y: Math.round(n.cy !== undefined ? n.cy : n.y), p: n.pts ? n.pts.map((s) => s.filter((_, i) => i % 3 === 0).map((p) => [Math.round(p.x * 100) / 100, Math.round(p.y * 100) / 100])) : null }));
     if (!stars.length && !this.nodes.length) return;
     const ids = pool;
-    const links = (this.allLinks || []).concat(this.links).filter((l, i, arr) => arr.indexOf(l) === i).filter((l) => ids.includes(l.a) && ids.includes(l.b)).map((l) => [ids.indexOf(l.a), ids.indexOf(l.b)]);
+    const links = this.links.filter((l, i, arr) => arr.indexOf(l) === i).filter((l) => ids.includes(l.a) && ids.includes(l.b)).map((l) => [ids.indexOf(l.a), ids.indexOf(l.b)]);
     const d = new Date(now);
     const night = { ts: now, date: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }), stars, links, one: this.one ? (this.one.text || 'un dessin') : '', n: this.nodes.length, q: this.step === 'bed' ? '' : (this.nightQ || ''), next: this.nextStep || '', bed: this.step === 'bed' };
     this.nights.push(night); this.sessionNight = night;
-    this.nights = this.nights.slice(-30);
+    this.nights = this.nights.slice(-500);
     this.lastOne = this.one ? (this.one.text || 'un dessin') : null;
     try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {}
   }
@@ -1030,7 +1094,7 @@ class Component extends DCLogic {
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     for (let i = 0; i < 120; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.2 + 0.5 * this.hash(i, 9, 1) * (0.6 + 0.4 * Math.sin(T + i))) + ')'; c.fillRect(this.hash(i, 1, 1) * W, this.hash(i, 2, 1) * H, 1.3, 1.3); }
     if (this.mapNight !== null && this.mapNight !== undefined && this.nights[this.mapNight]) {
-      if (this.state.phase !== this.nights[this.mapNight].date) this.setState({ phase: this.nights[this.mapNight].date });
+      if (this.state.phase !== '') this.setState({ phase: '' });
       const nn = this.nights[this.mapNight];
       if (this.state.mapView === 'carte') { this.drawMindMap(c, W, H, nn, now - this.mapT, now); return; }
       if (nn.theme) this.drawFinal(c, W, H, nn, now, now - this.mapT);
@@ -1045,6 +1109,7 @@ class Component extends DCLogic {
       return;
     }
     if (this.state.phase !== '') this.setState({ phase: '' });
+    this.cells = []; return;   // la liste est en HTML (renderVals)
     const ns = this.nights.slice(-6).reverse();
     this.cells = [];
     if (!ns.length) { this.softText(c, 'Vos constellations apparaîtront ici.', 240, 0.9, 26); return; }
@@ -1335,7 +1400,7 @@ class Component extends DCLogic {
     const stepText = { start: ['Un jardin d\u2019idées, au rythme du souffle', ''], breathe: ['Respirer', ''], flow: ['Au rythme du souffle', ''], ascent: ['Le voyage', ''], map: ['', ''] }[st] || ['', ''];
     const pill = (on) => ({ height: '36px', minWidth: '44px', padding: '0 16px', borderRadius: '18px', border: 'none', cursor: 'pointer',
       font: '600 12px Inter, sans-serif', background: on ? '#C9B6FF' : 'transparent', color: on ? '#05040B' : '#EDEAF5' });
-    const setMode = (m) => () => { this.setState({ sel: null, delAsk: false }); this.switchMode(m); };
+    const setMode = (m) => () => { this.setState({ sel: null, toast: null }); if (m !== this.mode && this.editNight && this.step === 'flow') { const f = this.editFrom; this.cancelEdit(); if (f === 'detail' || this.state.quitAsk) return; } this.switchMode(m); };
     const mapOpen = nightsM && !!this.state.mapOpen;
     const sugg = this.state.sugg.map((s) => ({
       label: s.w, mine: s.mine,
@@ -1348,31 +1413,65 @@ class Component extends DCLogic {
         color: s.mine ? '#FFE7B8' : '#E4DAFF', font: '500 14px Inter, sans-serif'
       }
     }));
+    // ---------- fin, liste et constellation ouverte (HTML sous le ciel) ----------
+    const tall = (sess && st === 'map') || nightsM;
+    const editing = sess && st === 'flow' && !!this.editNight;
+    const B = (a, b) => ({ height: '48px', borderRadius: '24px', cursor: 'pointer', font: '600 15px Inter, sans-serif', border: 'none', background: '#C9B6FF', color: '#05040B', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '0 18px', ...(a || {}) });
+    const S2 = (a) => ({ height: '46px', borderRadius: '23px', cursor: 'pointer', font: '500 14px Inter, sans-serif', border: '1px solid rgba(255,255,255,0.22)', background: 'rgba(255,255,255,0.05)', color: '#EDEAF5', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '0 16px', ...(a || {}) });
+    const info = (n) => { if (!n) return ''; const s = (n.stars || []).filter((x) => x.w !== 'pass').length, l = (n.links || []).length; return s + (s > 1 ? ' étoiles' : ' étoile') + (l ? ' · ' + l + (l > 1 ? ' liens' : ' lien') : ''); };
+    const today = new Date().toDateString();
+    const dlabel = (n) => (n.ts && new Date(n.ts).toDateString() === today ? 'Ce soir' : (n.date || '').replace(/^./, (c) => c.toUpperCase()));
+    const thumb = (n) => {
+      const st2 = (n.stars || []).filter((x) => x.w !== 'pass'); if (!st2.length) return { dots: [], lines: [] };
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; st2.forEach((s) => { x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); y0 = Math.min(y0, s.y); y1 = Math.max(y1, s.y); });
+      const k = Math.min(44 / Math.max(1, x1 - x0), 44 / Math.max(1, y1 - y0), 0.3), P = (s) => [34 + (s.x - (x0 + x1) / 2) * k, 34 + (s.y - (y0 + y1) / 2) * k];
+      return { dots: st2.map((s) => { const p = P(s); return { x: p[0], y: p[1], c: 'hsl(' + s.h + ',95%,75%)', r: n.one && s.t === n.one ? 3 : 2 }; }),
+        lines: (n.links || []).map((l) => { const a = n.stars[l[0]], b = n.stars[l[1]]; if (!a || !b || a.w === 'pass' || b.w === 'pass') return null; const p = P(a), q = P(b); return { x1: p[0], y1: p[1], x2: q[0], y2: q[1] }; }).filter(Boolean) };
+    };
+    const sel = this.state.sel;
+    const groups = []; let gk = '';
+    this.nights.map((n, i) => [n, i]).reverse().forEach(([n, i]) => {
+      const m = new Date(n.ts || Date.now()).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }).replace(/^./, (c) => c.toUpperCase());
+      if (m !== gk) { groups.push({ month: m, items: [] }); gk = m; }
+      const on = !!sel && sel.indexOf(i) >= 0;
+      groups[groups.length - 1].items.push({ key: n.ts + '-' + i, title: n.one || (n.stars.find((s) => s.t && s.w !== 'pass') || {}).t || 'Sans titre', star: !!n.one, sub: dlabel(n) + ' · ' + info(n), th: thumb(n), on, selMode: !!sel,
+        open: () => { if (sel) { this.setState({ sel: on ? sel.filter((x) => x !== i) : sel.concat([i]) }); return; } this.mapNight = i; this.mapT = Date.now(); this.setState({ mapOpen: true, mapView: 'sky', toast: null }); },
+        style: { display: 'flex', alignItems: 'center', gap: '14px', padding: '10px 12px', borderRadius: '16px', width: '100%', textAlign: 'left', cursor: 'pointer', color: '#EDEAF5', font: '400 14px Inter, sans-serif', background: on ? 'rgba(201,184,255,0.12)' : 'rgba(255,255,255,0.04)', border: '1px solid ' + (on ? 'rgba(201,184,255,0.6)' : 'rgba(255,255,255,0.08)') } });
+    });
+    const cnt = {}; this.nights.forEach((n) => n.stars.forEach((s) => { if (s.k === 'word' && s.t && s.w !== 'pass') { const w = this.strip(s.t); cnt[w] = (cnt[w] || 0) + 1; } }));
+    const back = Object.keys(cnt).filter((w) => cnt[w] > 1).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3).join(' · ');
+    const fin = sess && st === 'map' ? this.nights[this.mapNight] : null, det = nightsM && this.state.mapOpen ? this.nights[this.mapNight] : null;
+    const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
     return {
-      sub: sess ? stepText[0] : this.state.voyOn ? 'Le voyage d’une nuit' : mapOpen ? 'Une nuit' : 'Vos nuits : ce qui revient, ce qui compte',
+      mainH: tall ? 780 : 520, B, S2, inFrame,
+      sFin: !!fin, finOne: fin ? fin.one : '', finInfo: fin ? dlabel(fin) + ' · ' + info(fin) : '',
+      sList: nightsM && !this.state.mapOpen && !this.state.voyOn, groups, nCount: this.nights.length, noNights: this.nights.length === 0, back,
+      draft: this.hasDraft(), draftN: this.draftCount(), resume: () => this.resume(),
+      selOn: !!sel, selN: (sel || []).length, startSel: () => this.setState({ sel: [], toast: null }), cancelSel: () => this.setState({ sel: null }),
+      delSel: () => { const s2 = this.state.sel || []; if (!s2.length) return; this.deleteNights(s2); this.setState({ sel: null }); },
+      sDet: !!det && !this.state.voyOn, detOne: det ? det.one : '', detDate: det ? dlabel(det) : '', detInfo: det ? info(det) : '',
+      editOld: () => this.editOld(this.mapNight),
+      delOne: () => { const i = this.mapNight; this.mapNight = null; this.voy = null; this.deleteNights([i]); this.setState({ mapOpen: false, voyOn: false }); },
+      editing, editDate: editing ? dlabel(this.editNight) : '', cancelEdit: () => this.cancelEdit(),
+      quitAsk: !!this.state.quitAsk, quitSave: () => { this.setState({ quitAsk: false }); this.finishFlow(); }, quitDrop: () => this.afterEdit(this.editNight, false), quitStay: () => this.setState({ quitAsk: false }),
+      toast: this.state.toast, toastPos: (nightsM && !this.state.mapOpen) ? 'bottom: 84px' : 'top: 452px', undo: () => (this.state.toast && this.state.toast.undo === 'draft' ? this.undoNew() : this.undoDelete()), toList: () => { this.switchMode('nights'); },
+      sub: sess ? (editing ? 'Modification' : stepText[0] || 'Au rythme du souffle') : this.state.voyOn ? 'Les paysages d’une constellation' : mapOpen ? 'Une constellation' : 'Toutes vos constellations',
       hint: '',
       sessBtn: pill(sess), nightsBtn: pill(nightsM), toSess: setMode('session'), toNights: setMode('nights'),
-      sStart: sess && st === 'start', sSkip: sess && ((st === 'flow' && this.nodes.some((n) => !n.fade)) || st === 'ascent' || st === 'breathe'), sEnd: sess && st === 'map' && !this.state.phase, editAgain: () => this.editAgain(), newOne: () => this.newConstellation(), morningGo: () => this.goStep('morning'), sSort: sess && st === 'sort', sRelease: sess && st === 'release',
-      nextLabel: st === 'map' ? 'Fermer' : st === 'flow' ? 'Valider' : st === 'breathe' ? 'Passer' : 'Arriver', nextMain: st === 'flow',
+      sStart: sess && st === 'start', sSkip: sess && ((st === 'flow' && this.nodes.some((n) => !n.fade)) || st === 'ascent' || st === 'breathe'), sEnd: false, editAgain: () => this.editAgain(), newOne: () => this.newConstellation(), morningGo: () => this.goStep('morning'), sSort: sess && st === 'sort', sRelease: sess && st === 'release',
+      nextLabel: st === 'map' ? 'Fermer' : st === 'flow' ? (this.editNight ? 'Enregistrer' : 'Valider') : st === 'breathe' ? 'Passer' : 'Arriver', nextMain: st === 'flow',
       begin: () => this.startSession(), next: () => (st === 'map' ? (this.step = 'start', this.stepT = Date.now(), this.setState({ step: 'start' }), this.startTr('map', 'start', 'out', 1200, 195, 300)) : st === 'ascent' ? this.endVoyage() : st === 'breathe' ? this.goStep('flow') : this.finishFlow()),
       help: !!this.state.help, toggleHelp: () => this.setState({ help: !this.state.help }),
       music: !!this.state.music, toggleMusic: () => { const m = !this.state.music; this.setState({ music: m }); try { localStorage.setItem('jardin-son', m ? '1' : '0'); } catch (e) {} m ? Ambient.start() : Ambient.stop(); },
       feelCall: () => this.feel('call'), feelHeavy: () => this.feel('heavy'), feelPass: () => this.feel('pass'),
       releaseAll: () => { const now = Date.now(); this.nodes.forEach((n) => { if (n.w === 'heavy') { n.fade = 0.001; n.fadeT = now; } }); this.released = true; this.goStep('seed'); }, keepHeavy: () => this.goStep('seed'),
       keepQ: () => this.goStep('ascent'),
-      canSave: !this.state.img && ((sess && st === 'map') || (mapOpen && !this.state.voyOn)),
+      canSave: false,
       showImg: !!this.state.img, imgUrl: this.state.img || '',
       saveImg: () => { try { this.setState({ img: this.cv.toDataURL('image/png') }); } catch (e) { this.inkNote = { text: 'Image impossible ici', t: Date.now() }; } },
       closeImg: () => this.setState({ img: '' }),
       sSeed: sess && st === 'seed', sMorningBtn: sess && st === 'start' && !!this.recall(), bedGo: () => this.goStep('bed'),
-      sNight: mapOpen && !this.state.voyOn,
-      // suppression de nuits : mode sélection dans la liste, et bouton dans une nuit ouverte (2 appuis pour confirmer)
-      sList: nightsM && !mapOpen && !this.state.voyOn && this.nights.length > 0,
-      selOn: !!this.state.sel, selN: (this.state.sel || []).length, delAsk: !!this.state.delAsk,
-      startSel: () => this.setState({ sel: [], delAsk: false }),
-      cancelSel: () => this.setState({ sel: null, delAsk: false }),
-      delSel: () => { const s = this.state.sel || []; if (!s.length) return; if (!this.state.delAsk) { this.setState({ delAsk: true }); return; } this.deleteNights(s); this.setState({ sel: null, delAsk: false }); },
-      delOne: () => { if (!this.state.delAsk) { this.setState({ delAsk: true }); return; } const i = this.mapNight; this.mapNight = null; this.voy = null; this.deleteNights([i]); this.setState({ mapOpen: false, voyOn: false, delAsk: false }); },
+      sNight: false,
       viewLabel: this.state.mapView === 'carte' ? 'Constellation' : 'Carte',
       toggleView: () => this.setState({ mapView: this.state.mapView === 'carte' ? 'sky' : 'carte' }),
       goVoyage: () => { const n = this.nights[this.mapNight]; if (!n) return; this.voy = this.makeVoyage(n, Date.now()); this.setState({ voyOn: true }); },
@@ -1383,7 +1482,7 @@ class Component extends DCLogic {
       cvRef: this.cvRef, kept, phase: this.state.phase,
       empty: this.state.kept.length === 0,
       text: this.state.text, sugg, noSugg: sugg.length === 0,
-      showInput: !(sess && (st === 'breathe' || st === 'start')), breatheGo: () => { this.mode === 'session' ? this.goStep('breathe') : (this.switchMode('session'), this.goStep('breathe')); },
+      showInput: !tall && !(sess && (st === 'breathe' || st === 'start')), breatheGo: () => { this.mode === 'session' ? this.goStep('breathe') : (this.switchMode('session'), this.goStep('breathe')); },
       type: (e) => this.setState({ text: e.target.value, sugg: this.suggest(e.target.value) }),
       send: (e) => {
         e.preventDefault();
@@ -1413,7 +1512,7 @@ class Component extends DCLogic {
       move: (e) => {
         if (this.mode === 'nights') return;
         if (!this.inkStep()) { if (this.touching) { const q = this.pos(e); this.hue = (this.hue + 3) % 360; this.trail.push({ x: q.x, y: q.y, h: this.hue, t: Date.now(), press: false }); if (this.trail.length > 80) this.trail.shift(); } return; }
-        if (this.drag) { const q = this.pos(e); if (Math.hypot(q.x - this.drag.x0, q.y - this.drag.y0) > 8) this.drag.moved = true; if (this.drag.moved) { this.drag.n.x = q.x; this.drag.n.y = q.y; } return; }
+        if (this.drag) { const q = this.pos(e); if (Math.hypot(q.x - this.drag.x0, q.y - this.drag.y0) > 8) { if (!this.drag.moved) this.dragN = (this.dragN || 0) + 1; this.drag.moved = true; } if (this.drag.moved) { this.drag.n.x = q.x; this.drag.n.y = q.y; } return; }
         this.addPoint(e, this.pressing);
       },
       up: () => {
@@ -1433,6 +1532,7 @@ Component.prototype.render = function () {
   const v = this.renderVals();
   return html`<div style="width: 390px; height: 844px; box-sizing: border-box; background: #05040B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
+  <style>.sheet{animation:sheetIn .7s ease-out 3.2s both}@keyframes sheetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style>
   <header style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between">
     <div style="display: flex; flex-direction: column; gap: 2px">
       <h1 style="margin: 0; font-size: 17px; font-weight: 600; color: #EDEAF5">Jardin d’idées</h1>
@@ -1441,10 +1541,10 @@ Component.prototype.render = function () {
     <div style="display: flex; gap: 8px"><button onClick=${v.toggleMusic} aria-label=${v.music ? 'Couper la musique' : 'Activer la musique'} title="Musique" style=${'width: 44px; height: 44px; border-radius: 22px; border: 1px solid ' + (v.music ? 'rgba(201,184,255,0.7)' : 'rgba(255,255,255,0.25)') + '; background: ' + (v.music ? 'rgba(201,184,255,0.18)' : 'rgba(255,255,255,0.06)') + '; color: ' + (v.music ? '#EDEAF5' : 'rgba(237,234,245,0.55)') + '; font: 500 17px Inter, sans-serif; cursor: pointer'}>♪</button><button onClick=${v.toggleHelp} aria-label="Aide" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #EDEAF5; font: 500 16px Inter, sans-serif; cursor: pointer">?</button><button onClick=${v.reset} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #EDEAF5; font: 500 14px Inter, sans-serif; cursor: pointer">Vider</button></div>
   </header>
 
-  <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} style="position: relative; height: 520px; flex: none; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; background: #05040B">
+  <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} style="position: relative; height: ${v.mainH}px; flex: none; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; background: #05040B">
     <canvas ref=${v.cvRef} width="780" height="1040" style="position: absolute; left: 0; top: 0; width: 390px; height: 520px; display: block"></canvas>
     ${v.phase ? html`    <div class="lbl" style="position: absolute; right: 12px; top: 58px; padding: 6px 12px; border-radius: 14px; background: rgba(5,4,11,0.45); border: 1px solid rgba(255,255,255,0.15); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #EDEAF5; pointer-events: none">${v.phase}</div>` : null}
-    <div role="group" aria-label="Mode" onPointerDown=${v.stop} style="position: absolute; left: 12px; right: 12px; top: 8px; justify-content: center; display: flex; padding: 3px; gap: 2px; border-radius: 24px; background: rgba(5,4,11,0.55); border: 1px solid rgba(255,255,255,0.15)">
+    <div role="group" aria-label="Mode" onPointerDown=${v.stop} style="position: absolute; z-index: 4; left: 12px; right: 12px; top: 8px; justify-content: center; display: flex; padding: 3px; gap: 2px; border-radius: 24px; background: rgba(5,4,11,0.55); border: 1px solid rgba(255,255,255,0.15)">
       <button onClick=${v.toSess} style=${v.sessBtn}>Créer</button>
       <button onClick=${v.toNights} style=${v.nightsBtn}>Mes constellations</button>
       
@@ -1454,40 +1554,90 @@ Component.prototype.render = function () {
         <button onClick=${v.next} style=${v.nextMain ? 'height: 44px; padding: 0 20px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer' : 'height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.nextLabel}</button>
       </div>
     ` : null}
-    ${v.sEnd ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 8px">
-        <button onClick=${v.editAgain} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Modifier</button>
-        <button onClick=${v.newOne} style="height: 44px; padding: 0 18px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer">Nouvelle constellation</button>
+    ${v.sFin ? html`
+      <div class="sheet" onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; top: 520px; bottom: 0; padding: 14px 20px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#0A0918, #05040B); border-top: 1px solid rgba(255,255,255,0.08)">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font: 700 24px Caveat, cursive; color: #FFE7B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px">${v.finOne ? '★ ' + v.finOne : 'Ta constellation'}</span><span style="font-size: 12px; color: #B7B2C9; flex: none">${v.finInfo}</span></div>
+        <button onClick=${v.newOne} style=${v.B()}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>
+        <div style="display: flex; gap: 10px"><button onClick=${v.editAgain} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Modifier</button><button onClick=${v.saveImg} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Image</button></div>
+        <button onClick=${v.toList} style="align-self: center; height: 40px; padding: 0 12px; border: none; background: none; color: #C9B6FF; font: 500 14px Inter, sans-serif; cursor: pointer">Voir mes constellations ›</button>
       </div>
     ` : null}
-    ${v.canSave ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; top: 54px">
-        <button onClick=${v.saveImg} style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.55); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Enregistrer l’image</button>
+    ${v.sDet ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; top: 56px; z-index: 2">
+        <button onClick=${v.closeNight} style="display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px 0 8px; border-radius: 20px; background: rgba(5,4,11,0.6); border: 1px solid rgba(255,255,255,0.18); color: #EDEAF5; font: 500 14px Inter, sans-serif; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Mes constellations</button>
       </div>
-    ` : null}
-    ${v.showImg ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(5,4,11,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; box-sizing: border-box; z-index: 5">
-        <img src=${v.imgUrl} alt="Carte de la soirée" style="width: 86%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2)" />
-        <p style="margin: 0; font-size: 13px; color: #EDEAF5; text-align: center">Appui long sur l’image, puis « Enregistrer l’image ».</p>
-        <div style="display: flex; gap: 8px">
-          <a href=${v.imgUrl} download="carte-de-la-soiree.png" style="height: 44px; padding: 0 16px; border-radius: 22px; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; display: flex; align-items: center; text-decoration: none">Télécharger</a>
-          <button onClick=${v.closeImg} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Fermer</button>
-        </div>
-      </div>
-    ` : null}
-    ${v.sNight ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 8px">
-        <button onClick=${v.goVoyage} style="height: 44px; padding: 0 16px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer">Revoir les paysages</button>
-        <button onClick=${v.closeNight} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Retour</button>
-        <button onClick=${v.delOne} style=${'height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,150,150,' + (v.delAsk ? '0.8' : '0.3') + '); background: ' + (v.delAsk ? 'rgba(200,70,70,0.35)' : 'rgba(5,4,11,0.6)') + '; color: #FFD9D9; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.delAsk ? 'Confirmer' : 'Supprimer'}</button>
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; top: 520px; bottom: 0; padding: 14px 20px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#0A0918, #05040B); border-top: 1px solid rgba(255,255,255,0.08)">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font: 700 24px Caveat, cursive; color: #FFE7B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px">${v.detOne ? '★ ' + v.detOne : v.detDate}</span><span style="font-size: 12px; color: #B7B2C9; flex: none">${v.detOne ? v.detDate + ' · ' : ''}${v.detInfo}</span></div>
+        <button onClick=${v.editOld} style=${v.B()}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Modifier</button>
+        <div style="display: flex; gap: 10px"><button onClick=${v.goVoyage} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18l6-7 4 4 3-3 5 6z"/></svg>Revoir les paysages</button><button onClick=${v.saveImg} style=${v.S2()}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Image</button></div>
+        <button onClick=${v.delOne} style="align-self: center; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: none; background: none; color: #FF9C9C; font: 500 14px Inter, sans-serif; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Supprimer cette constellation</button>
       </div>
     ` : null}
     ${v.sList ? html`
-      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 8px">
-        ${v.selOn ? html`
-          <button onClick=${v.delSel} disabled=${!v.selN} style=${'height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,150,150,' + (v.delAsk ? '0.8' : '0.35') + '); background: ' + (v.delAsk ? 'rgba(200,70,70,0.35)' : 'rgba(5,4,11,0.6)') + '; color: ' + (v.selN ? '#FFD9D9' : 'rgba(255,217,217,0.4)') + '; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.delAsk ? 'Confirmer : supprimer ' + v.selN : 'Supprimer' + (v.selN ? ' (' + v.selN + ')' : '')}</button>
-          <button onClick=${v.cancelSel} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Annuler</button>
-        ` : html`<button onClick=${v.startSel} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Sélectionner</button>`}
+      <div onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(#0B0820, #04030A); display: flex; flex-direction: column">
+        <div style="flex: 1; overflow-y: auto; padding: 60px 16px 110px; display: flex; flex-direction: column; gap: 12px; touch-action: pan-y">
+          ${v.draft && !v.selOn ? html`<button onClick=${v.resume} style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: rgba(201,184,255,0.12); border: 1px solid rgba(201,184,255,0.45); color: #EDEAF5; text-align: left; cursor: pointer; font: 400 14px Inter, sans-serif"><span style="width: 8px; height: 8px; border-radius: 4px; background: #C9B6FF; flex: none"></span><span style="flex: 1; display: flex; flex-direction: column"><span>Constellation en cours</span><span style="font-size: 12px; color: #B7B2C9">${v.draftN} ${v.draftN > 1 ? 'étoiles' : 'étoile'}, pas encore validée</span></span><span style="font-weight: 600; color: #C9B6FF">Reprendre ›</span></button>` : null}
+          ${v.noNights ? html`
+            <div style="flex: 1; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 16px">
+              <svg aria-hidden="true" width="120" height="90" viewBox="0 0 120 90"><circle cx="60" cy="45" r="22" fill="#C9B6FF" fill-opacity="0.15"/><circle cx="60" cy="45" r="3.5" fill="#fff"/><circle cx="22" cy="20" r="1.2" fill="#fff" fill-opacity="0.5"/><circle cx="98" cy="68" r="1.2" fill="#fff" fill-opacity="0.5"/></svg>
+              <h2 style="margin: 0; font: 600 20px Inter, sans-serif">Pas encore de constellation</h2>
+              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9C4D9">Posez quelques mots, reliez-les, puis validez. Votre constellation apparaîtra ici, datée.</p>
+            </div>
+          ` : html`
+            <h2 style="margin: 2px 0 0; font: 600 20px Inter, sans-serif">${v.selOn ? (v.selN ? v.selN + (v.selN > 1 ? ' sélectionnées' : ' sélectionnée') : 'Touchez pour cocher') : 'Mes constellations'} ${v.selOn ? null : html`<span style="font: 400 14px Inter, sans-serif; color: #B7B2C9">· ${v.nCount}</span>`}</h2>
+            ${v.back && !v.selOn ? html`<p style="margin: 0; font-size: 13px; color: #B7B2C9">Ce qui revient : <span style="font: 700 18px Caveat, cursive; color: #FFE7B8">${v.back}</span></p>` : null}
+            ${v.groups.map((g) => html`
+              <span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8E88A8; margin-top: 4px">${g.month}</span>
+              ${g.items.map((it) => html`
+                <button key=${it.key} onClick=${it.open} aria-pressed=${it.selMode ? String(it.on) : null} style=${it.style}>
+                  ${it.selMode ? html`<span style=${'width: 24px; height: 24px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; ' + (it.on ? 'background: #C9B6FF; color: #05040B' : 'border: 1.5px solid rgba(255,255,255,0.4)')}>${it.on ? html`<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>` : null}</span>` : null}
+                  <svg aria-hidden="true" width="68" height="68" viewBox="0 0 68 68" style="flex: none; border-radius: 14px; background: #0E0E28">
+                    ${it.th.lines.map((l) => html`<line x1=${l.x1} y1=${l.y1} x2=${l.x2} y2=${l.y2} stroke="#D8CCFF" stroke-opacity="0.5" stroke-width="1"/>`)}
+                    ${it.th.dots.map((d) => html`<circle cx=${d.x} cy=${d.y} r=${d.r * 3} fill=${d.c} fill-opacity="0.25"/><circle cx=${d.x} cy=${d.y} r=${d.r * 0.8} fill="#fff"/>`)}
+                  </svg>
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font: 700 22px Caveat, cursive; color: #FFE7B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px">${it.star ? '★ ' : ''}${it.title}</span><span style="font-size: 12px; color: #B7B2C9">${it.sub}</span></span>
+                  ${it.selMode ? null : html`<span style="color: #8E88A8; flex: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span>`}
+                </button>
+              `)}
+            `)}
+          `}
+        </div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 18px; display: flex; gap: 10px; background: linear-gradient(rgba(4,3,10,0), #04030A 35%)">
+          ${v.noNights ? html`<button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Créer ma première constellation</button>` : v.selOn ? html`<button onClick=${v.cancelSel} style=${v.S2()}>Annuler</button><button onClick=${v.delSel} disabled=${!v.selN} style=${v.B({ flex: '1', background: v.selN ? '#E5484D' : 'rgba(229,72,77,0.35)', color: '#fff' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Supprimer${v.selN ? ' (' + v.selN + ')' : ''}</button>` : html`<button onClick=${v.startSel} style=${v.S2()}>Sélectionner</button><button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>`}
+        </div>
+      </div>
+    ` : null}
+    ${v.editing ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; left: 12px; right: 12px; top: 54px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 22px; background: rgba(30,24,60,0.85); border: 1px solid rgba(201,184,255,0.45); z-index: 2">
+        <span style="flex: 1; font-size: 13px"><b style="font-weight: 600">Modification</b> · ${v.editDate}</span>
+        <button onClick=${v.cancelEdit} style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.3); background: none; color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer">Annuler</button>
+      </div>
+    ` : null}
+    ${v.quitAsk ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(3,2,8,0.7); z-index: 7; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box">
+        <div role="dialog" aria-label="Modifications non enregistrées" style="width: 100%; padding: 22px 20px 18px; box-sizing: border-box; border-radius: 22px; background: #141128; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font: 600 18px Inter, sans-serif">Enregistrer les modifications ?</h2>
+          <p style="margin: 0 0 4px; font-size: 14px; line-height: 1.45; color: #C9C4D9">Vous avez changé cette constellation (${v.editDate.toLowerCase()}).</p>
+          <button onClick=${v.quitSave} style=${v.B()}>Enregistrer</button>
+          <div style="display: flex; gap: 10px"><button onClick=${v.quitDrop} style=${v.S2({ flex: '1.3', color: '#FFB4B4', whiteSpace: 'nowrap', font: '500 13px Inter, sans-serif', padding: '0 10px' })}>Ne pas enregistrer</button><button onClick=${v.quitStay} style=${v.S2({ flex: '1' })}>Continuer</button></div>
+        </div>
+      </div>
+    ` : null}
+    ${v.showImg ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; background: rgba(5,4,11,0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; box-sizing: border-box; z-index: 9">
+        <img src=${v.imgUrl} alt="Image de la constellation" style="width: 86%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2)" />
+        ${v.inFrame ? html`<h2 style="margin: 0; font: 600 17px Inter, sans-serif; text-align: center">L’image ne peut pas être téléchargée ici</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #C9C4D9; text-align: center">Sur téléphone : appui long sur l’image, puis « Enregistrer l’image ». Dans l’app installée, le téléchargement marche.</p>` : html`<p style="margin: 0; font-size: 13px; color: #C9C4D9; text-align: center">Sur téléphone, un appui long sur l’image marche aussi.</p>`}
+        <div style="display: flex; gap: 10px">
+          ${v.inFrame ? null : html`<a href=${v.imgUrl} download="constellation.png" style="height: 46px; padding: 0 18px; border-radius: 23px; background: #C9B6FF; color: #05040B; font: 600 14px Inter, sans-serif; display: flex; align-items: center; text-decoration: none">Télécharger</a>`}
+          <button onClick=${v.closeImg} style=${v.inFrame ? v.B() : v.S2()}>${v.inFrame ? 'Compris' : 'Fermer'}</button>
+        </div>
+      </div>
+    ` : null}
+    ${v.toast ? html`
+      <div role="status" onPointerDown=${v.stop} style=${'position: absolute; left: 16px; right: 16px; ' + v.toastPos + '; padding: 6px 6px 6px 18px; min-height: 52px; box-sizing: border-box; border-radius: 26px; background: #EDEAF5; color: #05040B; display: flex; align-items: center; gap: 10px; z-index: 8; box-shadow: 0 8px 30px rgba(0,0,0,0.5)'}>
+        <span style="flex: 1; font-size: 14px">${v.toast.text}</span>
+        ${v.toast.undo ? html`<button onClick=${v.undo} style="height: 40px; padding: 0 16px; border-radius: 20px; border: none; background: #05040B; color: #C9B6FF; font: 600 14px Inter, sans-serif; cursor: pointer">Annuler</button>` : null}
       </div>
     ` : null}
     ${v.sVoy ? html`
@@ -1499,8 +1649,8 @@ Component.prototype.render = function () {
       <div onPointerDown=${v.stop} onClick=${v.toggleHelp} style="position: absolute; inset: 0; background: rgba(5,4,11,0.9); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; box-sizing: border-box; z-index: 6; font-size: 15px; line-height: 1.45; color: #EDEAF5">
         <p style="margin: 0">✦ Tapez un mot ou dessinez : chaque pensée devient une étoile.</p>
         <p style="margin: 0">✦ Glissez une étoile sur une autre pour les relier. Appui long : la laisser partir.</p>
-        <p style="margin: 0">✦ « Valider » : le télescope recule jusqu’à la Terre ; la constellation brille au-dessus d’un paysage né de vos mots. Elle est enregistrée aussitôt. « Modifier » permet d’y revenir.</p>
-        <p style="margin: 0">✦ « Mes constellations » garde chacune d’elles, datée.</p>
+        <p style="margin: 0">✦ « Valider » : le télescope recule jusqu’à la Terre ; la constellation brille au-dessus d’un paysage né de vos mots. Elle est enregistrée aussitôt.</p>
+        <p style="margin: 0">✦ « Mes constellations » les garde toutes : on peut les rouvrir, les modifier ou les supprimer (avec « Annuler » pendant quelques secondes).</p>
         <p style="margin: 0">♪ Musique d’ambiance, coupée par défaut.</p>
         <p style="margin: 0">✦ Le ciel respire : inspirez quand il s’éclaire (4 s), expirez quand il s’apaise (6 s).</p>
         <p style="margin: 8px 0 0; font-size: 12px; color: #B7B2C9">Touchez pour fermer.</p>
