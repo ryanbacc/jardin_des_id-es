@@ -42,3 +42,11 @@ Dans le navigateur (localStorage, clé `jardin-nuits`). Elles ne passent pas d'u
 Plein écran : le ciel occupe toute la hauteur. Quand le clavier s'ouvre, la barre de saisie monte avec lui et le champ d'étoiles glisse ; la page ne défile pas. Son coupé par défaut (icône ♪ barrée).
 
 Exporter : dans « Mes constellations », bouton « Exporter ». Fichier Markdown daté (mots, liens, paysage, mots qui reviennent) à donner à une IA, ou JSON brut. Pas d'images. Le fichier reste sur l'appareil.
+
+Étoiles à cueillir : pendant la saisie, une quarantaine de mots d'état flottent dans le ciel, du plus calme (haut) au plus chargé (bas). Un toucher en fait une étoile. Le bouton ✦ à gauche du champ les affiche ou les masque. Les mots que l'on utilise souvent passent devant ; ses propres mots fréquents apparaissent en pastilles.
+
+Le ciel de ce soir : curseur facultatif à la fin (clair → orageux, 0 à 100). Le paysage se couvre en direct. Valeur ajoutée à l'export.
+
+Mon ciel : onglet Ciel / Liste dans « Mes constellations ». Toutes les constellations sur une carte qui grandit ; toucher une étoile allume ses retours.
+
+Retour sur soi : une fois par mois, à l'ouverture, une carte résume le mois précédent (mots qui reviennent, ciel par semaine). Aucune notification.

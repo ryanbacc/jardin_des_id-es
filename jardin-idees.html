@@ -169,7 +169,8 @@ const LEX = 'DE LA LE ET LES EST EN DES UN QUE PAS UNE DU IL POUR DANS JE QUI AU
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { kb: 0, vh: 0, cvH: 1040, text: '', kept: [], phase: 'Bienvenue', mode: 'session', step: 'start', sugg: [], mapOpen: false, mapView: 'sky', voyOn: false };
+    let pk = '1', lv = 'sky'; try { pk = localStorage.getItem('jardin-cueillir') || '1'; lv = localStorage.getItem('jardin-vue') || 'sky'; } catch (e) {}
+    this.state = { pick: pk === '1', listView: lv, skySel: null, bilan: null, kb: 0, vh: 0, cvH: 1040, text: '', kept: [], phase: 'Bienvenue', mode: 'session', step: 'start', sugg: [], mapOpen: false, mapView: 'sky', voyOn: false };
     // musique : coupée par défaut ; si on l'avait activée, elle reprend au premier toucher (règle des navigateurs)
     let son = false; try { son = localStorage.getItem('jardin-son') === '1'; } catch (e) {}
     this.state.music = son;
@@ -793,6 +794,7 @@ class Component extends DCLogic {
     c.globalAlpha = fromFlow ? Math.min(1, pA * 1.4) : 1;
     c.drawImage(B.cv, O[0] - c1[0] * s, O[1] - c1[1] * s, W * s, H * s);
     c.globalAlpha = 1;
+    if (typeof n.ciel === 'number') this.drawMood(c, W, H, n.ciel, pC, now / 1000, O[1] + (hy - c1[1]) * s);
     const dim = c.createLinearGradient(0, 0, 0, O[1] + (hy - c1[1]) * s); dim.addColorStop(0, 'rgba(3,2,10,0.45)'); dim.addColorStop(1, 'rgba(3,2,10,0)');
     c.fillStyle = dim; c.fillRect(0, 0, W, H);
     // étoiles : position homothétique, taille constante (une étoile reste un point au télescope)
@@ -859,6 +861,7 @@ class Component extends DCLogic {
     this.zyCur = this.zyCur === undefined ? zt : this.zyCur + (zt - this.zyCur) * Math.min(1, dt * 7);
     c.setTransform(2, 0, 0, 2, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
     if (this.mode === 'nights') { this.tr = null; this.nightsFrame(c, W, H, now); } else if (this.tr) this.drawTr(c, W, H, now, dt); else this.sessionFrame(c, W, H, dt, now);
+    const pe = this.pickEl; if (pe && pe.isConnected) pe.style.transform = 'translateY(' + ((this.zyCur || 0) * pe.clientWidth / 390).toFixed(1) + 'px)';
     c.save(); if (this.mode === 'session') c.translate(0, this.zyCur || 0);
     // traînée du doigt
     c.globalCompositeOperation = 'lighter';
@@ -913,6 +916,7 @@ class Component extends DCLogic {
   newStar(z) { return { x: (Math.random() * 2 - 1) * 1.6, y: (Math.random() * 2 - 1) * 1.6, z: z, h: Math.random() * 360 }; }
   componentDidMount() {
     window.__jardin = this; this.initViewport();
+    const bl = this.bilanData(); if (bl) this.setState({ bilan: bl });
     const loop = () => { this.draw(); this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
   }
@@ -966,6 +970,120 @@ class Component extends DCLogic {
     this.one = n; const now = Date.now(); this.oneT = now;
     setTimeout(() => this.goStep(this.nodes.some((m) => m.w === 'heavy' && !m.fade) ? 'release' : 'seed'), 1600);
   }
+  // ---------- étoiles à cueillir : mots d'état, du plus calme (haut) au plus chargé (bas) ----------
+  pickRows() {
+    return [
+      ['apaisé', 'serein', 'reposé', 'détendu', 'léger', 'en paix', 'doux'],
+      ['reconnaissant', 'content', 'confiant', 'rêveur', 'tranquille', 'nostalgique'],
+      ['curieux', 'motivé', 'joyeux', 'inspiré', 'songeur', 'ému', 'enthousiaste'],
+      ['fatigué', 'distrait', 'lassé', 'triste', 'seul', 'vide', 'mélancolique'],
+      ['pressé', 'inquiet', 'agacé', 'frustré', 'impatient', 'nerveux'],
+      ['tendu', 'débordé', 'en colère', 'angoissé', 'perdu', 'épuisé', 'stressé']
+    ];
+  }
+  picks() {
+    const used = new Map(this.vocab()); const day = Math.floor(Date.now() / 864e5);
+    const have = new Set(this.nodes.filter((n) => !n.fade && n.text).map((n) => this.fold(n.text)));
+    const out = [];
+    this.pickRows().forEach((row, r) => {
+      const c = row.map((w, i) => ({ w, n: (used.get(this.fold(w)) || {}).n || 0, rot: this.hash(i, r, day) }))
+        .sort((a, b) => b.n - a.n || a.rot - b.rot).filter((e) => !have.has(this.fold(e.w)));
+      c.slice(0, 3).forEach((e, col) => {
+        const x = 72 + col * 123 + (this.hash(r, col, 7) - 0.5) * 44, y = 122 + r * 58 + (this.hash(col, r, 9) - 0.5) * 18;
+        if (this.nodes.some((n) => !n.fade && Math.hypot(n.x - x, n.y - y) < 50)) return;
+        out.push({ w: e.w, x, y, mine: e.n > 0 });
+      });
+    });
+    return out;
+  }
+  ownChips() {
+    const base = new Set([].concat(...this.pickRows()).map((w) => this.fold(w)));
+    const have = new Set(this.nodes.filter((n) => !n.fade && n.text).map((n) => this.fold(n.text)));
+    return this.vocab().filter(([f, e]) => e.n >= 2 && !base.has(f) && !have.has(f)).slice(0, 4).map(([, e]) => e.w);
+  }
+  pickWord(w, x, y) {
+    if (!this.garden()) return; const now = Date.now();
+    if (x === undefined) { const a = this.nodes.length * 2.4, r = 90 + (this.nodes.length % 3) * 40; x = 195 + Math.cos(a) * r; y = 240 + Math.sin(a) * r * 0.9; }
+    this.addNode({ kind: 'word', text: w }, x, y, now); this.forceUpdate();
+  }
+  // ---------- le ciel de ce soir : 0 clair → 100 orageux ----------
+  cielLabel(k) { return k < 20 ? 'clair' : k < 45 ? 'voilé' : k < 70 ? 'nuageux' : 'orageux'; }
+  drawMood(c, W, H, k, a, T, hy) {
+    if (!(k > 0) || a <= 0) return; k = k / 100;
+    c.save(); c.globalAlpha = a;
+    const g = c.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, 'rgba(12,10,22,' + 0.6 * k + ')'); g.addColorStop(1, 'rgba(34,30,50,' + 0.4 * k + ')');
+    c.fillStyle = g; c.fillRect(0, 0, W, hy);
+    const n = Math.round(3 + 10 * k), col = k > 0.66 ? '58,54,80' : '96,92,128';
+    for (let i = 0; i < n; i++) {
+      const r1 = this.hash(i, 7, 3), r2 = this.hash(i, 11, 5), r3 = this.hash(i, 13, 9);
+      const rx = 70 + r3 * 120, x = ((r1 * W * 1.8 + T * (3 + 5 * r3)) % (W * 1.8)) - W * 0.4, y = 20 + r2 * Math.max(40, hy - 30);
+      const cg = c.createRadialGradient(x, y, 0, x, y, rx); const al = (0.25 + 0.55 * k) * (0.6 + 0.4 * r3);
+      cg.addColorStop(0, 'rgba(' + col + ',' + al + ')'); cg.addColorStop(1, 'rgba(' + col + ',0)');
+      c.save(); c.translate(x, y); c.scale(1, 0.3); c.translate(-x, -y); c.fillStyle = cg; c.fillRect(x - rx, y - rx, 2 * rx, 2 * rx); c.restore();
+    }
+    c.restore();
+  }
+  saveNights() { try { localStorage.setItem('jardin-nuits', JSON.stringify(this.nights)); } catch (e) {} }
+  // ---------- retour sur soi : une fois par mois, à l'ouverture ----------
+  bilanData(force) {
+    const now = new Date(), a = new Date(now.getFullYear(), now.getMonth() - 1, 1), b = new Date(now.getFullYear(), now.getMonth(), 1);
+    const key = a.getFullYear() + '-' + (a.getMonth() + 1);
+    if (!force) { try { if (localStorage.getItem('jardin-bilan') === key) return null; } catch (e) {} }
+    const ns = this.nights.filter((n) => n.ts >= a.getTime() && n.ts < b.getTime());
+    if (ns.length < 2) return null;
+    const cnt = {}, disp = {};
+    ns.forEach((n) => new Set((n.stars || []).filter((s) => s.k !== 'draw' && s.t).map((s) => { const f = this.fold(s.t.trim()); disp[f] = disp[f] || s.t.trim(); return f; })).forEach((f) => { cnt[f] = (cnt[f] || 0) + 1; }));
+    const top = Object.keys(cnt).filter((f) => cnt[f] > 1).sort((x, y) => cnt[y] - cnt[x]).slice(0, 3).map((f) => ({ w: disp[f], n: cnt[f] }));
+    const part = { matin: 0, 'après-midi': 0, soir: 0, nuit: 0 };
+    ns.forEach((n) => { const h = new Date(n.ts).getHours(); part[h < 5 ? 'nuit' : h < 12 ? 'matin' : h < 18 ? 'après-midi' : 'soir']++; });
+    const pk = Object.keys(part).sort((x, y) => part[y] - part[x])[0];
+    const moment = part[pk] / ns.length > 0.5 ? (pk === 'nuit' ? ', surtout la nuit' : pk === 'matin' ? ', surtout le matin' : pk === 'soir' ? ', surtout le soir' : ", surtout l'après-midi") : '';
+    const wk = [[], [], [], [], []]; ns.forEach((n) => { if (typeof n.ciel === 'number') wk[Math.min(4, Math.floor((new Date(n.ts).getDate() - 1) / 7))].push(n.ciel); });
+    const mix = (k) => { const A = [159, 196, 255], B = [58, 51, 80]; return 'rgb(' + A.map((x, i) => Math.round(x + (B[i] - x) * k / 100)).join(',') + ')'; };
+    const weeks = wk.filter((x) => x.length).map((x) => { const m = x.reduce((p, q) => p + q, 0) / x.length; return { m, c: mix(m) }; });
+    let trend = '';
+    if (weeks.length >= 2) { const d = weeks[weeks.length - 1].m - weeks[0].m; trend = d < -15 ? 'Plus chargé au début du mois, plus clair à la fin.' : d > 15 ? 'Plus clair au début du mois, plus chargé à la fin.' : 'Un ciel assez stable tout le mois.'; }
+    const month = a.toLocaleDateString('fr-FR', { month: 'long' });
+    return { key, month, n: ns.length, moment, top, weeks, trend };
+  }
+  closeBilan(sky) {
+    const b = this.state.bilan; if (b) { try { localStorage.setItem('jardin-bilan', b.key); } catch (e) {} }
+    this.setState({ bilan: null });
+    if (sky) { this.setState({ listView: 'sky', skySel: null }); this.switchMode('nights'); }
+  }
+  // ---------- mon ciel : toutes les constellations sur une carte qui grandit ----------
+  skyMap() {
+    const order = this.nights.map((n, i) => ({ n, i })).filter((o) => o.n && o.n.ts).sort((a, b) => b.n.ts - a.n.ts);
+    const sel = this.state.skySel; const cnt = {}, links = {};
+    order.forEach(({ n }) => {
+      const st = n.stars || []; const fs = st.map((s) => (s.k !== 'draw' && s.t ? this.fold(s.t.trim()) : ''));
+      new Set(fs.filter(Boolean)).forEach((f) => { cnt[f] = (cnt[f] || 0) + 1; });
+      if (sel) (n.links || []).forEach(([a, b]) => { if (fs[a] === sel.f && st[b] && st[b].t) links[st[b].t.trim()] = (links[st[b].t.trim()] || 0) + 1; if (fs[b] === sel.f && st[a] && st[a].t) links[st[a].t.trim()] = (links[st[a].t.trim()] || 0) + 1; });
+    });
+    const cons = order.map(({ n, i }, j) => {
+      const st = n.stars || []; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      st.forEach((s) => { x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); y0 = Math.min(y0, s.y); y1 = Math.max(y1, s.y); });
+      const k = Math.min(1, 72 / Math.max(40, x1 - x0, y1 - y0));
+      const row = Math.floor(j / 3), col = j % 3;
+      const cx = 80 + col * 115 + (this.hash(j, 3, 1) - 0.5) * 20 + (row % 2 ? 10 : -10), cy = 70 + row * 130 + (this.hash(j, 5, 2) - 0.5) * 30;
+      const P = st.map((s) => [cx + (s.x - (x0 + x1) / 2) * k, cy + (s.y - (y0 + y1) / 2) * k]);
+      const op = Math.max(0.35, 1 - j * 0.025);
+      const stars = st.map((s, si) => {
+        const f = s.k !== 'draw' && s.t ? this.fold(s.t.trim()) : ''; const hit = sel && f === sel.f;
+        return { x: P[si][0], y: P[si][1], r: hit ? 4 : s.t && n.one && s.t === n.one ? 3 : 2.2, hit, label: hit ? s.t : '',
+          pick: () => this.setState({ skySel: f && !(sel && sel.f === f) ? { f, w: s.t.trim(), i } : null }) };
+      });
+      const L = (n.links || []).filter(([a, b]) => P[a] && P[b]).map(([a, b]) => ({ x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1] }));
+      const name = n.one && n.one !== 'un dessin' ? n.one : ((st.find((s) => s.t) || {}).t || '');
+      return { key: n.ts, op: sel ? op * 0.75 : op, stars, links: L, name: name.length > 16 ? name.slice(0, 15) + '…' : name, ny: Math.max(...P.map((p) => p[1]), cy) + 18, cx };
+    });
+    const h = Math.max(520, 70 + Math.ceil(order.length / 3) * 130 + 40);
+    const bg = []; for (let i = 0; i < Math.round(h / 9); i++) bg.push({ x: this.hash(i, 1, 4) * 390, y: this.hash(i, 2, 4) * h, r: 0.4 + this.hash(i, 3, 4) * 0.8 });
+    const since = order.length ? new Date(order[order.length - 1].n.ts).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : '';
+    let info = null;
+    if (sel) { const top = Object.keys(links).sort((a, b) => links[b] - links[a]).slice(0, 2); info = { w: sel.w, n: cnt[sel.f] || 1, rel: top, open: () => { this.mapNight = sel.i; this.mapT = Date.now(); this.setState({ mapOpen: true, mapView: 'sky', toast: null, skySel: null }); } }; }
+    return { cons, h, bg, since, info };
+  }
   // export lisible par une IA : Markdown daté (ou JSON), sans images
   exportText(fmt) {
     const TH = this.themes(); const pad = (x) => String(x).padStart(2, '0');
@@ -976,7 +1094,7 @@ class Component extends DCLogic {
       const links = (n.links || []).map(([a, b]) => [words[a], words[b]]).filter(([a, b]) => a && b && a.t && b.t).map(([a, b]) => [a.t, b.t]);
       return { date: iso(d), heure: pad(d.getHours()) + ':' + pad(d.getMinutes()), jour: d.toLocaleDateString('fr-FR', { weekday: 'long' }),
         mots: words.filter((w) => w.t).map((w) => w.t), liens: links, dessins: words.filter((w) => w.draw).length,
-        paysage: n.theme && TH[n.theme] ? TH[n.theme].name : '', motPhare: n.one && n.one !== 'un dessin' ? n.one : '' };
+        paysage: n.theme && TH[n.theme] ? TH[n.theme].name : '', ciel: typeof n.ciel === 'number' ? n.ciel : null, motPhare: n.one && n.one !== 'un dessin' ? n.one : '' };
     });
     if (fmt === 'json') return JSON.stringify({ app: "Jardin d'idées", exporte: new Date().toISOString(), seances: list }, null, 2);
     const cnt = {}; list.forEach((x) => new Set(x.mots.map((m) => m.toLowerCase())).forEach((m) => { cnt[m] = (cnt[m] || 0) + 1; }));
@@ -986,6 +1104,9 @@ class Component extends DCLogic {
       "Chaque séance : des mots notés librement (pensées du moment), puis reliés entre eux par l'auteur quand il voyait un lien. Le paysage est choisi par l'app à partir des mots.", '',
       'Consigne possible pour une IA : repère les thèmes récurrents, leur évolution dans le temps, les associations fréquentes entre mots, et ce que cela peut dire de mon état d’esprit. Reste prudent et factuel.', ''];
     if (top.length) L.push('## Mots qui reviennent', '', top.map((m) => m + ' (' + cnt[m] + ')').join(', '), '');
+    const cm = {}; list.forEach((x) => { if (x.ciel !== null) { const k = x.date.slice(0, 7); (cm[k] = cm[k] || []).push(x.ciel); } });
+    const ck = Object.keys(cm).sort();
+    if (ck.length) L.push('## Ciel moyen par mois', '', "Le ciel est noté par l'auteur à la fin d'une séance : 0 = clair (léger, serein), 100 = orageux (lourd, chargé).", '', ...ck.map((k) => { const m = Math.round(cm[k].reduce((a, b) => a + b, 0) / cm[k].length); return '- ' + k + ' : ' + m + '/100 (' + this.cielLabel(m) + ', ' + cm[k].length + ' séance' + (cm[k].length > 1 ? 's' : '') + ')'; }), '');
     L.push('## Séances', '');
     list.forEach((x) => {
       L.push('### ' + x.date + ' · ' + x.jour + ' · ' + x.heure, '');
@@ -993,6 +1114,7 @@ class Component extends DCLogic {
       if (x.liens.length) L.push('- Liens : ' + x.liens.map(([a, b]) => a + ' ↔ ' + b).join(' ; '));
       if (x.motPhare) L.push('- Mot phare : ' + x.motPhare);
       if (x.dessins) L.push('- Dessins : ' + x.dessins);
+      if (x.ciel !== null) L.push('- Ciel : ' + this.cielLabel(x.ciel) + ' (' + x.ciel + '/100)');
       if (x.paysage) L.push('- Paysage : ' + x.paysage);
       L.push('');
     });
@@ -1548,6 +1670,21 @@ class Component extends DCLogic {
       sFin: !!fin, finOne: fin ? fin.one : '', finInfo: fin ? dlabel(fin) + ' · ' + info(fin) : '',
       sList: nightsM && !this.state.mapOpen && !this.state.voyOn, groups, nCount: this.nights.length, noNights: this.nights.length === 0, back,
       draft: this.hasDraft(), draftN: this.draftCount(), resume: () => this.resume(),
+      pickOn: sess && st === 'flow' && this.state.pick && !this.tr && !this.state.quitAsk,
+      pickShow: sess && st === 'flow', pickState: this.state.pick,
+      togglePick: () => { const p = !this.state.pick; try { localStorage.setItem('jardin-cueillir', p ? '1' : '0'); } catch (e) {} this.setState({ pick: p }); },
+      pickRef: (el) => { this.pickEl = el; },
+      picks: (sess && st === 'flow' && this.state.pick) ? this.picks().map((p) => ({ ...p, go: () => this.pickWord(p.w, p.x, p.y),
+        style: 'position: absolute; left: ' + (p.x / 3.9).toFixed(2) + '%; top: ' + (p.y / 5.2).toFixed(2) + '%; transform: translate(-50%, -50%); pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 8px 8px; background: none; border: none; cursor: pointer; white-space: nowrap; font: 600 19px Caveat, cursive; color: ' + (p.mine ? 'rgba(255,231,184,0.62)' : 'rgba(237,234,245,0.48)') })) : [],
+      chips: (sess && st === 'flow' && this.state.pick && !this.state.text) ? this.ownChips().map((w) => ({ w, go: () => this.pickWord(w) })) : [],
+      bilan: sess && st === 'start' && !this.tr ? this.state.bilan : null,
+      bilanSky: () => this.closeBilan(true), bilanGo: () => this.closeBilan(false),
+      finCiel: fin && typeof fin.ciel === 'number' ? fin.ciel : null, finCielTxt: fin && typeof fin.ciel === 'number' ? this.cielLabel(fin.ciel) : 'facultatif',
+      cielIn: (e) => { const n = this.nights[this.mapNight]; if (!n) return; n.ciel = +e.target.value; this.forceUpdate(); },
+      cielSave: () => this.saveNights(),
+      skyView: this.state.listView === 'sky', sky: nightsM && !this.state.mapOpen && this.state.listView === 'sky' && this.nights.length ? this.skyMap() : null,
+      setView: (k) => () => { try { localStorage.setItem('jardin-vue', k); } catch (e) {} this.setState({ listView: k, skySel: null, sel: null }); },
+      clearSky: () => this.setState({ skySel: null }),
       expAsk: !!this.state.expAsk, exp: this.state.exp || null, openExp: () => this.setState({ expAsk: true, exp: null, toast: null }), closeExp: () => this.setState({ expAsk: false, exp: null }),
       expMd: () => { this.setState({ expAsk: false }); this.doExport('md'); }, expJson: () => { this.setState({ expAsk: false }); this.doExport('json'); }, copyExp: () => this.copyExport(),
       selOn: !!sel, selN: (sel || []).length, startSel: () => this.setState({ sel: [], toast: null }), cancelSel: () => this.setState({ sel: null }),
@@ -1634,10 +1771,37 @@ class Component extends DCLogic {
 Component.prototype.render = function () {
   const v = this.renderVals();
   return html`<div ref=${v.rootRef} style=${'position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: ' + v.rootH + '; overflow: hidden; background: #05040B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif'}>
-  <style>.sheet{animation:sheetIn .7s ease-out 3.2s both}@keyframes sheetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style>
+  <style>.ciel{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:none;margin:0}.ciel::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#9FC4FF,#6B6E9A 55%,#3A3350)}.ciel::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#9FC4FF,#6B6E9A 55%,#3A3350)}.ciel::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:13px;background:#EDEAF5;margin-top:-10px;box-shadow:0 0 0 4px rgba(237,234,245,0.18)}.ciel::-moz-range-thumb{width:26px;height:26px;border:none;border-radius:13px;background:#EDEAF5}.ciel.off::-webkit-slider-thumb{background:#8E88A8}.sheet{animation:sheetIn .7s ease-out 3.2s both}@keyframes sheetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style>
   <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} style="position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none">
     <canvas ref=${v.cvRef} width="780" height=${v.cvH} style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
     ${v.phase ? html`<div class="lbl" style="position: absolute; right: 12px; top: calc(62px + env(safe-area-inset-top)); padding: 6px 12px; border-radius: 14px; background: rgba(5,4,11,0.45); border: 1px solid rgba(255,255,255,0.15); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #EDEAF5; pointer-events: none; z-index: 2">${v.phase}</div>` : null}
+    ${v.pickOn ? html`
+      <div ref=${v.pickRef} aria-label="Mots à cueillir" style="position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 390 / 520; pointer-events: none; z-index: 2">
+        <span aria-hidden="true" style="position: absolute; left: 4%; top: 15.5%; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(183,178,201,0.55)">plus calme</span>
+        <span aria-hidden="true" style="position: absolute; left: 4%; top: 81.5%; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(183,178,201,0.55)">plus chargé</span>
+        ${v.picks.map((p) => html`<button key=${p.w} onPointerDown=${v.stop} onClick=${p.go} style=${p.style}><span aria-hidden="true" style="width: 3px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.6)"></span>${p.w}</button>`)}
+      </div>
+    ` : null}
+    ${v.bilan ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; padding: 18px; box-sizing: border-box; background: rgba(3,2,10,0.35)">
+        <div role="dialog" aria-label=${'Votre mois de ' + v.bilan.month} style="width: 100%; padding: 22px 20px; box-sizing: border-box; border-radius: 24px; background: rgba(12,10,30,0.92); border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8E88A8">Votre mois de ${v.bilan.month}</p>
+            <h2 style="margin: 0; font-size: 21px; font-weight: 600; line-height: 1.3">${v.bilan.n} constellations${v.bilan.moment}.</h2>
+          </div>
+          ${v.bilan.top.length ? html`<div style="display: flex; flex-direction: column; gap: 6px">
+            <p style="margin: 0; font-size: 13px; color: #B7B2C9">Ce qui est revenu</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline">${v.bilan.top.map((t, i) => html`<span style=${'font: 700 ' + (26 - i * 3) + 'px Caveat, cursive; color: #FFE7B8'}>${t.w} <span style="font: 500 13px Inter, sans-serif; color: #B7B2C9">${t.n}</span></span>`)}</div>
+          </div>` : null}
+          ${v.bilan.weeks.length ? html`<div style="display: flex; flex-direction: column; gap: 8px">
+            <p style="margin: 0; font-size: 13px; color: #B7B2C9">Votre ciel, semaine après semaine</p>
+            <div style="display: flex; gap: 8px">${v.bilan.weeks.map((w) => html`<div style=${'flex: 1; height: 36px; border-radius: 10px; background: ' + w.c}></div>`)}</div>
+            ${v.bilan.trend ? html`<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #C9C4D9">${v.bilan.trend}</p>` : null}
+          </div>` : null}
+          <div style="display: flex; gap: 10px"><button onClick=${v.bilanSky} style=${v.S2({ flex: '1' })}>Voir mon ciel</button><button onClick=${v.bilanGo} style=${v.B({ flex: '1', height: '46px' })}>Continuer</button></div>
+        </div>
+      </div>
+    ` : null}
     ${v.showTop ? html`
       <div onPointerDown=${v.stop} style="position: absolute; right: 12px; top: calc(10px + env(safe-area-inset-top)); display: flex; gap: 8px; z-index: 4">
         <button onClick=${v.openList} aria-label="Mes constellations" title="Mes constellations" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.45); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17L10 8l9 3-4 9z" stroke-opacity="0.6"/><circle cx="5" cy="17" r="2" fill="currentColor"/><circle cx="10" cy="8" r="2" fill="currentColor"/><circle cx="19" cy="11" r="2" fill="currentColor"/><circle cx="15" cy="20" r="1.6" fill="currentColor"/></svg></button>
@@ -1648,6 +1812,11 @@ Component.prototype.render = function () {
     ${v.sFin ? html`
       <div class="sheet" onPointerDown=${v.stop} style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(rgba(5,4,11,0), rgba(5,4,11,0.78) 28%, rgba(5,4,11,0.94)); z-index: 3">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font: 700 24px Caveat, cursive; color: #FFE7B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px">${v.finOne ? '★ ' + v.finOne : 'Ta constellation'}</span><span style="font-size: 12px; color: #B7B2C9; flex: none">${v.finInfo}</span></div>
+        <div style="display: flex; flex-direction: column; gap: 0">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><label for="ciel" style="font-size: 14px; font-weight: 600">Le ciel de ce soir</label><span style="font-size: 12px; color: #B7B2C9">${v.finCielTxt}</span></div>
+          <input id="ciel" class=${'ciel' + (v.finCiel === null ? ' off' : '')} type="range" min="0" max="100" step="1" value=${v.finCiel === null ? 50 : v.finCiel} onInput=${v.cielIn} onChange=${v.cielSave} aria-valuetext=${v.finCielTxt} />
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #8E88A8"><span>Clair</span><span>Orageux</span></div>
+        </div>
         <button onClick=${v.newOne} style=${v.B()}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>
         <div style="display: flex; gap: 10px"><button onClick=${v.editAgain} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Modifier</button><button onClick=${v.saveImg} style=${v.S2({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Image</button></div>
       </div>
@@ -1667,6 +1836,10 @@ Component.prototype.render = function () {
       <div onPointerDown=${v.stop} style="position: absolute; inset: 0; z-index: 5; background: linear-gradient(#0B0820, #04030A); display: flex; flex-direction: column">
         <div style="position: absolute; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 8px; display: flex; align-items: center; gap: 8px; background: linear-gradient(#0B0820 70%, rgba(11,8,32,0)); z-index: 1">
           <button onClick=${v.goBack} aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.18); background: rgba(5,4,11,0.5); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          ${v.noNights || v.selOn ? null : html`<div role="tablist" aria-label="Affichage" style="display: flex; padding: 3px; border-radius: 22px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12)">
+            <button role="tab" aria-selected=${v.skyView ? 'true' : 'false'} onClick=${v.setView('sky')} style=${'height: 36px; padding: 0 14px; border-radius: 18px; border: none; cursor: pointer; font: 600 14px Inter, sans-serif; ' + (v.skyView ? 'background: #C9B6FF; color: #05040B' : 'background: none; color: #C9C4D9')}>Ciel</button>
+            <button role="tab" aria-selected=${v.skyView ? 'false' : 'true'} onClick=${v.setView('list')} style=${'height: 36px; padding: 0 14px; border-radius: 18px; border: none; cursor: pointer; font: 600 14px Inter, sans-serif; ' + (!v.skyView ? 'background: #C9B6FF; color: #05040B' : 'background: none; color: #C9C4D9')}>Liste</button>
+          </div>`}
           ${v.noNights || v.selOn ? null : html`<button onClick=${v.openExp} style="margin-left: auto; height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.18); background: rgba(5,4,11,0.5); color: #EDEAF5; font: 500 14px Inter, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Exporter</button>`}
         </div>
         <div style="flex: 1; overflow-y: auto; padding: calc(64px + env(safe-area-inset-top)) 16px 120px; display: flex; flex-direction: column; gap: 12px; touch-action: pan-y">
@@ -1676,6 +1849,22 @@ Component.prototype.render = function () {
               <h2 style="margin: 0; font: 600 20px Inter, sans-serif">Pas encore de constellation</h2>
               <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9C4D9">Posez quelques mots, reliez-les, puis validez. Votre constellation apparaîtra ici, datée.</p>
             </div>
+          ` : v.sky ? html`
+            <h2 style="margin: 2px 0 0; font: 600 20px Inter, sans-serif">Mon ciel <span style="font: 400 14px Inter, sans-serif; color: #B7B2C9">· ${v.nCount}</span></h2>
+            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #B7B2C9">Depuis ${v.sky.since}. Touchez une étoile : ses retours s'allument. Les plus anciennes pâlissent doucement.</p>
+            <svg role="img" aria-label="Toutes vos constellations" viewBox=${'0 0 390 ' + v.sky.h} style="width: calc(100% + 32px); margin: 0 -16px; display: block; flex: none" onClick=${v.clearSky}>
+              ${v.sky.bg.map((b) => html`<circle cx=${b.x} cy=${b.y} r=${b.r} fill="#fff" fill-opacity="0.35"/>`)}
+              ${v.sky.cons.map((k) => html`<g key=${k.key} opacity=${k.op}>
+                ${k.links.map((l) => html`<line x1=${l.x1} y1=${l.y1} x2=${l.x2} y2=${l.y2} stroke="rgba(255,231,184,0.45)" stroke-width="1"/>`)}
+                ${k.stars.map((st) => html`<g>
+                  ${st.hit ? html`<circle cx=${st.x} cy=${st.y} r="11" fill="none" stroke="#C9B6FF" stroke-opacity="0.8"/>` : null}
+                  <circle cx=${st.x} cy=${st.y} r=${st.r} fill=${st.hit ? '#FFE7B8' : '#FFF3D6'}/>
+                  ${st.label ? html`<text x=${st.x} y=${st.y - 15} text-anchor="middle" fill="#FFE7B8" style="font: 700 15px Caveat, cursive">${st.label}</text>` : null}
+                  <circle cx=${st.x} cy=${st.y} r="14" fill="transparent" style="cursor: pointer" onClick=${(e) => { e.stopPropagation(); st.pick(); }}/>
+                </g>`)}
+                <text x=${k.cx} y=${k.ny} text-anchor="middle" fill="rgba(237,234,245,0.5)" style="font: 600 14px Caveat, cursive">${k.name}</text>
+              </g>`)}
+            </svg>
           ` : html`
             <h2 style="margin: 2px 0 0; font: 600 20px Inter, sans-serif">${v.selOn ? (v.selN ? v.selN + (v.selN > 1 ? ' sélectionnées' : ' sélectionnée') : 'Touchez pour cocher') : 'Mes constellations'} ${v.selOn ? null : html`<span style="font: 400 14px Inter, sans-serif; color: #B7B2C9">· ${v.nCount}</span>`}</h2>
             ${v.back && !v.selOn ? html`<p style="margin: 0; font-size: 13px; color: #B7B2C9">Ce qui revient : <span style="font: 700 18px Caveat, cursive; color: #FFE7B8">${v.back}</span></p>` : null}
@@ -1696,7 +1885,10 @@ Component.prototype.render = function () {
           `}
         </div>
         <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 10px; background: linear-gradient(rgba(4,3,10,0), #04030A 35%)">
-          ${v.noNights ? html`<button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Créer ma première constellation</button>` : v.selOn ? html`<button onClick=${v.cancelSel} style=${v.S2()}>Annuler</button><button onClick=${v.delSel} disabled=${!v.selN} style=${v.B({ flex: '1', background: v.selN ? '#E5484D' : 'rgba(229,72,77,0.35)', color: '#fff' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Supprimer${v.selN ? ' (' + v.selN + ')' : ''}</button>` : html`<button onClick=${v.startSel} style=${v.S2()}>Sélectionner</button><button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>`}
+          ${v.sky && v.sky.info ? html`<div style="flex: 1; padding: 12px 14px; border-radius: 18px; background: rgba(14,11,34,0.95); border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 8px">
+            <p style="margin: 0; font-size: 14px; line-height: 1.5"><span style="font: 700 20px Caveat, cursive; color: #FFE7B8">${v.sky.info.w}</span> · dans ${v.sky.info.n} constellation${v.sky.info.n > 1 ? 's' : ''}${v.sky.info.rel.length ? html`, souvent relié à <span style="color: #FFE7B8">${v.sky.info.rel.join(' et ')}</span>` : null}.</p>
+            <div style="display: flex; gap: 8px"><button onClick=${v.clearSky} style=${v.S2({ height: '40px' })}>Fermer</button><button onClick=${v.sky.info.open} style=${v.B({ flex: '1', height: '40px', fontSize: '14px' })}>Ouvrir cette constellation</button></div>
+          </div>` : v.sky ? html`<button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>` : v.noNights ? html`<button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Créer ma première constellation</button>` : v.selOn ? html`<button onClick=${v.cancelSel} style=${v.S2()}>Annuler</button><button onClick=${v.delSel} disabled=${!v.selN} style=${v.B({ flex: '1', background: v.selN ? '#E5484D' : 'rgba(229,72,77,0.35)', color: '#fff' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Supprimer${v.selN ? ' (' + v.selN + ')' : ''}</button>` : html`<button onClick=${v.startSel} style=${v.S2()}>Sélectionner</button><button onClick=${v.newOne} style=${v.B({ flex: '1' })}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle constellation</button>`}
         </div>
       </div>
     ` : null}
@@ -1760,9 +1952,11 @@ Component.prototype.render = function () {
         ${v.sSkip ? html`<div style="display: flex; justify-content: center"><button onClick=${v.next} style=${v.nextMain ? 'height: 44px; padding: 0 20px; border-radius: 22px; border: none; background: #C9B6FF; color: #05040B; font: 600 13px Inter, sans-serif; cursor: pointer' : 'height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,4,11,0.6); color: #EDEAF5; font: 500 13px Inter, sans-serif; cursor: pointer'}>${v.nextLabel}</button></div>` : null}
   <div aria-label="Propositions de mots" style="height: 36px; display: flex; gap: 8px; align-items: center; overflow: hidden">
     ${v.sugg.map((s) => html`<button type="button" onPointerDown=${s.keep} onClick=${s.pick} style=${s.style}>${s.mine ? html`<span aria-hidden="true" style="font-size: 10px; opacity: 0.8">✦</span>` : null}${s.label}</button>`)}
+    ${v.noSugg ? v.chips.map((c) => html`<button type="button" onPointerDown=${(e) => e.preventDefault()} onClick=${c.go} style="height: 36px; padding: 0 14px; border-radius: 18px; cursor: pointer; flex: none; border: 1px solid rgba(255,231,184,0.45); background: rgba(255,231,184,0.08); color: #FFE7B8; font: 500 14px Inter, sans-serif">${c.w}</button>`) : null}
     
   </div>
   <form onSubmit=${v.send} style="display: flex; gap: 8px">
+    ${v.pickShow ? html`<button type="button" onClick=${v.togglePick} aria-pressed=${v.pickState ? 'true' : 'false'} aria-label=${v.pickState ? 'Masquer les mots à cueillir' : 'Afficher les mots à cueillir'} title="Mots à cueillir" style=${'width: 48px; height: 48px; flex: none; border-radius: 24px; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; ' + (v.pickState ? 'border: none; background: #FFE7B8; color: #05040B' : 'border: 1px solid rgba(255,231,184,0.45); background: rgba(5,4,11,0.5); color: #FFE7B8')}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6.5 6.5l2.5 2.5M15 15l2.5 2.5M6.5 17.5L9 15M15 9l2.5-2.5"/></svg></button>` : null}
     <label for="mot" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Un mot à envoyer</label>
     <input id="mot" enterkeyhint="send" onFocus=${v.inFocus} onBlur=${v.inBlur} value=${v.text} onInput=${v.type} placeholder="Un mot, une pensée…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 24px; border: 1px solid rgba(201,182,255,0.4); background: rgba(255,255,255,0.05); color: #FFFFFF; font: 700 22px Caveat, cursive; outline: none" />
     <button type="submit" aria-label="Envoyer dans l'espace" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: #C9B6FF; color: #05040B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
