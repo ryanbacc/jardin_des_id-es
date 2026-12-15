@@ -40,3 +40,5 @@ Dans le navigateur (localStorage, clé `jardin-nuits`). Elles ne passent pas d'u
 - `vendor/` : htm 3.1.1 + Preact 10 (Apache-2.0 / MIT).
 
 Plein écran : le ciel occupe toute la hauteur. Quand le clavier s'ouvre, la barre de saisie monte avec lui et le champ d'étoiles glisse ; la page ne défile pas. Son coupé par défaut (icône ♪ barrée).
+
+Exporter : dans « Mes constellations », bouton « Exporter ». Fichier Markdown daté (mots, liens, paysage, mots qui reviennent) à donner à une IA, ou JSON brut. Pas d'images. Le fichier reste sur l'appareil.

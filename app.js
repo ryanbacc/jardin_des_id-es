@@ -943,6 +943,55 @@ class Component extends DCLogic {
     this.one = n; const now = Date.now(); this.oneT = now;
     setTimeout(() => this.goStep(this.nodes.some((m) => m.w === 'heavy' && !m.fade) ? 'release' : 'seed'), 1600);
   }
+  // export lisible par une IA : Markdown daté (ou JSON), sans images
+  exportText(fmt) {
+    const TH = this.themes(); const pad = (x) => String(x).padStart(2, '0');
+    const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const list = this.nights.filter((n) => n && n.ts).slice().sort((a, b) => a.ts - b.ts).map((n) => {
+      const d = new Date(n.ts); const st = n.stars || [];
+      const words = st.map((s, i) => ({ i, t: s.k === 'draw' ? '' : (s.t || '').trim(), w: s.w || '', draw: s.k === 'draw' }));
+      const links = (n.links || []).map(([a, b]) => [words[a], words[b]]).filter(([a, b]) => a && b && a.t && b.t).map(([a, b]) => [a.t, b.t]);
+      return { date: iso(d), heure: pad(d.getHours()) + ':' + pad(d.getMinutes()), jour: d.toLocaleDateString('fr-FR', { weekday: 'long' }),
+        mots: words.filter((w) => w.t).map((w) => w.t), liens: links, dessins: words.filter((w) => w.draw).length,
+        paysage: n.theme && TH[n.theme] ? TH[n.theme].name : '', motPhare: n.one && n.one !== 'un dessin' ? n.one : '' };
+    });
+    if (fmt === 'json') return JSON.stringify({ app: "Jardin d'idées", exporte: new Date().toISOString(), seances: list }, null, 2);
+    const cnt = {}; list.forEach((x) => new Set(x.mots.map((m) => m.toLowerCase())).forEach((m) => { cnt[m] = (cnt[m] || 0) + 1; }));
+    const top = Object.keys(cnt).filter((m) => cnt[m] > 1).sort((a, b) => cnt[b] - cnt[a]).slice(0, 15);
+    const L = ["# Jardin d'idées — mes constellations", '',
+      'Export du ' + iso(new Date()) + '. ' + list.length + ' séance' + (list.length > 1 ? 's' : '') + (list.length ? ', du ' + list[0].date + ' au ' + list[list.length - 1].date : '') + '.', '',
+      "Chaque séance : des mots notés librement (pensées du moment), puis reliés entre eux par l'auteur quand il voyait un lien. Le paysage est choisi par l'app à partir des mots.", '',
+      'Consigne possible pour une IA : repère les thèmes récurrents, leur évolution dans le temps, les associations fréquentes entre mots, et ce que cela peut dire de mon état d’esprit. Reste prudent et factuel.', ''];
+    if (top.length) L.push('## Mots qui reviennent', '', top.map((m) => m + ' (' + cnt[m] + ')').join(', '), '');
+    L.push('## Séances', '');
+    list.forEach((x) => {
+      L.push('### ' + x.date + ' · ' + x.jour + ' · ' + x.heure, '');
+      L.push('- Mots : ' + (x.mots.length ? x.mots.join(', ') : '(aucun)'));
+      if (x.liens.length) L.push('- Liens : ' + x.liens.map(([a, b]) => a + ' ↔ ' + b).join(' ; '));
+      if (x.motPhare) L.push('- Mot phare : ' + x.motPhare);
+      if (x.dessins) L.push('- Dessins : ' + x.dessins);
+      if (x.paysage) L.push('- Paysage : ' + x.paysage);
+      L.push('');
+    });
+    return L.join('\n');
+  }
+  doExport(fmt) {
+    const txt = this.exportText(fmt); const d = new Date(); const name = 'jardin-idees-' + d.toISOString().slice(0, 10) + (fmt === 'json' ? '.json' : '.md');
+    const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+    if (inFrame) { this.setState({ exp: { fmt, txt } }); return; }
+    try {
+      const url = URL.createObjectURL(new Blob([txt], { type: fmt === 'json' ? 'application/json' : 'text/markdown' }));
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      this.setState({ exp: null }); this.toast('Fichier enregistré : ' + name);
+    } catch (e) { this.setState({ exp: { fmt, txt } }); }
+  }
+  copyExport() {
+    const ta = document.getElementById('jardin-exp'); const t = this.state.exp && this.state.exp.txt; if (!t) return;
+    const done = () => { this.setState({ exp: null }); this.toast('Texte copié'); };
+    const old = () => { try { ta.select(); document.execCommand('copy'); done(); } catch (e) {} };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old();
+  }
   saveNight(now) {
     const pool = (this.allNodes && this.allNodes.length) ? this.allNodes : this.nodes;
     const stars = pool.map((n) => ({ k: n.kind, t: n.text, h: n.h, w: n.w || '', d: Math.round((n.depth || 0) * 100) / 100, x: Math.round(n.cx !== undefined ? n.cx : n.x), y: Math.round(n.cy !== undefined ? n.cy : n.y), p: n.pts ? n.pts.map((s) => s.filter((_, i) => i % 3 === 0).map((p) => [Math.round(p.x * 100) / 100, Math.round(p.y * 100) / 100])) : null }));
@@ -1476,6 +1525,8 @@ class Component extends DCLogic {
       sFin: !!fin, finOne: fin ? fin.one : '', finInfo: fin ? dlabel(fin) + ' · ' + info(fin) : '',
       sList: nightsM && !this.state.mapOpen && !this.state.voyOn, groups, nCount: this.nights.length, noNights: this.nights.length === 0, back,
       draft: this.hasDraft(), draftN: this.draftCount(), resume: () => this.resume(),
+      expAsk: !!this.state.expAsk, exp: this.state.exp || null, openExp: () => this.setState({ expAsk: true, exp: null, toast: null }), closeExp: () => this.setState({ expAsk: false, exp: null }),
+      expMd: () => { this.setState({ expAsk: false }); this.doExport('md'); }, expJson: () => { this.setState({ expAsk: false }); this.doExport('json'); }, copyExp: () => this.copyExport(),
       selOn: !!sel, selN: (sel || []).length, startSel: () => this.setState({ sel: [], toast: null }), cancelSel: () => this.setState({ sel: null }),
       delSel: () => { const s2 = this.state.sel || []; if (!s2.length) return; this.deleteNights(s2); this.setState({ sel: null }); },
       sDet: !!det && !this.state.voyOn, detOne: det ? det.one : '', detDate: det ? dlabel(det) : '', detInfo: det ? info(det) : '',
@@ -1593,6 +1644,7 @@ Component.prototype.render = function () {
       <div onPointerDown=${v.stop} style="position: absolute; inset: 0; z-index: 5; background: linear-gradient(#0B0820, #04030A); display: flex; flex-direction: column">
         <div style="position: absolute; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 8px; display: flex; align-items: center; gap: 8px; background: linear-gradient(#0B0820 70%, rgba(11,8,32,0)); z-index: 1">
           <button onClick=${v.goBack} aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.18); background: rgba(5,4,11,0.5); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          ${v.noNights || v.selOn ? null : html`<button onClick=${v.openExp} style="margin-left: auto; height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.18); background: rgba(5,4,11,0.5); color: #EDEAF5; font: 500 14px Inter, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Exporter</button>`}
         </div>
         <div style="flex: 1; overflow-y: auto; padding: calc(64px + env(safe-area-inset-top)) 16px 120px; display: flex; flex-direction: column; gap: 12px; touch-action: pan-y">
           ${v.noNights ? html`
@@ -1649,6 +1701,23 @@ Component.prototype.render = function () {
         <div style="display: flex; gap: 10px">
           ${v.inFrame ? null : html`<a href=${v.imgUrl} download="constellation.png" style="height: 46px; padding: 0 18px; border-radius: 23px; background: #C9B6FF; color: #05040B; font: 600 14px Inter, sans-serif; display: flex; align-items: center; text-decoration: none">Télécharger</a>`}
           <button onClick=${v.closeImg} style=${v.inFrame ? v.B() : v.S2()}>${v.inFrame ? 'Compris' : 'Fermer'}</button>
+        </div>
+      </div>
+    ` : null}
+    ${v.expAsk || v.exp ? html`
+      <div onPointerDown=${v.stop} style="position: absolute; inset: 0; z-index: 8; background: rgba(2,1,8,0.6); display: flex; align-items: flex-end">
+        <div role="dialog" aria-label="Exporter mes constellations" style="width: 100%; box-sizing: border-box; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #0E0B22; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font: 600 19px Inter, sans-serif; color: #EDEAF5">Exporter mes constellations</h2>
+          ${v.exp ? html`
+            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #C9C4D9">Le téléchargement est bloqué dans cet aperçu. Copiez le texte et collez-le dans une IA ou un fichier.</p>
+            <textarea id="jardin-exp" readonly style="height: 38vh; resize: none; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: #05040B; color: #EDEAF5; font: 12px/1.45 ui-monospace, monospace; padding: 10px">${v.exp.txt}</textarea>
+            <div style="display: flex; gap: 10px"><button onClick=${v.closeExp} style=${v.S2()}>Fermer</button><button onClick=${v.copyExp} style=${v.B({ flex: '1' })}>Copier le texte</button></div>
+          ` : html`
+            <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9C4D9">Toutes vos séances, datées, avec les mots et leurs liens. Donnez ce fichier à une IA pour repérer vos thèmes et leur évolution. Le fichier reste sur votre appareil : vous choisissez où il va.</p>
+            <button onClick=${v.expMd} style=${v.B()}>Texte pour une IA (.md)</button>
+            <button onClick=${v.expJson} style=${v.S2()}>Données brutes (.json)</button>
+            <button onClick=${v.closeExp} style=${v.S2({ border: 'none', background: 'none', color: '#B7B2C9' })}>Annuler</button>
+          `}
         </div>
       </div>
     ` : null}
