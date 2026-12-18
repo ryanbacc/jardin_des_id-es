@@ -50,3 +50,5 @@ Le ciel de ce soir : curseur facultatif à la fin (clair → orageux, 0 à 100).
 Mon ciel : onglet Ciel / Liste dans « Mes constellations ». Toutes les constellations sur une carte qui grandit ; toucher une étoile allume ses retours.
 
 Retour sur soi : une fois par mois, à l'ouverture, une carte résume le mois précédent (mots qui reviennent, ciel par semaine). Aucune notification.
+
+Lisibilité : les mots se poussent doucement pour ne pas se chevaucher (faible déplacement). Le champ dézoome tout seul quand les mots débordent ; pincement à deux doigts ou molette pour zoomer, « Tout voir » pour revenir au cadrage auto. La constellation finale grandit avec le nombre de mots, et les étiquettes s'écartent si elles se touchent.

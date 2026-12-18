@@ -543,6 +543,7 @@ class Component extends DCLogic {
       g.addColorStop(0, 'hsla(' + A.h + ',80%,80%,0.5)'); g.addColorStop(1, 'hsla(' + B.h + ',80%,80%,0.5)');
       c.strokeStyle = g; c.lineWidth = big ? 1.4 : 1; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke();
     });
+    const placed = [];
     st.forEach((s, i) => {
       const p = P(s), isOne = n.one && s.t === n.one, dim = s.w === 'pass' ? 0.4 : 1;
       const r = (isOne ? 3.4 : s.w === 'call' ? 2.6 : 2) * (big ? 1.4 : 1) * (0.9 + 0.1 * Math.sin(T * 1.7 + i));
@@ -561,8 +562,10 @@ class Component extends DCLogic {
         c.font = '700 ' + (big ? (isOne ? 24 : 20) : 15) + 'px Caveat, cursive'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillStyle = isOne ? 'rgba(255,231,184,0.95)' : 'rgba(237,234,245,' + (big ? 0.85 : 0.6) * dim + ')';
         c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 6;
-        const tw = c.measureText(t).width; const tx = Math.max(8 + tw / 2, Math.min(382 - tw / 2, p[0]));
-        c.fillText(t, tx, p[1] + (big ? 18 : 12)); c.shadowBlur = 0;
+        const tw = c.measureText(t).width; const tx = Math.max(8 + tw / 2, Math.min(382 - tw / 2, p[0])), lh = big ? 20 : 14;
+        const offs = big ? [18, -18, 36, -36, 54] : [12]; let ty = p[1] + offs[0];
+        for (const o of offs) { const y = p[1] + o; if (!placed.some((b) => Math.abs(b.x - tx) < (b.w + tw) / 2 + 4 && Math.abs(b.y - y) < lh)) { ty = y; break; } }
+        placed.push({ x: tx, y: ty, w: tw }); c.fillText(t, tx, ty); c.shadowBlur = 0;
       }
     });
     c.globalAlpha = 1;
@@ -775,7 +778,9 @@ class Component extends DCLogic {
     if (!st.length) { x0 = y0 = 0; x1 = y1 = 60; }
     const bw = Math.max(60, x1 - x0), bh = Math.max(60, y1 - y0), fc = [(x0 + x1) / 2, (y0 + y1) / 2];
     // vue finale : constellation petite dans le ciel, au-dessus de l'horizon
-    const kF = Math.min(170 / bw, 115 / bh), c1 = [W / 2, Math.max(120, Math.min(175, hy - 70 - bh * kF / 2))];
+    // plus il y a de mots, plus la constellation occupe le ciel (les mots restent lisibles)
+    const nS = st.length, bwM = Math.min(W - 70, 170 + 26 * Math.max(0, nS - 4)), bhM = Math.min(Math.max(115, hy - 170), 115 + 28 * Math.max(0, nS - 4));
+    const kF = Math.min(1.3, bwM / bw, bhM / bh), c1 = [W / 2, Math.max(95 + bh * kF / 2, Math.min(175, hy - 70 - bh * kF / 2))];
     const E = [W / 2, H * 0.44], R = 158;
     const kMax = Math.max(kF * 1.6, Math.min(2 * R * 0.78 / Math.max(bw, bh), kF * 3.2));   // la constellation remplit l'oculaire
     const fromFlow = !!fv.b0, k0 = fromFlow ? 1 : kMax;
@@ -859,10 +864,11 @@ class Component extends DCLogic {
     const zb = Math.max(0, Math.min(260, (H - 520) * 0.42)), kbS = this.state.kb ? Math.min(this.state.kb * 0.6, zb + 70) : 0;
     const zt = this.mode === 'session' && this.step === 'flow' ? zb - kbS : 0;
     this.zyCur = this.zyCur === undefined ? zt : this.zyCur + (zt - this.zyCur) * Math.min(1, dt * 7);
+    if (!this.camOn() && (this.camC || this.camManual)) { this.camC = null; this.ptrs = null; this.pinch = null; if (this.camManual) { this.camManual = false; this.setState({ camManual: false }); } }
     c.setTransform(2, 0, 0, 2, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
     if (this.mode === 'nights') { this.tr = null; this.nightsFrame(c, W, H, now); } else if (this.tr) this.drawTr(c, W, H, now, dt); else this.sessionFrame(c, W, H, dt, now);
     const pe = this.pickEl; if (pe && pe.isConnected) pe.style.transform = 'translateY(' + ((this.zyCur || 0) * pe.clientWidth / 390).toFixed(1) + 'px)';
-    c.save(); if (this.mode === 'session') c.translate(0, this.zyCur || 0);
+    c.save(); if (this.mode === 'session') c.translate(0, this.zyCur || 0); this.camApply(c);
     // traînée du doigt
     c.globalCompositeOperation = 'lighter';
     this.trail = this.trail.filter((p) => now - p.t < 1400);
@@ -887,6 +893,7 @@ class Component extends DCLogic {
         }
       }
     } else if (this.inkNote && now - this.inkNote.t < 2200) {
+      c.setTransform(2, 0, 0, 2, 0, 0); if (this.mode === 'session') c.translate(0, this.zyCur || 0);
       c.globalAlpha = 1 - (now - this.inkNote.t) / 2200; c.font = '600 14px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillStyle = '#E4DAFF'; c.shadowColor = '#000'; c.shadowBlur = 6; c.fillText(this.inkNote.text, 195, 108); c.shadowBlur = 0; c.globalAlpha = 1;
     }
@@ -970,6 +977,75 @@ class Component extends DCLogic {
     this.one = n; const now = Date.now(); this.oneT = now;
     setTimeout(() => this.goStep(this.nodes.some((m) => m.w === 'heavy' && !m.fade) ? 'release' : 'seed'), 1600);
   }
+  // ---------- caméra du champ des mots : zoom doux, cadrage automatique ----------
+  camOn() { return this.mode === 'session' && this.step === 'flow'; }
+  cam() { return this.camOn() ? (this.camC || (this.camC = { z: 1, ox: 0, oy: 0 })) : { z: 1, ox: 0, oy: 0 }; }
+  camApply(c) { const m = this.cam(); if (m.z === 1 && !m.ox && !m.oy) return; c.translate(195 + m.ox, 240 + m.oy); c.scale(m.z, m.z); c.translate(-195, -240); }
+  toField(p) { const m = this.cam(); return { x: 195 + (p.x - 195) * m.z + m.ox, y: 240 + (p.y - 240) * m.z + m.oy }; }
+  toWorld(f) { const m = this.cam(); return { x: 195 + (f.x - 195 - m.ox) / m.z, y: 240 + (f.y - 240 - m.oy) / m.z }; }
+  fpos(e) {
+    const r = (e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget : this.cv).getBoundingClientRect(); const k = r.width / 390 || 1;
+    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k - (this.mode === 'session' ? this.zyCur || 0 : 0) };
+  }
+  nodeBox(n) { const tw = n.kind === 'draw' ? 40 : (n.tw || (n.text || '').length * 9); return { hw: Math.max(26, tw / 2 + 6), cy: n.y + 11, hh: 37 }; }
+  freeSpot(x, y, skip) {
+    const live = this.nodes.filter((n) => !n.fade && n !== skip), probe = { kind: 'word', text: skip ? skip.text : '', tw: skip && skip.tw };
+    for (let i = 0; i < 60; i++) {
+      const a = i * 2.4, r = i ? 10 + i * 5 : 0, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * 0.8;
+      probe.x = px; probe.y = py; const b = this.nodeBox(probe);
+      if (!live.some((m) => { const o = this.nodeBox(m); return Math.abs(px - m.x) < b.hw + o.hw - 4 && Math.abs(b.cy - o.cy) < b.hh + o.hh - 6; })) return { x: px, y: py };
+    }
+    return { x, y };
+  }
+  // les mots se poussent doucement : pas de chevauchement, mais pas de grand déplacement
+  separate(k) {
+    const live = this.nodes.filter((n) => !n.fade && !(this.drag && this.drag.n === n));
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+      const a = live[i], b = live[j], A = this.nodeBox(a), B = this.nodeBox(b);
+      const dx = b.x - a.x, dy = B.cy - A.cy, ox = A.hw + B.hw - Math.abs(dx), oy = A.hh + B.hh - Math.abs(dy);
+      if (ox <= 0 || oy <= 0) continue;
+      const m = Math.min(1.2, Math.min(ox, oy) * 0.06) * k;
+      if (ox * 0.8 < oy) { const sx = dx >= 0 ? 1 : -1; a.x -= sx * m / 2; b.x += sx * m / 2; } else { const sy = dy >= 0 ? 1 : -1; a.y -= sy * m / 2; b.y += sy * m / 2; }
+    }
+  }
+  camFit(dt, H) {
+    if (!this.camOn()) return; const m = this.cam(); if (this.pinch) return;
+    let tz = 1, tox = 0, toy = 0;
+    if (!this.camManual) {
+      const live = this.nodes.filter((n) => !n.fade);
+      const kb = this.state.kb ? this.state.kb / (((this.cv && this.cv.clientWidth) || 390) / 390) : 0;
+      const top = 70 - (this.zyCur || 0), bot = H - 175 - kb - (this.zyCur || 0), L = 14, R = 376;
+      if (live.length) {
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        live.forEach((n) => { const b = this.nodeBox(n); x0 = Math.min(x0, n.x - b.hw); x1 = Math.max(x1, n.x + b.hw); y0 = Math.min(y0, n.y - 30); y1 = Math.max(y1, n.y + 50); });
+        if (x0 < L || x1 > R || y0 < top || y1 > bot) {
+          tz = Math.max(0.35, Math.min(1, (R - L) / (x1 - x0), (bot - top) / Math.max(1, y1 - y0)));
+          tox = (L + R) / 2 - 195 - ((x0 + x1) / 2 - 195) * tz; toy = (top + bot) / 2 - 240 - ((y0 + y1) / 2 - 240) * tz;
+        }
+      }
+    } else return;
+    const f = Math.min(1, dt * 2.2); m.z += (tz - m.z) * f; m.ox += (tox - m.ox) * f; m.oy += (toy - m.oy) * f;
+  }
+  pinchStart() {
+    const [p, q] = [...this.ptrs.values()]; const m = this.cam();
+    if (this.drag) { if (this.drag.moved) this.dropNode(Date.now()); this.drag = null; }
+    if (this.pressing) { this.strokes.pop(); this.pressing = false; }
+    const mid = { x: (p.f.x + q.f.x) / 2, y: (p.f.y + q.f.y) / 2 };
+    this.pinch = { d0: Math.hypot(p.f.x - q.f.x, p.f.y - q.f.y) || 1, z0: m.z, w0: this.toWorld(mid) };
+  }
+  pinchMove() {
+    const [p, q] = [...this.ptrs.values()]; const m = this.cam(), P = this.pinch;
+    const mid = { x: (p.f.x + q.f.x) / 2, y: (p.f.y + q.f.y) / 2 };
+    m.z = Math.max(0.3, Math.min(1.8, P.z0 * Math.hypot(p.f.x - q.f.x, p.f.y - q.f.y) / P.d0));
+    m.ox = mid.x - 195 - (P.w0.x - 195) * m.z; m.oy = mid.y - 240 - (P.w0.y - 240) * m.z;
+    if (!this.camManual) { this.camManual = true; this.setState({ camManual: true }); }
+  }
+  wheel(e) {
+    if (!this.camOn()) return; const m = this.cam(), f = this.fpos(e), w = this.toWorld(f);
+    m.z = Math.max(0.3, Math.min(1.8, m.z * Math.exp(-e.deltaY * 0.0015)));
+    m.ox = f.x - 195 - (w.x - 195) * m.z; m.oy = f.y - 240 - (w.y - 240) * m.z;
+    if (!this.camManual) { this.camManual = true; this.setState({ camManual: true }); }
+  }
   // ---------- étoiles à cueillir : mots d'état, du plus calme (haut) au plus chargé (bas) ----------
   pickRows() {
     return [
@@ -990,7 +1066,7 @@ class Component extends DCLogic {
         .sort((a, b) => b.n - a.n || a.rot - b.rot).filter((e) => !have.has(this.fold(e.w)));
       c.slice(0, 3).forEach((e, col) => {
         const x = 72 + col * 123 + (this.hash(r, col, 7) - 0.5) * 44, y = 122 + r * 58 + (this.hash(col, r, 9) - 0.5) * 18;
-        if (this.nodes.some((n) => !n.fade && Math.hypot(n.x - x, n.y - y) < 50)) return;
+        if (this.nodes.some((n) => { if (n.fade) return false; const f = this.toField(n); return Math.hypot(f.x - x, f.y - y) < 50; })) return;
         out.push({ w: e.w, x, y, mine: e.n > 0 });
       });
     });
@@ -1003,6 +1079,7 @@ class Component extends DCLogic {
   }
   pickWord(w, x, y) {
     if (!this.garden()) return; const now = Date.now();
+    if (x !== undefined) { const w = this.toWorld({ x, y }); x = w.x; y = w.y; }
     if (x === undefined) { const a = this.nodes.length * 2.4, r = 90 + (this.nodes.length % 3) * 40; x = 195 + Math.cos(a) * r; y = 240 + Math.sin(a) * r * 0.9; }
     this.addNode({ kind: 'word', text: w }, x, y, now); this.forceUpdate();
   }
@@ -1256,7 +1333,7 @@ class Component extends DCLogic {
       return;
     }
     if (st === 'flow') {
-      c.fillStyle = '#05040B'; c.fillRect(0, 0, W, H); c.save(); c.translate(0, this.zyCur || 0);
+      c.fillStyle = '#05040B'; c.fillRect(0, 0, W, H); c.save(); c.translate(0, this.zyCur || 0); this.camFit(dt, H); this.camApply(c);
       this.zenFrame(c, W, H, dt, now, (cue) => cue);
       const idle = (now - Math.max(this.lastUp || 0, this.stepT)) / 1000;
       if (!this.strokes.length && !this.pressing && idle > 20 && !this.nodes.length) {
@@ -1439,9 +1516,10 @@ class Component extends DCLogic {
   }
   // ---------- le jardin : chaque pensée devient une étoile ----------
   addNode(o, x, y, now) {
+    if (o.kind !== 'draw' && this.camOn()) { const sp = this.freeSpot(x, y, { text: o.text || '', tw: (o.text || '').length * 9 }); x = sp.x; y = sp.y; }
     const inFlow = this.mode === 'session' && this.step === 'flow';
     const depth = inFlow ? Math.min(1, 0.1 + 0.5 * Math.min(1, this.nodes.length / 12) + 0.4 * Math.min(1, (now - this.stepT) / 300000)) : 0.3;
-    const n = { id: this.nodeId++, kind: o.kind, text: o.text || '', x: Math.max(40, Math.min(350, x)), y: Math.max(110, Math.min(420, y)), h: this.hue, born: now, fade: 0, depth };
+    const n = { id: this.nodeId++, kind: o.kind, text: o.text || '', x, y, h: this.hue, born: now, fade: 0, depth };
     this.hue = (this.hue + 47) % 360;
     let d = '';
     if (o.kind === 'draw') {
@@ -1455,7 +1533,7 @@ class Component extends DCLogic {
     return n;
   }
   hitNode(q) {
-    let best = null, bd = 34;
+    let best = null, bd = 34 / this.cam().z;
     this.nodes.forEach((n) => { if (n.fade) return; const d = Math.hypot(n.x - q.x, n.y - q.y); if (d < bd) { bd = d; best = n; } });
     return best;
   }
@@ -1483,18 +1561,18 @@ class Component extends DCLogic {
     const hue = (T * 3) % 360;
     const bg = c.createRadialGradient(195, 240, 0, 195, 240, 460);
     bg.addColorStop(0, 'hsl(' + hue + ',45%,' + (13 + 5 * ease) + '%)'); bg.addColorStop(1, '#05040B');
-    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bg; c.fillRect(0, -500, W, H + 1000);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bg; c.fillRect(-1500, -1500, W + 3000, H + 3000);
     c.globalCompositeOperation = 'lighter';
     [[-90, -60, 0], [100, 40, 120], [-20, 130, 240]].forEach((b, i) => {
       const x = 195 + b[0] + Math.sin(T * 0.07 + i) * 40, y = 240 + b[1] + Math.cos(T * 0.05 + i * 2) * 30, r = 190 + 30 * ease;
       const g = c.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, 'hsla(' + ((hue + b[2]) % 360) + ',80%,60%,0.16)'); g.addColorStop(1, 'hsla(' + ((hue + b[2]) % 360) + ',80%,50%,0)');
-      c.fillStyle = g; c.fillRect(0, -500, W, H + 1000);
+      c.fillStyle = g; c.fillRect(-1500, -1500, W + 3000, H + 3000);
     });
     this.stars.forEach((s) => {
       s.z -= 0.0006 * k; if (s.z <= 0.05) Object.assign(s, this.newStar(1));
       const x = 195 + s.x * 170 / s.z, y = 240 + s.y * 170 / s.z;
-      if (x < 0 || x > W || y < -300 || y > H) { Object.assign(s, this.newStar(1)); return; }
+      if (x < -600 || x > W + 600 || y < -700 || y > H + 600) { Object.assign(s, this.newStar(1)); return; }
       const a = Math.min(0.8, (1 - s.z) * 0.9); c.fillStyle = 'rgba(235,235,255,' + a + ')';
       const r = Math.max(0.6, (1 - s.z) * 1.8); c.fillRect(x - r / 2, y - r / 2, r, r);
     });
@@ -1508,7 +1586,7 @@ class Component extends DCLogic {
     if (deepView) {
       this.nodes.forEach((n) => {
         if (n.fade || (this.drag && this.drag.n === n) || n.depth === undefined) return;
-        const dx = n.x - 195, dy = n.y - 240, r = Math.hypot(dx, dy) || 1, tr = 185 - n.depth * 130;
+        const dx = n.x - 195, dy = n.y - 240, r = Math.hypot(dx, dy) || 1, tr = (185 - n.depth * 130) * Math.max(1, Math.sqrt(this.nodes.length / 8));
         const nr = r + (tr - r) * 0.004 * k; n.x = 195 + dx / r * nr; n.y = 240 + dy / r * nr;
       });
     }
@@ -1537,9 +1615,11 @@ class Component extends DCLogic {
       if (n.fade) { n.fade = Math.min(1, (now - n.fadeT) / 2500); n.y -= 0.4 * k; if (n.fade >= 1) n.gone = true; }
       else if (!(this.drag && this.drag.n === n)) {
         n.x += Math.sin(T * 0.4 + n.id * 1.7) * 0.06 * k; n.y += Math.cos(T * 0.33 + n.id) * 0.05 * k;
-        n.x = Math.max(36, Math.min(354, n.x)); n.y = Math.max(108, Math.min(430, n.y));
+        n.x = Math.max(-500, Math.min(890, n.x)); n.y = Math.max(-400, Math.min(900, n.y));
       }
     });
+    c.font = '700 22px Caveat, cursive'; this.nodes.forEach((n) => { if (n.tw === undefined && n.kind !== 'draw') n.tw = c.measureText(n.text || '').width; });
+    if (deepView) this.separate(k);
     this.nodes = this.nodes.filter((n) => !n.gone);
     this.nodes.forEach((n) => {
       const appear = Math.min(1, (now - n.born) / 900), al = appear * (1 - n.fade);
@@ -1593,10 +1673,7 @@ class Component extends DCLogic {
     }
   }
   // ---------- l'espace : planètes générées, pilotées au doigt ----------
-  pos(e) {
-    const r = e.currentTarget.getBoundingClientRect(); const k = r.width / 390 || 1;
-    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k - (this.mode === 'session' ? this.zyCur || 0 : 0) };
-  }
+  pos(e) { const f = this.fpos(e); return this.camOn() ? this.toWorld(f) : f; }
   renderVals() {
     const kept = this.state.kept.map((k) => ({
       w: k.w, d: k.d || '', color: 'hsl(' + k.h + ',95%,78%)',
@@ -1735,6 +1812,7 @@ class Component extends DCLogic {
         this.setState({ text: '', sugg: [] });
       },
       down: (e) => {
+        if (this.camOn()) { this.ptrs = this.ptrs || new Map(); this.ptrs.set(e.pointerId, { f: this.fpos(e) }); if (this.ptrs.size === 2) { this.pinchStart(); return; } if (this.ptrs.size > 2 || this.pinch) return; }
         const q = this.pos(e);
         if (this.mode === 'nights') {
           if (this.voy) { this.voy = null; this.setState({ voyOn: false }); return; }
@@ -1751,11 +1829,15 @@ class Component extends DCLogic {
       },
       move: (e) => {
         if (this.mode === 'nights') return;
+        if (this.ptrs && this.ptrs.has(e.pointerId)) this.ptrs.get(e.pointerId).f = this.fpos(e);
+        if (this.pinch) { if (this.ptrs.size >= 2) this.pinchMove(); return; }
         if (!this.inkStep()) { if (this.touching) { const q = this.pos(e); this.hue = (this.hue + 3) % 360; this.trail.push({ x: q.x, y: q.y, h: this.hue, t: Date.now(), press: false }); if (this.trail.length > 80) this.trail.shift(); } return; }
         if (this.drag) { const q = this.pos(e); if (Math.hypot(q.x - this.drag.x0, q.y - this.drag.y0) > 8) { if (!this.drag.moved) this.dragN = (this.dragN || 0) + 1; this.drag.moved = true; } if (this.drag.moved) { this.drag.n.x = q.x; this.drag.n.y = q.y; } return; }
         this.addPoint(e, this.pressing);
       },
-      up: () => {
+      up: (e) => {
+        if (this.ptrs && e) this.ptrs.delete(e.pointerId);
+        if (this.pinch) { if (!this.ptrs || this.ptrs.size < 2) this.pinch = null; return; }
         if (this.mode === 'nights') return;
         this.touching = false;
         if (!this.inkStep()) return;
@@ -1763,6 +1845,8 @@ class Component extends DCLogic {
         if (this.pressing) this.lastUp = Date.now();
         this.pressing = false;
       },
+      wheel: (e) => this.wheel(e),
+      camAll: this.camOn() && !!this.state.camManual, seeAll: () => { this.camManual = false; this.setState({ camManual: false }); },
       reset: () => { this.trail = []; this.strokes = []; this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.focus = null; this.setState({ kept: [], text: '', sugg: [] }); }
     };
   }
@@ -1772,7 +1856,7 @@ Component.prototype.render = function () {
   const v = this.renderVals();
   return html`<div ref=${v.rootRef} style=${'position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: ' + v.rootH + '; overflow: hidden; background: #05040B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif'}>
   <style>.ciel{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:none;margin:0}.ciel::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#9FC4FF,#6B6E9A 55%,#3A3350)}.ciel::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#9FC4FF,#6B6E9A 55%,#3A3350)}.ciel::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:13px;background:#EDEAF5;margin-top:-10px;box-shadow:0 0 0 4px rgba(237,234,245,0.18)}.ciel::-moz-range-thumb{width:26px;height:26px;border:none;border-radius:13px;background:#EDEAF5}.ciel.off::-webkit-slider-thumb{background:#8E88A8}.sheet{animation:sheetIn .7s ease-out 3.2s both}@keyframes sheetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}</style>
-  <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} style="position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none">
+  <main onPointerDown=${v.down} onPointerMove=${v.move} onPointerUp=${v.up} onPointerLeave=${v.up} onPointerCancel=${v.up} onWheel=${v.wheel} style="position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none">
     <canvas ref=${v.cvRef} width="780" height=${v.cvH} style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
     ${v.phase ? html`<div class="lbl" style="position: absolute; right: 12px; top: calc(62px + env(safe-area-inset-top)); padding: 6px 12px; border-radius: 14px; background: rgba(5,4,11,0.45); border: 1px solid rgba(255,255,255,0.15); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #EDEAF5; pointer-events: none; z-index: 2">${v.phase}</div>` : null}
     ${v.pickOn ? html`
@@ -1802,6 +1886,7 @@ Component.prototype.render = function () {
         </div>
       </div>
     ` : null}
+    ${v.camAll ? html`<div onPointerDown=${v.stop} style=${'position: absolute; left: 12px; top: calc(' + (v.editing ? 62 : 10) + 'px + env(safe-area-inset-top)); z-index: 4'}><button onClick=${v.seeAll} style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.55); color: #EDEAF5; font: 500 14px Inter, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tout voir</button></div>` : null}
     ${v.showTop ? html`
       <div onPointerDown=${v.stop} style="position: absolute; right: 12px; top: calc(10px + env(safe-area-inset-top)); display: flex; gap: 8px; z-index: 4">
         <button onClick=${v.openList} aria-label="Mes constellations" title="Mes constellations" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.45); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17L10 8l9 3-4 9z" stroke-opacity="0.6"/><circle cx="5" cy="17" r="2" fill="currentColor"/><circle cx="10" cy="8" r="2" fill="currentColor"/><circle cx="19" cy="11" r="2" fill="currentColor"/><circle cx="15" cy="20" r="1.6" fill="currentColor"/></svg></button>
