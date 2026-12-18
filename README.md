@@ -52,3 +52,5 @@ Mon ciel : onglet Ciel / Liste dans « Mes constellations ». Toutes les constel
 Retour sur soi : une fois par mois, à l'ouverture, une carte résume le mois précédent (mots qui reviennent, ciel par semaine). Aucune notification.
 
 Lisibilité : les mots se poussent doucement pour ne pas se chevaucher (faible déplacement). Le champ dézoome tout seul quand les mots débordent ; pincement à deux doigts ou molette pour zoomer, « Tout voir » pour revenir au cadrage auto. La constellation finale grandit avec le nombre de mots, et les étiquettes s'écartent si elles se touchent.
+
+Retirer un mot : appui long dessus, puis « Retirer ». Disposition (bouton en haut à gauche pendant la saisie) : mots flottants ou fixes, et rangement en cercle, spirale ou nuage, appliqué une fois puis ajustable à la main.

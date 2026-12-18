@@ -146,8 +146,8 @@ const LEX = 'DE LA LE ET LES EST EN DES UN QUE PAS UNE DU IL POUR DANS JE QUI AU
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    let pk = '1', lv = 'sky'; try { pk = localStorage.getItem('jardin-cueillir') || '1'; lv = localStorage.getItem('jardin-vue') || 'sky'; } catch (e) {}
-    this.state = { pick: pk === '1', listView: lv, skySel: null, bilan: null, kb: 0, vh: 0, cvH: 1040, text: '', kept: [], phase: 'Bienvenue', mode: 'session', step: 'start', sugg: [], mapOpen: false, mapView: 'sky', voyOn: false };
+    let pk = '1', lv = 'sky', fx = '0'; try { fx = localStorage.getItem('jardin-fixe') || '0'; pk = localStorage.getItem('jardin-cueillir') || '1'; lv = localStorage.getItem('jardin-vue') || 'sky'; } catch (e) {}
+    this.state = { fixed: fx === '1', delN: null, layOpen: false, pick: pk === '1', listView: lv, skySel: null, bilan: null, kb: 0, vh: 0, cvH: 1040, text: '', kept: [], phase: 'Bienvenue', mode: 'session', step: 'start', sugg: [], mapOpen: false, mapView: 'sky', voyOn: false };
     // musique : coupée par défaut ; si on l'avait activée, elle reprend au premier toucher (règle des navigateurs)
     let son = false; try { son = localStorage.getItem('jardin-son') === '1'; } catch (e) {}
     this.state.music = son;
@@ -1023,6 +1023,56 @@ class Component extends DCLogic {
     m.ox = f.x - 195 - (w.x - 195) * m.z; m.oy = f.y - 240 - (w.y - 240) * m.z;
     if (!this.camManual) { this.camManual = true; this.setState({ camManual: true }); }
   }
+  // ---------- retirer, fixer, disposer les mots ----------
+  removeWord(n) {
+    if (!n || n.fade) return; const now = Date.now();
+    n.fade = 0.001; n.fadeT = now; this.inkNote = { text: 'Mot retiré', t: now };
+    this.allNodes = (this.allNodes || []).filter((x) => x !== n); this.allLinks = (this.allLinks || []).filter((l) => l.a !== n && l.b !== n);
+    this.links = this.links.filter((l) => l.a !== n && l.b !== n);
+    this.setState({ delN: null });
+  }
+  setFixed(f) { try { localStorage.setItem('jardin-fixe', f ? '1' : '0'); } catch (e) {} this.setState({ fixed: f }); }
+  arrange(kind) {
+    const live = this.nodes.filter((n) => !n.fade); const N = live.length; if (!N) return;
+    // ordre : on suit les liens, pour que les mots reliés restent voisins
+    const adj = new Map(live.map((n) => [n, []])); this.links.forEach((l) => { if (adj.has(l.a) && adj.has(l.b)) { adj.get(l.a).push(l.b); adj.get(l.b).push(l.a); } });
+    const seen = new Set(), order = [];
+    const walk = (n) => { if (seen.has(n)) return; seen.add(n); order.push(n); adj.get(n).forEach(walk); };
+    live.forEach(walk);
+    const w = (n) => this.nodeBox(n).hw * 2 + 14;
+    if (kind === 'cercle') {
+      const per = order.reduce((p, n) => p + Math.max(70, w(n) * 0.75), 0), R = Math.max(105, per / 6.283);
+      let a = -Math.PI / 2; order.forEach((n) => { const st = Math.max(70, w(n) * 0.75) / R; n.tx = 195 + Math.cos(a + st / 2) * R; n.ty = 240 + Math.sin(a + st / 2) * R * 0.92; a += st; });
+    } else if (kind === 'spirale') {
+      let a = 0, r = 0; order.forEach((n, i) => { if (i === 0) { n.tx = 195; n.ty = 240; r = 62; a = 0; return; } n.tx = 195 + Math.cos(a) * r; n.ty = 240 + Math.sin(a) * r; const st = Math.max(74, w(n) * 0.8) / r; a += st; r += 100 * st / 6.283; });
+    } else {
+      const pts = []; const R = 70 * Math.sqrt(N) + 30;
+      order.forEach((n, i) => {
+        let best = null, bd = -1;
+        for (let t = 0; t < 40; t++) {
+          const u = this.hash(i, t, 21), v = this.hash(t, i, 23), rr = R * Math.sqrt(u), aa = v * 6.283;
+          const x = 195 + Math.cos(aa) * rr, y = 240 + Math.sin(aa) * rr * 0.9;
+          const d = pts.length ? Math.min(...pts.map((p) => Math.hypot((p.x - x) / (p.hw + w(n) / 2) * 2, (p.y - y) / 80 * 2))) : 1;
+          if (d > bd) { bd = d; best = { x, y }; }
+        }
+        n.tx = best.x; n.ty = best.y; pts.push({ x: best.x, y: best.y, hw: w(n) / 2 });
+      });
+    }
+    // dernier réglage : aucune étiquette ne doit en toucher une autre
+    for (let it = 0; it < 60; it++) {
+      let moved = false;
+      for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+        const a = live[i], b = live[j], A = this.nodeBox({ ...a, y: a.ty }), B = this.nodeBox({ ...b, y: b.ty });
+        const dx = b.tx - a.tx, dy = B.cy - A.cy, ox = A.hw + B.hw + 4 - Math.abs(dx), oy = A.hh + B.hh + 4 - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) continue; moved = true;
+        if (ox < oy) { const m = (ox / 2 + 0.5) * (dx >= 0 ? 1 : -1); a.tx -= m; b.tx += m; } else { const m = (oy / 2 + 0.5) * (dy >= 0 ? 1 : -1); a.ty -= m; b.ty += m; }
+      }
+      if (!moved) break;
+    }
+    live.forEach((n) => { n.depth = undefined; });
+    this.camManual = false; this.setState({ layOpen: false, camManual: false });
+    this.inkNote = { text: kind === 'cercle' ? 'En cercle' : kind === 'spirale' ? 'En spirale' : 'En nuage', t: Date.now() };
+  }
   // ---------- étoiles à cueillir : mots d'état, du plus calme (haut) au plus chargé (bas) ----------
   pickRows() {
     return [
@@ -1562,7 +1612,7 @@ class Component extends DCLogic {
     const deepView = this.mode === 'zen' || (this.mode === 'session' && this.step === 'flow');
     if (deepView) {
       this.nodes.forEach((n) => {
-        if (n.fade || (this.drag && this.drag.n === n) || n.depth === undefined) return;
+        if (n.fade || (this.drag && this.drag.n === n) || n.depth === undefined || this.state.fixed || n.tx !== undefined) return;
         const dx = n.x - 195, dy = n.y - 240, r = Math.hypot(dx, dy) || 1, tr = (185 - n.depth * 130) * Math.max(1, Math.sqrt(this.nodes.length / 8));
         const nr = r + (tr - r) * 0.004 * k; n.x = 195 + dx / r * nr; n.y = 240 + dy / r * nr;
       });
@@ -1588,15 +1638,17 @@ class Component extends DCLogic {
     });
     // étoiles-pensées
     this.nodes.forEach((n) => {
-      if (this.drag && this.drag.n === n && !this.drag.moved && now - this.drag.t > 700 && !n.fade) { n.fade = 0.001; n.fadeT = now; this.inkNote = { text: 'Pensée lâchée', t: now }; this.drag = null; }
+      if (this.drag && this.drag.n === n && !this.drag.moved && now - this.drag.t > 600 && !n.fade) { this.drag = null; if (this.mode === 'session' && this.step === 'flow') this.setState({ delN: n }); else { n.fade = 0.001; n.fadeT = now; this.inkNote = { text: 'Pensée lâchée', t: now }; } }
       if (n.fade) { n.fade = Math.min(1, (now - n.fadeT) / 2500); n.y -= 0.4 * k; if (n.fade >= 1) n.gone = true; }
-      else if (!(this.drag && this.drag.n === n)) {
+      else if (this.drag && this.drag.n === n) n.tx = undefined;
+      else if (n.tx !== undefined) { const f = Math.min(1, 0.07 * k); n.x += (n.tx - n.x) * f; n.y += (n.ty - n.y) * f; if (Math.hypot(n.tx - n.x, n.ty - n.y) < 0.5) n.tx = n.ty = undefined; }
+      else if (!this.state.fixed) {
         n.x += Math.sin(T * 0.4 + n.id * 1.7) * 0.06 * k; n.y += Math.cos(T * 0.33 + n.id) * 0.05 * k;
         n.x = Math.max(-500, Math.min(890, n.x)); n.y = Math.max(-400, Math.min(900, n.y));
       }
     });
     c.font = '700 22px Caveat, cursive'; this.nodes.forEach((n) => { if (n.tw === undefined && n.kind !== 'draw') n.tw = c.measureText(n.text || '').width; });
-    if (deepView) this.separate(k);
+    if (deepView && !this.state.fixed && !this.nodes.some((n) => n.tx !== undefined)) this.separate(k);
     this.nodes = this.nodes.filter((n) => !n.gone);
     this.nodes.forEach((n) => {
       const appear = Math.min(1, (now - n.born) / 900), al = appear * (1 - n.fade);
@@ -1790,6 +1842,7 @@ class Component extends DCLogic {
       },
       down: (e) => {
         if (this.camOn()) { this.ptrs = this.ptrs || new Map(); this.ptrs.set(e.pointerId, { f: this.fpos(e) }); if (this.ptrs.size === 2) { this.pinchStart(); return; } if (this.ptrs.size > 2 || this.pinch) return; }
+        if (this.state.delN || this.state.layOpen) { this.setState({ delN: null, layOpen: false }); return; }
         const q = this.pos(e);
         if (this.mode === 'nights') {
           if (this.voy) { this.voy = null; this.setState({ voyOn: false }); return; }
@@ -1823,6 +1876,12 @@ class Component extends DCLogic {
         this.pressing = false;
       },
       wheel: (e) => this.wheel(e),
+      layShow: sess && st === 'flow' && !this.tr, layOpen: this.state.layOpen, fixed: this.state.fixed,
+      toggleLay: () => this.setState({ layOpen: !this.state.layOpen, delN: null }),
+      setFloat: () => this.setFixed(false), setFix: () => this.setFixed(true),
+      arr: (k) => () => this.arrange(k),
+      del: (() => { const n = this.state.delN; if (!n || n.fade || !(sess && st === 'flow')) return null; const f = this.toField(n); const Hh = this.H || 844;
+        return { w: n.text || 'ce dessin', x: Math.max(18, Math.min(82, f.x / 3.9)), y: Math.max(12, Math.min(80, (f.y + (this.zyCur || 0) - 64) / Hh * 100)), go: () => this.removeWord(n), no: () => this.setState({ delN: null }) }; })(),
       camAll: this.camOn() && !!this.state.camManual, seeAll: () => { this.camManual = false; this.setState({ camManual: false }); },
       reset: () => { this.trail = []; this.strokes = []; this.nodes = []; this.links = []; this.allNodes = []; this.allLinks = []; this.focus = null; this.setState({ kept: [], text: '', sugg: [] }); }
     };
@@ -1863,7 +1922,26 @@ Component.prototype.render = function () {
         </div>
       </div>
     ` : null}
-    ${v.camAll ? html`<div onPointerDown=${v.stop} style=${'position: absolute; left: 12px; top: calc(' + (v.editing ? 62 : 10) + 'px + env(safe-area-inset-top)); z-index: 4'}><button onClick=${v.seeAll} style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.55); color: #EDEAF5; font: 500 14px Inter, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tout voir</button></div>` : null}
+    ${v.layShow ? html`<div onPointerDown=${v.stop} style=${'position: absolute; left: 12px; top: calc(' + (v.editing ? 62 : 10) + 'px + env(safe-area-inset-top)); z-index: 5; display: flex; flex-direction: column; align-items: flex-start; gap: 8px'}>
+      <div style="display: flex; gap: 8px">
+        <button onClick=${v.toggleLay} aria-label="Disposition des mots" aria-expanded=${v.layOpen ? 'true' : 'false'} title="Disposition" style=${'width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; background: ' + (v.layOpen ? 'rgba(201,182,255,0.25)' : 'rgba(5,4,11,0.45)')}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>${v.fixed ? html`<path d="M12 9v6M9 12h6"/>` : html`<path d="M10 12h4"/>`}</svg></button>
+        ${v.camAll ? html`<button onClick=${v.seeAll} style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.55); color: #EDEAF5; font: 500 14px Inter, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tout voir</button>` : null}
+      </div>
+      ${v.layOpen ? html`<div role="dialog" aria-label="Disposition des mots" style="width: 236px; padding: 12px; box-sizing: border-box; border-radius: 18px; background: rgba(14,11,34,0.96); border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5)">
+        <div role="radiogroup" aria-label="Mouvement des mots" style="display: flex; padding: 3px; border-radius: 20px; background: rgba(255,255,255,0.06)">
+          <button role="radio" aria-checked=${v.fixed ? 'false' : 'true'} onClick=${v.setFloat} style=${'flex: 1; height: 36px; border-radius: 17px; border: none; cursor: pointer; font: 600 14px Inter, sans-serif; ' + (!v.fixed ? 'background: #C9B6FF; color: #05040B' : 'background: none; color: #C9C4D9')}>Flottants</button>
+          <button role="radio" aria-checked=${v.fixed ? 'true' : 'false'} onClick=${v.setFix} style=${'flex: 1; height: 36px; border-radius: 17px; border: none; cursor: pointer; font: 600 14px Inter, sans-serif; ' + (v.fixed ? 'background: #C9B6FF; color: #05040B' : 'background: none; color: #C9C4D9')}>Fixes</button>
+        </div>
+        <p style="margin: 0; font-size: 12px; color: #8E88A8">Ranger les mots, une fois :</p>
+        <div style="display: flex; gap: 6px">
+          ${[['cercle', 'Cercle', html`<circle cx="12" cy="12" r="8"/>`], ['spirale', 'Spirale', html`<path d="M12 12a2 2 0 1 1 2 2 4 4 0 0 1-4-4 6 6 0 0 1 6-6 8 8 0 0 1 4 15"/>`], ['nuage', 'Nuage', html`<circle cx="6" cy="9" r="1.5"/><circle cx="14" cy="6" r="1.5"/><circle cx="18" cy="14" r="1.5"/><circle cx="9" cy="17" r="1.5"/><circle cx="12" cy="12" r="1.5"/>`]].map(([k, l, ic]) => html`<button onClick=${v.arr(k)} style="flex: 1; height: 58px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #EDEAF5; font: 500 12px Inter, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${ic}</svg>${l}</button>`)}
+        </div>
+      </div>` : null}
+    </div>` : null}
+    ${v.del ? html`<div onPointerDown=${v.stop} style=${'position: absolute; left: ' + v.del.x + '%; top: ' + v.del.y + '%; transform: translateX(-50%); z-index: 5; display: flex; gap: 6px; padding: 5px; border-radius: 24px; background: rgba(14,11,34,0.96); border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 8px 24px rgba(0,0,0,0.5)'}>
+      <button onClick=${v.del.go} style="height: 38px; padding: 0 14px; border-radius: 19px; border: none; background: #E5484D; color: #fff; font: 600 14px Inter, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Retirer « ${v.del.w} »</button>
+      <button onClick=${v.del.no} aria-label="Garder ce mot" style="height: 38px; padding: 0 12px; border-radius: 19px; border: none; background: rgba(255,255,255,0.08); color: #EDEAF5; cursor: pointer; font: 500 14px Inter, sans-serif">Non</button>
+    </div>` : null}
     ${v.showTop ? html`
       <div onPointerDown=${v.stop} style="position: absolute; right: 12px; top: calc(10px + env(safe-area-inset-top)); display: flex; gap: 8px; z-index: 4">
         <button onClick=${v.openList} aria-label="Mes constellations" title="Mes constellations" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.2); background: rgba(5,4,11,0.45); color: #EDEAF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17L10 8l9 3-4 9z" stroke-opacity="0.6"/><circle cx="5" cy="17" r="2" fill="currentColor"/><circle cx="10" cy="8" r="2" fill="currentColor"/><circle cx="19" cy="11" r="2" fill="currentColor"/><circle cx="15" cy="20" r="1.6" fill="currentColor"/></svg></button>
